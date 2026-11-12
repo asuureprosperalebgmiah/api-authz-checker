@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "book-read-owner-only",
+      "method": "GET",
+      "resource": "/books/v1/{book}",
+      "condition": "owner_only"
+    }
+  ]
+}

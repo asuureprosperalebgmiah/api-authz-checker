@@ -1,0 +1,9 @@
+Offline run with synthetic inputs
+python -m checker.offline policy.yaml evidence/day01/synthetic-decisions.json --output-dir evidence/day01
+owner-read: match
+non-owner-denied: match
+non-owner-allowed: mismatch
+owner-denied: mismatch
+missing-decision: indeterminate
+PASS: both policy matches, both mismatch directions, and the missing-evidence case matched expectations.
+Live VAmPI checks a–c and endpoint responses: pending, no observations.

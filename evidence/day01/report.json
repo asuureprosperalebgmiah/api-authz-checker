@@ -1,0 +1,40 @@
+{
+  "evidence": "synthetic offline decisions",
+  "cases": [
+    {
+      "case": "owner-read",
+      "rule": "book-read-owner-only",
+      "expected": "allow",
+      "observed": "allow",
+      "result": "match"
+    },
+    {
+      "case": "non-owner-denied",
+      "rule": "book-read-owner-only",
+      "expected": "deny",
+      "observed": "deny",
+      "result": "match"
+    },
+    {
+      "case": "non-owner-allowed",
+      "rule": "book-read-owner-only",
+      "expected": "deny",
+      "observed": "allow",
+      "result": "mismatch"
+    },
+    {
+      "case": "owner-denied",
+      "rule": "book-read-owner-only",
+      "expected": "allow",
+      "observed": "deny",
+      "result": "mismatch"
+    },
+    {
+      "case": "missing-decision",
+      "rule": "book-read-owner-only",
+      "expected": "deny",
+      "observed": null,
+      "result": "indeterminate"
+    }
+  ]
+}

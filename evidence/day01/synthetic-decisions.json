@@ -1,0 +1,7 @@
+[
+  {"id":"owner-read", "rule":"book-read-owner-only", "owner":"alice", "principal":"alice", "observed":"allow"},
+  {"id":"non-owner-denied", "rule":"book-read-owner-only", "owner":"alice", "principal":"bob", "observed":"deny"},
+  {"id":"non-owner-allowed", "rule":"book-read-owner-only", "owner":"alice", "principal":"bob", "observed":"allow"},
+  {"id":"owner-denied", "rule":"book-read-owner-only", "owner":"alice", "principal":"alice", "observed":"deny"},
+  {"id":"missing-decision", "rule":"book-read-owner-only", "owner":"alice", "principal":"bob", "observed":null}
+]
