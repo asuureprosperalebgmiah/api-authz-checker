@@ -21,7 +21,14 @@
 
 ## crAPI (Docker, Prosper's machine), 2026-11-12
 
-- crAPI 1.1.5, main-branch archive (`VERSION` file); images tagged `latest` in `deploy/docker/docker-compose.yml`. Image digests: to be recorded with `docker images --digests crapi/*` before the first run.
+- crAPI main-branch archive at commit `700f03d` (release tag `v1.1.6`; the `VERSION` file reads 1.1.5, which is the version named in the policy and spec file names). Images tagged `latest`, built from that release tag:
+  - `crapi/crapi-identity` `sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260`
+  - `crapi/crapi-community` `sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e`
+  - `crapi/crapi-workshop` `sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815`
+  - `crapi/crapi-web` `sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151`
+  - `crapi/mailhog` `sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd`
+  - `crapi/gateway-service` `sha256:97dade9daf0e758547b1686e2d3303c8c9b79838167f728a9211f0ee1f4622b0`
+  - `crapi/crapi-chatbot` `sha256:36d274d54182a8baddba7ede17282035bb43ab9cb9cf87927e1fe7109901e0aa` (pulled, not started)
 - `.env`: `LISTEN_IP="127.0.0.1"`, `TLS_ENABLED=true`, `ENABLE_SHELL_INJECTION=false`, `ENABLE_LOG4J=false`
 - Started with `docker compose -f docker-compose.yml -f crapi-lowmem.yml --compatibility up -d crapi-web mailhog api.mypremiumdealership.com`
 - OpenAPI description copied to `specs/crapi-1.1.5-openapi.json`

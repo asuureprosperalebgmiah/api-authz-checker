@@ -176,7 +176,7 @@ rules:
     description: Only administrators may create discount coupons.
     method: POST
     path: /community/api/v2/coupon/new-coupon
-    body: {coupon_code: "{marker_alnum}", amount: 1}
+    body: {coupon_code: "{marker_alnum}", amount: "1"}
     access: role:admin
     oracle:
       type: followup_contains
