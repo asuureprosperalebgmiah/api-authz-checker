@@ -1,0 +1,15 @@
+# Two VAmPI instances for the evaluation, reachable only from this machine.
+# Image pinned by digest (pulled 2026-11-12; see evidence/ENVIRONMENT.md).
+services:
+  vampi-secure:
+    image: erev0s/vampi@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
+    environment:
+      vulnerable: "0"
+    ports:
+      - "127.0.0.1:5001:5000"
+  vampi-vuln:
+    image: erev0s/vampi@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
+    environment:
+      vulnerable: "1"
+    ports:
+      - "127.0.0.1:5002:5000"

@@ -1,0 +1,3 @@
+Status-only baseline: a denied-by-policy call that returns HTTP 2xx is counted as a violation (run 1 reports).
+{"build": "vulnerable", "true_positives": 11, "false_positives": 0, "false_negatives": 0, "false_positive_cases": []}
+{"build": "secured", "true_positives": 3, "false_positives": 4, "false_negatives": 0, "false_positive_cases": [["password-change-self-only", "admin", "name1"], ["password-change-self-only", "admin", "name2"], ["password-change-self-only", "name1", "name2"], ["password-change-self-only", "name2", "name1"]]}

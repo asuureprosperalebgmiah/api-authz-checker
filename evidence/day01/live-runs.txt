@@ -1,0 +1,13 @@
+Live acceptance runs, 5 per build, 2026-11-12T12:56:07Z.
+Checker run in Claude's workspace against VAmPI commit f16052dce83f05847133ec98f01c5193a41de7d8, run from source with Python 3.11.18 and VAmPI's pinned requirements.
+Secured build: vulnerable=0 on port 5001. Vulnerable build: vulnerable=1 on port 5002.
+run 1 vuln: {"base_url": "http://localhost:5002", "allowed": 6, "violation": 11, "enforced": 7} exit=1
+run 1 secure: {"base_url": "http://localhost:5001", "allowed": 6, "enforced": 15, "violation": 3} exit=1
+run 2 vuln: {"base_url": "http://localhost:5002", "allowed": 6, "violation": 11, "enforced": 7} exit=1
+run 2 secure: {"base_url": "http://localhost:5001", "allowed": 6, "enforced": 15, "violation": 3} exit=1
+run 3 vuln: {"base_url": "http://localhost:5002", "allowed": 6, "violation": 11, "enforced": 7} exit=1
+run 3 secure: {"base_url": "http://localhost:5001", "allowed": 6, "enforced": 15, "violation": 3} exit=1
+run 4 vuln: {"base_url": "http://localhost:5002", "allowed": 6, "violation": 11, "enforced": 7} exit=1
+run 4 secure: {"base_url": "http://localhost:5001", "allowed": 6, "enforced": 15, "violation": 3} exit=1
+run 5 vuln: {"base_url": "http://localhost:5002", "allowed": 6, "violation": 11, "enforced": 7} exit=1
+run 5 secure: {"base_url": "http://localhost:5001", "allowed": 6, "enforced": 15, "violation": 3} exit=1

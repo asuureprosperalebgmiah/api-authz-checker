@@ -1,0 +1,22 @@
+# Target profile for VAmPI (https://github.com/erev0s/VAmPI), a deliberately
+# vulnerable lab API. Run it locally only. The seeded accounts below are the
+# ones VAmPI creates when /createdb is called (models/user_model.py).
+name: VAmPI
+
+# Called before every test so each test starts from the same seeded state.
+reset:
+  method: GET
+  path: /createdb
+
+login:
+  method: POST
+  path: /users/v1/login
+  body: {username: "{username}", password: "{password}"}
+  token_field: auth_token          # login succeeded only if this field is present
+  header: Authorization
+  scheme: Bearer
+
+identities:
+  name1: {password: pass1, role: user}
+  name2: {password: pass2, role: user}
+  admin: {password: pass1, role: admin}

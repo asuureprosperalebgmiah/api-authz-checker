@@ -1,0 +1,33 @@
+Docker reproduction on Prosper's machine, 2026-11-12 (run times in UTC from the reports).
+Output pasted by Prosper from PowerShell; report files read directly from out/.
+
+PS> docker compose up -d
+ ✔ Image erev0s/vampi:latest                  Pulled
+ ✔ Network api-authz-checker_default          Created
+ ✔ Container api-authz-checker-vampi-vuln-1   Started
+ ✔ Container api-authz-checker-vampi-secure-1 Started
+
+PS> docker compose ps
+api-authz-checker-vampi-secure-1   erev0s/vampi:latest   "python app.py"   vampi-secure   Up   127.0.0.1:5001->5000/tcp
+api-authz-checker-vampi-vuln-1     erev0s/vampi:latest   "python app.py"   vampi-vuln     Up   127.0.0.1:5002->5000/tcp
+
+PS> python -m checker.live --base-url http://localhost:5002 --target targets/vampi.yaml --policy policies/vampi-policy.yaml --out out/vulnerable
+{"base_url": "http://localhost:5002", "allowed": 6, "violation": 11, "enforced": 7}
+
+PS> python -m checker.live --base-url http://localhost:5001 --target targets/vampi.yaml --policy policies/vampi-policy.yaml --out out/secured
+{"base_url": "http://localhost:5001", "allowed": 6, "enforced": 15, "violation": 3}
+
+PS> python scripts/score.py evidence/ground_truth.json vulnerable out/vulnerable/report.json
+{"build": "vulnerable", "cases": 24, "expected_violations": 11, "true_positives": 11, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+
+PS> python scripts/score.py evidence/ground_truth.json secured out/secured/report.json
+{"build": "secured", "cases": 24, "expected_violations": 3, "true_positives": 3, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+
+PS> docker image inspect erev0s/vampi:latest --format "{{index .RepoDigests 0}}"
+erev0s/vampi@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
+
+Independent rescoring by Claude of the same report files: identical results.
+
+Earlier attempt (13:00 UTC, before Docker Desktop was started): all 24 vulnerable-build cases
+were reported inconclusive with "connection refused". No claims were made; the run was repeated
+after Docker started. Those reports were overwritten by the run above.

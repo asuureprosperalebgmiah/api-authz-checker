@@ -1,0 +1,55 @@
+# Intended access-control policy for VAmPI, written as the API owner would
+# state it. The checker compares what the API actually allows against this.
+#
+# access:
+#   owner        only the identity that owns the object may perform the operation
+#   role:<name>  only identities with that role may perform the operation
+#
+# oracle (how a violation is confirmed; a status code alone is never enough):
+#   leak               the response body contains a value only the owner should see
+#   login_changed      the owner's original password no longer logs in afterwards
+#   object_gone        a follow-up request shows the object was deleted
+version: 1
+rules:
+  - id: book-read-owner-only
+    category: BOLA
+    description: A user may read the secret of a book only if they own it.
+    method: GET
+    path: /books/v1/{object}
+    access: owner
+    owners: {role: user}
+    setup:                      # run as the owner before the test
+      method: POST
+      path: /books/v1
+      body: {book_title: "{object}", secret: "{marker}"}
+    oracle: {type: leak}
+
+  - id: password-change-self-only
+    category: BOLA
+    description: A user may change only their own password.
+    method: PUT
+    path: /users/v1/{object}/password
+    body: {password: "{marker}"}
+    access: owner
+    owners: {role: user}
+    object: owner_username      # the object is the owner's account
+    oracle: {type: login_changed}
+
+  - id: user-delete-admin-only
+    category: BFLA
+    description: Only administrators may delete user accounts.
+    method: DELETE
+    path: /users/v1/{object}
+    access: role:admin
+    object_user: name2          # account used as the deletion target
+    oracle:
+      type: object_gone
+      check: {method: GET, path: "/users/v1/{object}", gone_status: 404}
+
+  - id: debug-endpoint-admin-only
+    category: BFLA
+    description: Only administrators may list all users with their passwords.
+    method: GET
+    path: /users/v1/_debug
+    access: role:admin
+    oracle: {type: leak, marker: "\"password\""}

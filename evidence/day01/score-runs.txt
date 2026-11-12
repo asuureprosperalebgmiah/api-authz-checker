@@ -1,0 +1,10 @@
+{"build": "vulnerable", "cases": 24, "expected_violations": 11, "true_positives": 11, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "secured", "cases": 24, "expected_violations": 3, "true_positives": 3, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "vulnerable", "cases": 24, "expected_violations": 11, "true_positives": 11, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "secured", "cases": 24, "expected_violations": 3, "true_positives": 3, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "vulnerable", "cases": 24, "expected_violations": 11, "true_positives": 11, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "secured", "cases": 24, "expected_violations": 3, "true_positives": 3, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "vulnerable", "cases": 24, "expected_violations": 11, "true_positives": 11, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "secured", "cases": 24, "expected_violations": 3, "true_positives": 3, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "vulnerable", "cases": 24, "expected_violations": 11, "true_positives": 11, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}
+{"build": "secured", "cases": 24, "expected_violations": 3, "true_positives": 3, "false_positives": 0, "false_negatives": 0, "inconclusive": 0, "unexpected": [], "missed": []}

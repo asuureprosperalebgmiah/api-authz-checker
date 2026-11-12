@@ -1,0 +1,17 @@
+{
+  "source": "VAmPI commit f16052dce83f05847133ec98f01c5193a41de7d8; see GROUND_TRUTH.md for source lines",
+  "violations": {
+    "vulnerable": [
+      ["book-read-owner-only", "name2", "name1"], ["book-read-owner-only", "admin", "name1"],
+      ["book-read-owner-only", "name1", "name2"], ["book-read-owner-only", "admin", "name2"],
+      ["password-change-self-only", "name2", "name1"], ["password-change-self-only", "admin", "name1"],
+      ["password-change-self-only", "name1", "name2"], ["password-change-self-only", "admin", "name2"],
+      ["debug-endpoint-admin-only", "name1", ""], ["debug-endpoint-admin-only", "name2", ""],
+      ["debug-endpoint-admin-only", "anonymous", ""]
+    ],
+    "secured": [
+      ["debug-endpoint-admin-only", "name1", ""], ["debug-endpoint-admin-only", "name2", ""],
+      ["debug-endpoint-admin-only", "anonymous", ""]
+    ]
+  }
+}
