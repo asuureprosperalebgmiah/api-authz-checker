@@ -18,3 +18,10 @@
 - Docker Desktop 4.86.0 (236216); Engine and client 29.7.2; containerd v2.2.5; runc 1.3.6
 - Checker: Python 3.11 (Windows user install), requests 2.34.2, PyYAML 6.0.3
 - OS: Windows (Docker context desktop-linux)
+
+## crAPI (Docker, Prosper's machine), 2026-11-12
+
+- crAPI 1.1.5, main-branch archive (`VERSION` file); images tagged `latest` in `deploy/docker/docker-compose.yml`. Image digests: to be recorded with `docker images --digests crapi/*` before the first run.
+- `.env`: `LISTEN_IP="127.0.0.1"`, `TLS_ENABLED=true`, `ENABLE_SHELL_INJECTION=false`, `ENABLE_LOG4J=false`
+- Started with `docker compose -f docker-compose.yml -f crapi-lowmem.yml --compatibility up -d crapi-web mailhog api.mypremiumdealership.com`
+- OpenAPI description copied to `specs/crapi-1.1.5-openapi.json`

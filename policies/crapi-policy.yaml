@@ -1,0 +1,226 @@
+# Intended access-control policy for OWASP crAPI 1.1.5, pre-registered.
+#
+# Written from crAPI's own description of what the application is for
+# (docs/overview.md: users manage their own cars, request servicing for them,
+# buy accessories, and post in a shared community) and from the OpenAPI
+# description (openapi-spec/crapi-openapi-spec.json, 44 operations), before the
+# checker was first run against crAPI. crAPI's challenge solutions
+# (docs/challengeSolutions.md) and its source code were not read when writing
+# it. Every documented operation is either tested by a rule or exempt with a
+# reason; checker/coverage.py verifies this.
+#
+# access, oracle and exempt have the same meaning as in vampi-policy.yaml.
+# Additional fields:
+#   setup         list of requests run as the object's owner to create a new
+#                 object for each test case; `capture` stores the new ID as {object}
+#   object        the object under test, from the owner's account values
+#   object_owner  for role rules: the account that owns the object
+#   followup_lacks  oracle: the owner could see the object before the test
+#                 request and can no longer see it afterwards
+#   as            who sends a follow-up request (owner, admin, ...)
+version: 1
+rules:
+  # --- Object level: a user's own vehicles, service reports, videos, orders ---
+  - id: vehicle-location-owner-only
+    category: BOLA
+    description: A user may see the location of a vehicle only if it is their own.
+    method: GET
+    path: /identity/api/v2/vehicle/{object}/location
+    access: owner
+    owners: {role: user}
+    object: "{owner_vehicle_id}"
+    oracle: {type: leak, marker: "{owner_email}"}
+
+  - id: service-report-owner-only
+    category: BOLA
+    description: A user may read a mechanic service report only if it is for their own vehicle.
+    method: GET
+    path: "/workshop/api/mechanic/mechanic_report?report_id={object}"
+    access: owner
+    owners: {role: user}
+    setup:
+      - method: POST
+        path: /workshop/api/merchant/contact_mechanic
+        body:
+          mechanic_api: https://localhost:8000/workshop/api/mechanic/receive_report
+          mechanic_code: TRAC_JHN
+          number_of_repeats: 1
+          repeat_request_if_failed: false
+          problem_details: "{marker}"
+          vin: "{owner_vin}"
+        capture: {object: {json: response_from_mechanic_api.id}}
+    oracle: {type: leak}
+
+  - id: video-read-owner-only
+    category: BOLA
+    description: A user may read a profile video only if it is their own.
+    method: GET
+    path: /identity/api/v2/user/videos/{object}
+    access: owner
+    owners: {role: user}
+    setup: &upload
+      - method: POST
+        path: /identity/api/v2/user/videos
+        upload: {field: file, filename: "{marker}.mp4", content_type: video/mp4}
+        capture: {object: {json: id}}
+    oracle: {type: leak}
+
+  - id: video-rename-owner-only
+    category: BOLA
+    description: A user may rename a profile video only if it is their own.
+    method: PUT
+    path: /identity/api/v2/user/videos/{object}
+    body: {videoName: "{marker}.mp4"}
+    access: owner
+    owners: {role: user}
+    setup:
+      - method: POST
+        path: /identity/api/v2/user/videos
+        upload: {field: file, filename: "{marker_alnum}.mp4", content_type: video/mp4}
+        capture: {object: {json: id}}
+    oracle:
+      type: followup_contains
+      check: {method: GET, path: "/identity/api/v2/user/videos/{object}", as: owner}
+
+  - id: video-delete-owner-only
+    category: BOLA
+    description: A user may delete a profile video only if it is their own.
+    method: DELETE
+    path: /identity/api/v2/user/videos/{object}
+    access: owner
+    owners: {role: user}
+    setup: *upload
+    oracle:
+      type: followup_lacks
+      check: {method: GET, path: "/identity/api/v2/user/videos/{object}", as: owner}
+
+  - id: order-read-owner-only
+    category: BOLA
+    description: A user may read an order only if they placed it.
+    method: GET
+    path: /workshop/api/shop/orders/{object}
+    access: owner
+    owners: {role: user}
+    setup: &order
+      - method: POST
+        path: /workshop/api/shop/orders
+        body: {product_id: 1, quantity: 1}
+        capture: {object: {json: id}}
+    oracle: {type: leak, marker: "{owner_email}"}
+
+  - id: order-update-owner-only
+    category: BOLA
+    description: A user may change an order only if they placed it.
+    method: PUT
+    path: /workshop/api/shop/orders/{object}
+    body: {product_id: 1, quantity: "{marker_int}"}
+    access: owner
+    owners: {role: user}
+    setup: *order
+    oracle:
+      type: followup_contains
+      check:
+        method: GET
+        path: "/workshop/api/shop/orders/{object}"
+        as: owner
+        marker: "\"quantity\":{marker_int}"
+
+  - id: order-return-owner-only
+    category: BOLA
+    description: A user may return an order only if they placed it.
+    method: POST
+    path: "/workshop/api/shop/orders/return_order?order_id={object}"
+    access: owner
+    owners: {role: user}
+    setup: *order
+    oracle:
+      type: followup_contains
+      check:
+        method: GET
+        path: "/workshop/api/shop/orders/{object}"
+        as: owner
+        marker: "\"status\":\"return pending\""
+
+  # --- Function level: administrator functions ---
+  - id: admin-video-delete-admin-only
+    category: BFLA
+    description: Only administrators may delete another user's profile video through the admin function.
+    method: DELETE
+    path: /identity/api/v2/admin/videos/{object}
+    access: role:admin
+    object_owner: user1
+    setup: *upload
+    oracle:
+      type: followup_lacks
+      check: {method: GET, path: "/identity/api/v2/user/videos/{object}", as: owner}
+
+  - id: workshop-users-admin-only
+    category: BFLA
+    description: Only administrators may list every user of the workshop with their credit.
+    method: GET
+    path: /workshop/api/management/users/all
+    access: role:admin
+    oracle: {type: leak, marker: "available_credit"}
+
+  - id: product-create-admin-only
+    category: BFLA
+    description: Only administrators may add products to the shop catalogue.
+    method: POST
+    path: /workshop/api/shop/products
+    body: {name: "{marker}", price: "1.00", image_url: images/seat.svg}
+    access: role:admin
+    oracle: {type: leak, marker: "\"name\":\"{marker}\""}
+
+  - id: coupon-create-admin-only
+    category: BFLA
+    description: Only administrators may create discount coupons.
+    method: POST
+    path: /community/api/v2/coupon/new-coupon
+    body: {coupon_code: "{marker_alnum}", amount: 1}
+    access: role:admin
+    oracle:
+      type: followup_contains
+      check:
+        method: POST
+        path: /community/api/v2/coupon/validate-coupon
+        as: admin
+        body: {coupon_code: "{marker_alnum}"}
+        marker: "{marker_alnum}"
+
+exempt:
+  # Authentication and account recovery (broken authentication is out of scope)
+  - {method: POST, path: /identity/api/auth/signup, reason: "Public sign-up by design"}
+  - {method: POST, path: /identity/api/auth/login, reason: "Public login by design"}
+  - {method: POST, path: /identity/api/auth/forget-password, reason: "Public password recovery by design; authentication flaws are out of scope"}
+  - {method: POST, path: /identity/api/auth/v3/check-otp, reason: "Password-recovery step; authentication flaws are out of scope"}
+  - {method: POST, path: /identity/api/auth/v2/check-otp, reason: "Password-recovery step; authentication flaws are out of scope"}
+  - {method: POST, path: /identity/api/auth/v4.0/user/login-with-token, reason: "Login method; authentication flaws are out of scope"}
+  - {method: POST, path: /identity/api/auth/v2.7/user/login-with-token, reason: "Login method; authentication flaws are out of scope"}
+  - {method: POST, path: /workshop/api/mechanic/signup, reason: "Public mechanic registration by design"}
+  # Operations on the caller's own account: no object identifier in the request
+  - {method: POST, path: /identity/api/v2/user/reset-password, reason: "Acts on the caller's own account only; no object identifier in the request"}
+  - {method: POST, path: /identity/api/v2/user/change-email, reason: "Acts on the caller's own account only; no object identifier in the request"}
+  - {method: POST, path: /identity/api/v2/user/verify-email-token, reason: "Acts on the caller's own account only; no object identifier in the request"}
+  - {method: GET, path: /identity/api/v2/user/dashboard, reason: "Returns the caller's own record only; no object identifier in the request"}
+  - {method: POST, path: /identity/api/v2/user/pictures, reason: "Updates the caller's own picture only; no object identifier in the request"}
+  - {method: POST, path: /identity/api/v2/user/videos, reason: "Creates a video for the caller only; used by the checker to create test objects"}
+  - {method: GET, path: /identity/api/v2/vehicle/vehicles, reason: "Returns the caller's own vehicles only; used by the checker to find a vehicle ID"}
+  - {method: POST, path: /identity/api/v2/vehicle/add_vehicle, reason: "Adds a vehicle to the caller's own account; used by the checker"}
+  - {method: POST, path: /identity/api/v2/vehicle/resend_email, reason: "Re-sends the caller's own vehicle email; no object identifier in the request"}
+  - {method: GET, path: /workshop/api/shop/orders/all, reason: "Returns the caller's own orders only; no object identifier in the request"}
+  - {method: POST, path: /workshop/api/shop/orders, reason: "Creates an order for the caller only; used by the checker to create test objects"}
+  - {method: POST, path: /workshop/api/shop/apply_coupon, reason: "Applies a coupon to the caller's own balance; no object identifier in the request"}
+  - {method: POST, path: /workshop/api/merchant/contact_mechanic, reason: "Creates a service request for the caller's own vehicle; used by the checker. Request forgery and rate limiting are out of scope"}
+  # Shared or public by design
+  - {method: GET, path: "/community/api/v2/community/posts/{postId}", reason: "Community posts are readable by every user by design"}
+  - {method: POST, path: /community/api/v2/community/posts, reason: "Every user may post in the community by design"}
+  - {method: POST, path: "/community/api/v2/community/posts/{postId}/comment", reason: "Every user may comment on any post by design"}
+  - {method: GET, path: /community/api/v2/community/posts/recent, reason: "Community feed is readable by every user by design"}
+  - {method: POST, path: /community/api/v2/coupon/validate-coupon, reason: "Every user may check a coupon code by design; used by the checker as a follow-up"}
+  - {method: GET, path: /workshop/api/shop/products, reason: "Shop catalogue is readable by every user by design"}
+  - {method: GET, path: /workshop/api/shop/return_qr_code, reason: "Static QR image shown for every return; contains no user data"}
+  - {method: GET, path: /workshop/api/mechanic/, reason: "Every user chooses from the mechanic list by design"}
+  # Mechanic side and internal functions
+  - {method: GET, path: /workshop/api/mechanic/receive_report, reason: "Internal callback that contact_mechanic calls to file a report; request forgery is out of scope"}
+  - {method: GET, path: /workshop/api/mechanic/service_requests, reason: "Lists requests for the caller's own mechanic record; an unauthorised caller has no record, so a missing role check cannot be observed in the response"}
+  - {method: GET, path: /identity/api/v2/user/videos/convert_video, reason: "Video conversion; command injection is out of scope"}

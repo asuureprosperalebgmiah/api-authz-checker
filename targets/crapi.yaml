@@ -1,0 +1,48 @@
+# Target profile for OWASP crAPI (https://github.com/OWASP/crAPI), a deliberately
+# vulnerable lab API. Run it locally only (deploy/docker, LISTEN_IP=127.0.0.1).
+#
+# crAPI has no reset endpoint. Instead, the checker creates two new user accounts
+# for every policy rule with the provision steps below, and every test case
+# creates its own objects (videos, orders, service reports). The administrator
+# is the account crAPI seeds at start-up.
+name: crAPI
+
+# MailHog receives the welcome email that carries each new account's vehicle
+# VIN and PIN; the checker reads it to register the vehicle.
+mail_base: http://127.0.0.1:8025
+
+login:
+  method: POST
+  path: /identity/api/auth/login
+  body: {email: "{email}", password: "{password}"}
+  token_field: token
+  header: Authorization
+  scheme: Bearer
+
+# Run for every new account, in order. "login" logs the account in; other steps
+# may capture values from the response for later use as {owner_<name>}.
+provision:
+  - method: POST
+    path: /identity/api/auth/signup
+    auth: false
+    body: {email: "{email}", name: "{name}", number: "{number}", password: "{password}"}
+  - login
+  - method: GET
+    url: "{mail_base}/api/v2/search?kind=to&query={email}"
+    auth: false
+    retry: 10
+    capture:
+      vin: {regex: "VIN: ([A-Z0-9]+)", source: mailhog}
+      pincode: {regex: "Pincode: ([0-9]+)", source: mailhog}
+  - method: POST
+    path: /identity/api/v2/vehicle/add_vehicle
+    body: {vin: "{vin}", pincode: "{pincode}"}
+  - method: GET
+    path: /identity/api/v2/vehicle/vehicles
+    capture:
+      vehicle_id: {json: "0.uuid"}
+
+identities:
+  user1: {role: user, fresh: true}
+  user2: {role: user, fresh: true}
+  admin: {role: admin, email: admin@example.com, password: "Admin!123"}

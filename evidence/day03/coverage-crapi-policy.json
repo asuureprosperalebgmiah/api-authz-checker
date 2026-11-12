@@ -1,0 +1,278 @@
+{
+  "openapi": "specs/crapi-1.1.5-openapi.json",
+  "policy": "policies/crapi-policy.yaml",
+  "counts": {
+    "tested": 12,
+    "exempt": 32,
+    "uncovered": 0,
+    "documented_operations": 44,
+    "stale": 0
+  },
+  "operations": [
+    {
+      "method": "DELETE",
+      "path": "/identity/api/v2/admin/videos/{}",
+      "status": "tested",
+      "by": "admin-video-delete-admin-only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/api/v2/user/videos/{}",
+      "status": "tested",
+      "by": "video-delete-owner-only"
+    },
+    {
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/recent",
+      "status": "exempt",
+      "by": "Community feed is readable by every user by design"
+    },
+    {
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/{}",
+      "status": "exempt",
+      "by": "Community posts are readable by every user by design"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/user/dashboard",
+      "status": "exempt",
+      "by": "Returns the caller's own record only; no object identifier in the request"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/user/videos/convert_video",
+      "status": "exempt",
+      "by": "Video conversion; command injection is out of scope"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/user/videos/{}",
+      "status": "tested",
+      "by": "video-read-owner-only"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/vehicles",
+      "status": "exempt",
+      "by": "Returns the caller's own vehicles only; used by the checker to find a vehicle ID"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/{}/location",
+      "status": "tested",
+      "by": "vehicle-location-owner-only"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/management/users/all",
+      "status": "tested",
+      "by": "workshop-users-admin-only"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic",
+      "status": "exempt",
+      "by": "Every user chooses from the mechanic list by design"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/mechanic_report",
+      "status": "tested",
+      "by": "service-report-owner-only"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/receive_report",
+      "status": "exempt",
+      "by": "Internal callback that contact_mechanic calls to file a report; request forgery is out of scope"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/service_requests",
+      "status": "exempt",
+      "by": "Lists requests for the caller's own mechanic record; an unauthorised caller has no record, so a missing role check cannot be observed in the response"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/all",
+      "status": "exempt",
+      "by": "Returns the caller's own orders only; no object identifier in the request"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/{}",
+      "status": "tested",
+      "by": "order-read-owner-only"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/products",
+      "status": "exempt",
+      "by": "Shop catalogue is readable by every user by design"
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/return_qr_code",
+      "status": "exempt",
+      "by": "Static QR image shown for every return; contains no user data"
+    },
+    {
+      "method": "POST",
+      "path": "/community/api/v2/community/posts",
+      "status": "exempt",
+      "by": "Every user may post in the community by design"
+    },
+    {
+      "method": "POST",
+      "path": "/community/api/v2/community/posts/{}/comment",
+      "status": "exempt",
+      "by": "Every user may comment on any post by design"
+    },
+    {
+      "method": "POST",
+      "path": "/community/api/v2/coupon/new-coupon",
+      "status": "tested",
+      "by": "coupon-create-admin-only"
+    },
+    {
+      "method": "POST",
+      "path": "/community/api/v2/coupon/validate-coupon",
+      "status": "exempt",
+      "by": "Every user may check a coupon code by design; used by the checker as a follow-up"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/forget-password",
+      "status": "exempt",
+      "by": "Public password recovery by design; authentication flaws are out of scope"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/login",
+      "status": "exempt",
+      "by": "Public login by design"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/signup",
+      "status": "exempt",
+      "by": "Public sign-up by design"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/v2.7/user/login-with-token",
+      "status": "exempt",
+      "by": "Login method; authentication flaws are out of scope"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/v2/check-otp",
+      "status": "exempt",
+      "by": "Password-recovery step; authentication flaws are out of scope"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/v3/check-otp",
+      "status": "exempt",
+      "by": "Password-recovery step; authentication flaws are out of scope"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/v4.0/user/login-with-token",
+      "status": "exempt",
+      "by": "Login method; authentication flaws are out of scope"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/change-email",
+      "status": "exempt",
+      "by": "Acts on the caller's own account only; no object identifier in the request"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/pictures",
+      "status": "exempt",
+      "by": "Updates the caller's own picture only; no object identifier in the request"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/reset-password",
+      "status": "exempt",
+      "by": "Acts on the caller's own account only; no object identifier in the request"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/verify-email-token",
+      "status": "exempt",
+      "by": "Acts on the caller's own account only; no object identifier in the request"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/videos",
+      "status": "exempt",
+      "by": "Creates a video for the caller only; used by the checker to create test objects"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/vehicle/add_vehicle",
+      "status": "exempt",
+      "by": "Adds a vehicle to the caller's own account; used by the checker"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/vehicle/resend_email",
+      "status": "exempt",
+      "by": "Re-sends the caller's own vehicle email; no object identifier in the request"
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/mechanic/signup",
+      "status": "exempt",
+      "by": "Public mechanic registration by design"
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/merchant/contact_mechanic",
+      "status": "exempt",
+      "by": "Creates a service request for the caller's own vehicle; used by the checker. Request forgery and rate limiting are out of scope"
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/shop/apply_coupon",
+      "status": "exempt",
+      "by": "Applies a coupon to the caller's own balance; no object identifier in the request"
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/shop/orders",
+      "status": "exempt",
+      "by": "Creates an order for the caller only; used by the checker to create test objects"
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/shop/orders/return_order",
+      "status": "tested",
+      "by": "order-return-owner-only"
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/shop/products",
+      "status": "tested",
+      "by": "product-create-admin-only"
+    },
+    {
+      "method": "PUT",
+      "path": "/identity/api/v2/user/videos/{}",
+      "status": "tested",
+      "by": "video-rename-owner-only"
+    },
+    {
+      "method": "PUT",
+      "path": "/workshop/api/shop/orders/{}",
+      "status": "tested",
+      "by": "order-update-owner-only"
+    }
+  ],
+  "stale": []
+}

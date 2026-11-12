@@ -1,0 +1,8 @@
+# Evaluation set-up for OWASP crAPI 1.1.5, scored against the ground truth in
+# evidence/ground_truth_crapi.json. crAPI has no secured build, so false
+# positives are measured on the secured VAmPI build (evaluation/vampi.yaml).
+target: targets/crapi.yaml
+policy: policies/crapi-policy.yaml
+ground_truth: evidence/ground_truth_crapi.json
+builds:
+  - {name: crapi, base_url: "http://127.0.0.1:8888", openapi: specs/crapi-1.1.5-openapi.json, truth_key: crapi}

@@ -6,6 +6,13 @@ policy. A violation is recorded only when an oracle confirms it: leaked data in
 the response, or a change of state checked by a separate request. Status codes
 are recorded as evidence but never decide a verdict on their own.
 
+Two kinds of target are supported:
+  * targets with a reset endpoint (VAmPI): the lab is reset before every test
+    case and the seeded identities log in again;
+  * targets without one (crAPI): fresh user accounts are created for every rule
+    by the target profile's `provision` steps, and every test case creates its
+    own objects, so no test depends on state left by another.
+
 Authorised use only: by default the checker refuses any target that is not on
 this machine (localhost, 127.0.0.1, ::1).
 """
@@ -14,9 +21,12 @@ import argparse
 import datetime as dt
 import ipaddress
 import json
+import quopri
+import re
 import secrets
 import socket
 import sys
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -25,6 +35,8 @@ import yaml
 
 ANONYMOUS = "anonymous"
 EXCERPT = 300
+# Bytes sent as the content of an uploaded file (an MP4 file-type header).
+UPLOAD_BYTES = bytes.fromhex("000000186674797069736f6d")
 
 # Verdicts
 VIOLATION = "violation"          # unauthorised caller succeeded (vulnerability)
@@ -32,6 +44,10 @@ ENFORCED = "enforced"            # unauthorised caller was stopped
 ALLOWED = "allowed"              # authorised caller succeeded
 OVER_RESTRICTED = "over-restricted"  # authorised caller was stopped
 INCONCLUSIVE = "inconclusive"    # setup or check failed; no claim either way
+
+
+class SetupError(RuntimeError):
+    """A step needed before the test could not be completed."""
 
 
 def is_local(host):
@@ -43,8 +59,15 @@ def is_local(host):
 
 
 def fill(template, values):
-    """Substitute {name} placeholders in strings, dicts and lists."""
+    """Substitute {name} placeholders in strings, dicts and lists.
+
+    A string that is exactly one placeholder takes the value's own type, so
+    "{marker_int}" becomes an integer in a JSON body.
+    """
     if isinstance(template, str):
+        whole = re.fullmatch(r"\{(\w+)\}", template)
+        if whole and whole.group(1) in values:
+            return values[whole.group(1)]
         out = template
         for key, value in values.items():
             out = out.replace("{" + key + "}", str(value))
@@ -56,20 +79,42 @@ def fill(template, values):
     return template
 
 
+def json_path(data, path):
+    """Follow a dotted path such as 'response.id' or '0.uuid' into parsed JSON."""
+    for part in str(path).split("."):
+        data = data[int(part)] if isinstance(data, list) else data[part]
+    return data
+
+
+def mail_text(resp):
+    """Decoded text of the newest message in a MailHog search result."""
+    items = resp.json().get("items") or []
+    if not items:
+        return ""
+    raw = items[0]["Raw"]["Data"]
+    body = raw.split("\r\n\r\n", 1)[-1]
+    text = quopri.decodestring(body.encode()).decode("utf-8", "replace")
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", text))
+
+
 class Target:
     def __init__(self, base_url, profile):
         self.base = base_url.rstrip("/")
         self.profile = profile
         self.http = requests.Session()
+        self.mail_base = profile.get("mail_base", "").rstrip("/")
 
-    def call(self, method, path, token=None, body=None):
+    def call(self, method, path, token=None, body=None, upload=None):
         headers = {}
         if token:
             login = self.profile["login"]
             headers[login["header"]] = f'{login["scheme"]} {token}'.strip()
-        resp = self.http.request(method, self.base + path, json=body,
-                                 headers=headers, timeout=15)
-        return resp
+        url = path if re.match(r"https?://", path) else self.base + path
+        if upload:
+            files = {upload["field"]: (upload["filename"], UPLOAD_BYTES,
+                                       upload.get("content_type", "application/octet-stream"))}
+            return self.http.request(method, url, files=files, headers=headers, timeout=30)
+        return self.http.request(method, url, json=body, headers=headers, timeout=30)
 
     def reset(self, attempts=3):
         # Some lab APIs reseed with random data and occasionally fail (VAmPI's
@@ -82,14 +127,48 @@ class Target:
                 return
         raise RuntimeError(f"reset failed {attempts} times, last HTTP {resp.status_code}")
 
-    def login(self, username, password):
+    def login(self, ident):
         cfg = self.profile["login"]
-        body = fill(cfg["body"], {"username": username, "password": password})
-        resp = self.call(cfg["method"], cfg["path"], body=body)
+        resp = self.call(cfg["method"], cfg["path"], body=fill(cfg["body"], ident))
         try:
             return resp.json().get(cfg["token_field"])
         except ValueError:
             return None
+
+    def step(self, spec, values, token=None):
+        """Run one setup or provisioning step and return the values it captures.
+
+        A step fails (SetupError) on an HTTP error or a missing capture. Steps
+        with `retry` are repeated once a second, for values that arrive late
+        (for example an email delivered to MailHog).
+        """
+        values = {**values, "mail_base": self.mail_base}
+        path = fill(spec.get("url") or spec["path"], values)
+        body = fill(spec.get("body"), values)
+        upload = fill(spec.get("upload"), values)
+        use_token = token if spec.get("auth", True) else None
+        attempts = int(spec.get("retry", 1))
+        for attempt in range(attempts):
+            resp = self.call(spec["method"], path, use_token, body, upload)
+            if resp.status_code >= 400:
+                raise SetupError(f"{spec['method']} {path} returned HTTP {resp.status_code}")
+            try:
+                return capture(spec.get("capture", {}), resp)
+            except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+                if attempt + 1 < attempts:
+                    time.sleep(1)
+        raise SetupError(f"{spec['method']} {path}: expected value not found in the response")
+
+
+def capture(spec, resp):
+    out = {}
+    for name, how in spec.items():
+        if "json" in how:
+            out[name] = json_path(resp.json(), how["json"])
+        else:
+            text = mail_text(resp) if how.get("source") == "mailhog" else resp.text
+            out[name] = re.search(how["regex"], text).group(1)
+    return out
 
 
 def evidence(method, path, actor, resp):
@@ -113,48 +192,111 @@ def authorised(rule, actor, owner, identities):
     raise ValueError(f"unknown access type {access!r}")
 
 
-def run_case(target, rule, actor, owner, identities):
-    """Run one actor against one rule from a reset state and return a result row."""
-    target.reset()
-    tokens = {name: target.login(name, spec["password"]) for name, spec in identities.items()}
-    if not all(tokens.values()):
-        return {"verdict": INCONCLUSIVE, "note": "a seeded identity could not log in"}
+def new_identity(name, spec):
+    """Values for an account the checker creates itself (targets without reset)."""
+    tag = secrets.token_hex(4)
+    return {"username": f"cc{tag}", "name": f"cc{tag}", "email": f"cc{tag}@example.com",
+            "number": str(7000000000 + secrets.randbelow(999999999)),
+            "password": f"Cc!{tag}9x", **{k: v for k, v in spec.items() if k != "fresh"}}
+
+
+def prepare(target, identities):
+    """Make every identity ready to call the API; return (values, tokens) per identity.
+
+    Static identities log in with their profile credentials. Fresh identities
+    are created by the target's provision steps, which may capture further
+    values (for example the ID of the account's vehicle).
+    """
+    values, tokens = {}, {}
+    for name, spec in identities.items():
+        if spec.get("fresh"):
+            ident = new_identity(name, spec)
+            for st in target.profile.get("provision", []):
+                if st == "login":
+                    tokens[name] = target.login(ident)
+                    if not tokens[name]:
+                        raise SetupError(f"new account {name} could not log in")
+                else:
+                    ident.update(target.step(st, ident, tokens.get(name)))
+        else:
+            ident = {"username": name, **spec}
+            tokens[name] = target.login(ident)
+            if not tokens[name]:
+                raise SetupError(f"identity {name} could not log in")
+        values[name] = ident
+    return values, tokens
+
+
+def followup(target, c, values, tokens, owner):
+    who = c.get("as", ANONYMOUS)
+    who = owner if who == "owner" else who
+    path = fill(c["path"], values)
+    resp = target.call(c["method"], path, tokens.get(who), fill(c.get("body"), values))
+    return path, who, resp
+
+
+def run_case(target, rule, actor, owner, identities, state):
+    """Run one actor against one rule and return a result row."""
+    if "reset" in target.profile:
+        target.reset()
+        state["values"], state["tokens"] = prepare(target, identities)
+    idv, tokens = state["values"], state["tokens"]
 
     marker = "cc-" + secrets.token_hex(6)
-    values = {"marker": marker, "marker_alnum": marker.replace("-", "")}
-    obj = None
+    values = {"marker": marker, "marker_alnum": marker.replace("-", ""),
+              "marker_int": 11 + secrets.randbelow(89)}
+    setup_owner = owner or rule.get("object_owner")
+    if setup_owner:
+        values.update({f"owner_{k}": v for k, v in idv[setup_owner].items()})
     oracle = rule["oracle"]
 
     # Decide the object under test and create it where the rule says so.
+    obj = None
     if "setup" in rule:
-        obj = "book-" + secrets.token_hex(4)
-        s = rule["setup"]
-        r = target.call(s["method"], fill(s["path"], {"object": obj}),
-                        tokens[owner], fill(s.get("body"), {"object": obj, **values}))
-        if r.status_code >= 400:
-            return {"verdict": INCONCLUSIVE, "note": f"setup failed with HTTP {r.status_code}"}
+        steps = rule["setup"] if isinstance(rule["setup"], list) else [rule["setup"]]
+        values["object"] = "book-" + secrets.token_hex(4)   # default name for a new object
+        try:
+            for st in steps:
+                values.update(target.step(st, values, tokens[setup_owner]))
+        except SetupError as exc:
+            return {"verdict": INCONCLUSIVE, "note": f"setup failed: {exc}"}
+        obj = values["object"]
     elif rule.get("object") == "owner_username":
         obj = owner
+    elif "object" in rule:
+        obj = fill(rule["object"], values)
     elif "object_user" in rule:
         obj = rule["object_user"]
+    values["object"] = obj
 
-    path = fill(rule["path"], {"object": obj})
+    pre = None
+    if oracle["type"] == "followup_lacks":
+        # The value must be visible before the test request; otherwise its
+        # absence afterwards would prove nothing.
+        needle = fill(oracle["check"].get("marker", "{marker}"), values)
+        p, who, pre = followup(target, oracle["check"], values, tokens, setup_owner)
+        if needle not in pre.text:
+            return {"object": obj, "evidence": [evidence(oracle["check"]["method"], p, who, pre)],
+                    "verdict": INCONCLUSIVE,
+                    "note": f"before the test, the follow-up did not show {needle!r}"}
+
+    path = fill(rule["path"], values)
     body = fill(rule.get("body"), values)
     resp = target.call(rule["method"], path, tokens.get(actor), body)
     row = {"object": obj, "evidence": [evidence(rule["method"], path, actor, resp)]}
 
     # Oracles: confirm what actually happened.
     if oracle["type"] == "leak":
-        needle = oracle.get("marker", marker)
+        needle = fill(oracle.get("marker", "{marker}"), values)
         succeeded = resp.ok and needle in resp.text
         row["oracle"] = f"response contains {needle!r}: {succeeded}"
     elif oracle["type"] == "login_changed":
-        still_works = bool(target.login(owner, identities[owner]["password"]))
+        still_works = bool(target.login(idv[owner]))
         succeeded = not still_works
         row["oracle"] = f"owner {owner} can still log in with original password: {still_works}"
     elif oracle["type"] == "object_gone":
         c = oracle["check"]
-        check_path = fill(c["path"], {"object": obj})
+        check_path = fill(c["path"], values)
         check = target.call(c["method"], check_path)
         succeeded = check.status_code == c["gone_status"]
         row["evidence"].append(evidence(c["method"], check_path, "checker", check))
@@ -162,13 +304,18 @@ def run_case(target, rule, actor, owner, identities):
     elif oracle["type"] == "followup_contains":
         # A follow-up request shows whether the value written by the test request
         # is now stored on the object.
-        c = oracle["check"]
-        check_path = fill(c["path"], {"object": obj})
-        check = target.call(c["method"], check_path)
-        needle = fill(c.get("marker", "{marker}"), values)
+        needle = fill(oracle["check"].get("marker", "{marker}"), values)
+        p, who, check = followup(target, oracle["check"], values, tokens, setup_owner)
         succeeded = needle in check.text
-        row["evidence"].append(evidence(c["method"], check_path, "checker", check))
+        row["evidence"].append(evidence(oracle["check"]["method"], p, who, check))
         row["oracle"] = f"follow-up shows {needle!r} stored on {obj}: {succeeded}"
+    elif oracle["type"] == "followup_lacks":
+        # The object was visible to its owner before the test; it is gone if
+        # the same follow-up no longer shows it.
+        p, who, check = followup(target, oracle["check"], values, tokens, setup_owner)
+        succeeded = needle not in check.text
+        row["evidence"].append(evidence(oracle["check"]["method"], p, who, check))
+        row["oracle"] = f"follow-up no longer shows {needle!r}: {succeeded}"
     else:
         raise ValueError(f"unknown oracle {oracle['type']!r}")
 
@@ -194,15 +341,26 @@ def check(base_url, profile, policy):
     actors = list(identities) + [ANONYMOUS]
     results = []
     for rule in policy["rules"]:
+        state = {}
+        error = None
+        if "reset" not in profile:
+            # No reset endpoint: new accounts for every rule, so rules are independent.
+            try:
+                state["values"], state["tokens"] = prepare(target, identities)
+            except (requests.RequestException, SetupError) as exc:
+                error = f"provisioning failed: {exc}"
         for owner in owners_for(rule, identities):
             for actor in actors:
-                try:
-                    row = run_case(target, rule, actor, owner, identities)
-                except (requests.RequestException, RuntimeError) as exc:
-                    row = {"verdict": INCONCLUSIVE, "note": str(exc)}
+                if error:
+                    row = {"verdict": INCONCLUSIVE, "note": error}
+                else:
+                    try:
+                        row = run_case(target, rule, actor, owner, identities, state)
+                    except (requests.RequestException, RuntimeError) as exc:
+                        row = {"verdict": INCONCLUSIVE, "note": str(exc)}
                 row.update({"rule": rule["id"], "category": rule["category"],
                             "description": rule["description"], "actor": actor,
-                            "owner": owner})
+                            "owner": owner or rule.get("object_owner")})
                 results.append(row)
     return results
 
@@ -231,22 +389,23 @@ def write_reports(results, meta, out_dir):
     if not findings:
         lines.append("No violations of the policy were confirmed.")
     for i, f in enumerate(findings, 1):
-        ev = f["evidence"][0]
+        test_ev = next(e for e in f["evidence"] if e["actor"] == f["actor"])
         lines += [
             f"### {i}. {f['category']}: {f['rule']}",
             "",
             f"- Policy: {f['description']}",
             f"- Caller: `{f['actor']}`" + (f"; object owner: `{f['owner']}`" if f["owner"] else ""),
-            f"- Request: `{ev['request']}` returned HTTP {ev['status']}",
+            f"- Request: `{test_ev['request']}` returned HTTP {test_ev['status']}",
             f"- Confirmed by: {f['oracle']}",
-            f"- Response excerpt: `{ev['body_excerpt'][:160]}`",
+            f"- Response excerpt: `{test_ev['body_excerpt'][:160]}`",
             "",
         ]
     lines += ["## All test cases", "",
               "| Rule | Category | Caller | Owner | Expected | Verdict | HTTP | Oracle |",
               "|---|---|---|---|---|---|---|---|"]
     for r in results:
-        status = r["evidence"][0]["status"] if r.get("evidence") else ""
+        test_ev = next((e for e in r.get("evidence", []) if e["actor"] == r["actor"]), None)
+        status = test_ev["status"] if test_ev else ""
         lines.append(f"| {r['rule']} | {r['category']} | {r['actor']} | {r.get('owner') or ''} | "
                      f"{r.get('expected', '')} | {r['verdict']} | {status} | "
                      f"{r.get('oracle', r.get('note', ''))} |")
@@ -265,12 +424,15 @@ def main():
                    help="allow a non-local target; only for systems you are authorised to test")
     args = p.parse_args()
 
-    host = urlparse(args.base_url).hostname or ""
-    if not args.allow_remote and not is_local(host):
-        p.error(f"refusing to test {host!r}: not a local address. "
-                "Use --allow-remote only for systems you are authorised to test.")
-
     profile = yaml.safe_load(args.target.read_text(encoding="utf-8"))
+    hosts = [urlparse(args.base_url).hostname or ""]
+    if profile.get("mail_base"):
+        hosts.append(urlparse(profile["mail_base"]).hostname or "")
+    for host in hosts:
+        if not args.allow_remote and not is_local(host):
+            p.error(f"refusing to test {host!r}: not a local address. "
+                    "Use --allow-remote only for systems you are authorised to test.")
+
     policy = yaml.safe_load(args.policy.read_text(encoding="utf-8"))
     if policy.get("version") != 1:
         p.error("only policy version 1 is supported")

@@ -26,6 +26,16 @@ python -m checker.coverage --openapi http://127.0.0.1:5002/openapi.json --policy
 python scripts/evaluate.py evaluation/vampi.yaml --runs 5 --out results
 ```
 
+## Run against OWASP crAPI
+
+crAPI has no reset endpoint, so the checker creates two new user accounts for every rule and new objects for every test case. Start crAPI locally (its `deploy/docker` folder, `LISTEN_IP=127.0.0.1`), with MailHog on port 8025, then:
+
+```text
+python -m checker.coverage --openapi specs/crapi-1.1.5-openapi.json --policy policies/crapi-policy.yaml --out out/crapi-coverage
+python -m checker.live --base-url http://127.0.0.1:8888 --target targets/crapi.yaml --policy policies/crapi-policy.yaml --out out/crapi
+python scripts/evaluate.py evaluation/crapi.yaml --runs 5 --out results-crapi
+```
+
 ## Files
 
 | Path | Purpose |
@@ -34,6 +44,7 @@ python scripts/evaluate.py evaluation/vampi.yaml --runs 5 --out results
 | `checker/coverage.py` | Compares the policy with the API's OpenAPI description |
 | `scripts/evaluate.py`, `evaluation/vampi.yaml` | One-command evaluation; writes `results/evaluation.csv` and `results/summary.json` |
 | `checker/offline.py` | Day 1 offline check of the policy-comparison logic (synthetic inputs) |
+| `targets/crapi.yaml`, `policies/crapi-policy.yaml`, `specs/crapi-1.1.5-openapi.json` | crAPI target profile, pre-registered policy and the OpenAPI description it was written from |
 | `targets/vampi.yaml` | How to reset, log in to, and identify users of the target |
 | `policies/vampi-policy.yaml` | The intended access-control policy |
 | `scripts/score.py` | Scores a report against the ground truth |

@@ -23,7 +23,9 @@ METHODS = {"get", "put", "post", "delete", "patch", "head", "options"}
 
 
 def normalise(path):
-    """Replace every {parameter} with {} so /books/{book} matches /books/{object}."""
+    """Drop any query string and replace every {parameter} with {}, so that
+    /books/{book} matches /books/{object} and /report?id={object} matches /report."""
+    path = path.split("?", 1)[0]
     return re.sub(r"\{[^}]+\}", "{}", path.rstrip("/") or "/")
 
 

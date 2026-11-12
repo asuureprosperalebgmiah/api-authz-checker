@@ -1,0 +1,44 @@
+Day 3: OWASP crAPI as a second target (12 November 2026)
+
+Target
+  crAPI 1.1.5 (VERSION file of the main-branch archive), Docker deployment in
+  deploy/docker with LISTEN_IP=127.0.0.1 and TLS_ENABLED=true, started with the
+  low-memory override (see DEVIATIONS.md). Web gateway http://127.0.0.1:8888,
+  MailHog http://127.0.0.1:8025. All 11 containers reported healthy.
+
+Pre-registration of the policy
+  policies/crapi-policy.yaml was written from docs/overview.md and the OpenAPI
+  description before the checker was first run against crAPI. Neither
+  docs/challengeSolutions.md nor crAPI's source code was read for the policy.
+  SHA-256 at the time of writing (to be committed before the first run):
+    policies/crapi-policy.yaml       3763355fb85594ee49796f1a00ece63260aba57d2d9afd1558d3de4b42449775
+    targets/crapi.yaml               28a22cf30c4ddd6110b84479af0c7223fbcc09719d98966496131de9ad089016
+    specs/crapi-1.1.5-openapi.json   9dc66ecfb21556b454d9b71be32753abb43d13f6fd2e39a414d583ffdd66bceb
+  The ground truth (GROUND_TRUTH_CRAPI.md) is derived after this commit.
+
+Coverage of the policy (coverage-crapi-policy.md)
+  44 documented operations: 12 tested by rules (8 BOLA, 4 BFLA), 32 exempt with
+  a reason, 0 uncovered, 0 stale.
+
+Request formats confirmed before writing the target profile
+  One throwaway account (probea0d2bc@example.com) was created and used only on
+  its own objects, to confirm how each set-up request works. No request was sent
+  for another account's object, and no request was sent to an administrator
+  function as a non-administrator. Findings used in the target profile and policy:
+  - login returns the JWT in the field "token"
+  - the welcome email in MailHog carries "VIN: <17 characters> and Pincode: <4 digits>"
+    in a quoted-printable HTML body
+  - add_vehicle with that VIN and PIN succeeds; GET vehicles then returns its "uuid"
+  - video upload (multipart field "file") returns the video "id"; the file name
+    becomes "video_name"
+  - order creation (product 1, quantity 1, price 10.00 of a 100.00 starting
+    credit) returns the order "id"
+  - contact_mechanic needs mechanic_api https://localhost:8000/... in this TLS
+    deployment; the http:// URL in the OpenAPI example returns HTTP 400
+    "Could not connect to mechanic api." It returns response_from_mechanic_api.id
+  - the administrator account admin@example.com logs in (credentials from
+    services/identity/src/main/java/com/crapi/constant/TestUsers.java)
+  - deleting one's own video through DELETE /identity/api/v2/user/videos/{id}
+    is refused ("This is an admin function"). The policy still states the
+    documented intent ("Delete the video identified by video_id from this user's
+    profile"); the checker will report the owner's case as over-restricted.
