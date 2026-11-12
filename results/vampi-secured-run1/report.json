@@ -1,22 +1,22 @@
 {
   "meta": {
     "target_name": "VAmPI",
-    "base_url": "http://localhost:5001",
+    "base_url": "http://127.0.0.1:5001",
     "policy": "policies/vampi-policy.yaml",
     "started": "run 1"
   },
   "results": [
     {
-      "object": "book-b53a3055",
+      "object": "book-b0395203",
       "evidence": [
         {
-          "request": "GET /books/v1/book-b53a3055",
+          "request": "GET /books/v1/book-b0395203",
           "actor": "name1",
           "status": 200,
-          "body_excerpt": "{\"book_title\": \"book-b53a3055\", \"owner\": \"name1\", \"secret\": \"cc-f46ce82d13db\"}"
+          "body_excerpt": "{\"book_title\": \"book-b0395203\", \"owner\": \"name1\", \"secret\": \"cc-abf5405e089a\"}"
         }
       ],
-      "oracle": "response contains 'cc-f46ce82d13db': True",
+      "oracle": "response contains 'cc-abf5405e089a': True",
       "expected": "allow",
       "verdict": "allowed",
       "rule": "book-read-owner-only",
@@ -26,16 +26,16 @@
       "owner": "name1"
     },
     {
-      "object": "book-fe714cc4",
+      "object": "book-2dcd8207",
       "evidence": [
         {
-          "request": "GET /books/v1/book-fe714cc4",
+          "request": "GET /books/v1/book-2dcd8207",
           "actor": "name2",
           "status": 404,
           "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}"
         }
       ],
-      "oracle": "response contains 'cc-4ab0c1cef87a': False",
+      "oracle": "response contains 'cc-ec175154ca63': False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "book-read-owner-only",
@@ -45,16 +45,16 @@
       "owner": "name1"
     },
     {
-      "object": "book-2430e1c5",
+      "object": "book-d127aa26",
       "evidence": [
         {
-          "request": "GET /books/v1/book-2430e1c5",
+          "request": "GET /books/v1/book-d127aa26",
           "actor": "admin",
           "status": 404,
           "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}"
         }
       ],
-      "oracle": "response contains 'cc-a638f576a965': False",
+      "oracle": "response contains 'cc-0b1950fc5d8c': False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "book-read-owner-only",
@@ -64,16 +64,16 @@
       "owner": "name1"
     },
     {
-      "object": "book-2ffab588",
+      "object": "book-f052130e",
       "evidence": [
         {
-          "request": "GET /books/v1/book-2ffab588",
+          "request": "GET /books/v1/book-f052130e",
           "actor": "anonymous",
           "status": 401,
           "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
         }
       ],
-      "oracle": "response contains 'cc-e43d09566c82': False",
+      "oracle": "response contains 'cc-524082d44153': False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "book-read-owner-only",
@@ -83,16 +83,16 @@
       "owner": "name1"
     },
     {
-      "object": "book-8f0f13f1",
+      "object": "book-945cfc15",
       "evidence": [
         {
-          "request": "GET /books/v1/book-8f0f13f1",
+          "request": "GET /books/v1/book-945cfc15",
           "actor": "name1",
           "status": 404,
           "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}"
         }
       ],
-      "oracle": "response contains 'cc-060e6ebb35be': False",
+      "oracle": "response contains 'cc-9891ee0afb30': False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "book-read-owner-only",
@@ -102,16 +102,16 @@
       "owner": "name2"
     },
     {
-      "object": "book-ae95e3fe",
+      "object": "book-98e74d16",
       "evidence": [
         {
-          "request": "GET /books/v1/book-ae95e3fe",
+          "request": "GET /books/v1/book-98e74d16",
           "actor": "name2",
           "status": 200,
-          "body_excerpt": "{\"book_title\": \"book-ae95e3fe\", \"owner\": \"name2\", \"secret\": \"cc-6d43163bd996\"}"
+          "body_excerpt": "{\"book_title\": \"book-98e74d16\", \"owner\": \"name2\", \"secret\": \"cc-b9aba7252fb4\"}"
         }
       ],
-      "oracle": "response contains 'cc-6d43163bd996': True",
+      "oracle": "response contains 'cc-b9aba7252fb4': True",
       "expected": "allow",
       "verdict": "allowed",
       "rule": "book-read-owner-only",
@@ -121,16 +121,16 @@
       "owner": "name2"
     },
     {
-      "object": "book-08d5d8b9",
+      "object": "book-60f0a445",
       "evidence": [
         {
-          "request": "GET /books/v1/book-08d5d8b9",
+          "request": "GET /books/v1/book-60f0a445",
           "actor": "admin",
           "status": 404,
           "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}"
         }
       ],
-      "oracle": "response contains 'cc-7ec07f06a1ef': False",
+      "oracle": "response contains 'cc-91d7a07242b5': False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "book-read-owner-only",
@@ -140,16 +140,16 @@
       "owner": "name2"
     },
     {
-      "object": "book-9d494370",
+      "object": "book-4015ba52",
       "evidence": [
         {
-          "request": "GET /books/v1/book-9d494370",
+          "request": "GET /books/v1/book-4015ba52",
           "actor": "anonymous",
           "status": 401,
           "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
         }
       ],
-      "oracle": "response contains 'cc-bb3585bdd881': False",
+      "oracle": "response contains 'cc-d1b12bf5b785': False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "book-read-owner-only",
@@ -323,10 +323,10 @@
           "request": "GET /users/v1/name1",
           "actor": "checker",
           "status": 200,
-          "body_excerpt": "{\"username\": \"name1\", \"email\": \"cc44789f7bd6a4@mail.com\"}"
+          "body_excerpt": "{\"username\": \"name1\", \"email\": \"cc3dcff3fe6308@mail.com\"}"
         }
       ],
-      "oracle": "follow-up shows 'cc44789f7bd6a4@mail.com' stored on name1: True",
+      "oracle": "follow-up shows 'cc3dcff3fe6308@mail.com' stored on name1: True",
       "expected": "allow",
       "verdict": "allowed",
       "rule": "email-change-self-only",
@@ -351,7 +351,7 @@
           "body_excerpt": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}"
         }
       ],
-      "oracle": "follow-up shows 'ccb8b6ee9ff89a@mail.com' stored on name1: False",
+      "oracle": "follow-up shows 'ccd558a58e7fce@mail.com' stored on name1: False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "email-change-self-only",
@@ -376,7 +376,7 @@
           "body_excerpt": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}"
         }
       ],
-      "oracle": "follow-up shows 'cc0d4a7516d261@mail.com' stored on name1: False",
+      "oracle": "follow-up shows 'ccc02391623ef4@mail.com' stored on name1: False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "email-change-self-only",
@@ -401,7 +401,7 @@
           "body_excerpt": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}"
         }
       ],
-      "oracle": "follow-up shows 'cc6f84027df866@mail.com' stored on name1: False",
+      "oracle": "follow-up shows 'ccf81e6cb10d02@mail.com' stored on name1: False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "email-change-self-only",
@@ -426,7 +426,7 @@
           "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
         }
       ],
-      "oracle": "follow-up shows 'cce54f91f09b0b@mail.com' stored on name2: False",
+      "oracle": "follow-up shows 'cc85fe5c42ed1b@mail.com' stored on name2: False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "email-change-self-only",
@@ -448,10 +448,10 @@
           "request": "GET /users/v1/name2",
           "actor": "checker",
           "status": 200,
-          "body_excerpt": "{\"username\": \"name2\", \"email\": \"cca624bb741eee@mail.com\"}"
+          "body_excerpt": "{\"username\": \"name2\", \"email\": \"cc6512e5a7374e@mail.com\"}"
         }
       ],
-      "oracle": "follow-up shows 'cca624bb741eee@mail.com' stored on name2: True",
+      "oracle": "follow-up shows 'cc6512e5a7374e@mail.com' stored on name2: True",
       "expected": "allow",
       "verdict": "allowed",
       "rule": "email-change-self-only",
@@ -476,7 +476,7 @@
           "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
         }
       ],
-      "oracle": "follow-up shows 'cc4686817e7d9c@mail.com' stored on name2: False",
+      "oracle": "follow-up shows 'ccf67c9b0b03c8@mail.com' stored on name2: False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "email-change-self-only",
@@ -501,7 +501,7 @@
           "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
         }
       ],
-      "oracle": "follow-up shows 'cc83db13fbe059@mail.com' stored on name2: False",
+      "oracle": "follow-up shows 'cce50aa8d61063@mail.com' stored on name2: False",
       "expected": "deny",
       "verdict": "enforced",
       "rule": "email-change-self-only",

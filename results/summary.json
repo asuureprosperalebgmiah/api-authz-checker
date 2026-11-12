@@ -12,8 +12,8 @@
       "expected_violations": 11,
       "runs": 5,
       "all_runs_identical_scores": true,
-      "seconds_median": 393.77,
-      "seconds_max": 396.14
+      "seconds_median": 8.1,
+      "seconds_max": 8.62
     },
     "vampi-secured": {
       "coverage": {
@@ -25,8 +25,8 @@
       "expected_violations": 3,
       "runs": 5,
       "all_runs_identical_scores": true,
-      "seconds_median": 394.13,
-      "seconds_max": 394.53
+      "seconds_median": 8.61,
+      "seconds_max": 10.48
     }
   }
 }

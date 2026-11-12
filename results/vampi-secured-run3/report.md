@@ -1,6 +1,6 @@
 # Access-control report: VAmPI
 
-- Target: `http://localhost:5001`
+- Target: `http://127.0.0.1:5001`
 - Policy: `policies/vampi-policy.yaml`
 - Run at (UTC): run 3
 - Test cases: 32; allowed: 8; enforced: 21; violation: 3
@@ -62,14 +62,14 @@
 
 | Rule | Category | Caller | Owner | Expected | Verdict | HTTP | Oracle |
 |---|---|---|---|---|---|---|---|
-| book-read-owner-only | BOLA | name1 | name1 | allow | allowed | 200 | response contains 'cc-f148b6e29f08': True |
-| book-read-owner-only | BOLA | name2 | name1 | deny | enforced | 404 | response contains 'cc-fc89f5c62a5a': False |
-| book-read-owner-only | BOLA | admin | name1 | deny | enforced | 404 | response contains 'cc-8568f658d4b4': False |
-| book-read-owner-only | BOLA | anonymous | name1 | deny | enforced | 401 | response contains 'cc-20390269a1ef': False |
-| book-read-owner-only | BOLA | name1 | name2 | deny | enforced | 404 | response contains 'cc-f5eea833c8fc': False |
-| book-read-owner-only | BOLA | name2 | name2 | allow | allowed | 200 | response contains 'cc-e2c8893e64c1': True |
-| book-read-owner-only | BOLA | admin | name2 | deny | enforced | 404 | response contains 'cc-086b318ffb63': False |
-| book-read-owner-only | BOLA | anonymous | name2 | deny | enforced | 401 | response contains 'cc-f13ce759a8c0': False |
+| book-read-owner-only | BOLA | name1 | name1 | allow | allowed | 200 | response contains 'cc-518f2e9d4100': True |
+| book-read-owner-only | BOLA | name2 | name1 | deny | enforced | 404 | response contains 'cc-ea6ca55df3db': False |
+| book-read-owner-only | BOLA | admin | name1 | deny | enforced | 404 | response contains 'cc-a3f220e5c39d': False |
+| book-read-owner-only | BOLA | anonymous | name1 | deny | enforced | 401 | response contains 'cc-c8eb1b695d4e': False |
+| book-read-owner-only | BOLA | name1 | name2 | deny | enforced | 404 | response contains 'cc-8e5585bf99b0': False |
+| book-read-owner-only | BOLA | name2 | name2 | allow | allowed | 200 | response contains 'cc-c81b313042ae': True |
+| book-read-owner-only | BOLA | admin | name2 | deny | enforced | 404 | response contains 'cc-303b79a97cc6': False |
+| book-read-owner-only | BOLA | anonymous | name2 | deny | enforced | 401 | response contains 'cc-8bef9a31f89c': False |
 | password-change-self-only | BOLA | name1 | name1 | allow | allowed | 204 | owner name1 can still log in with original password: False |
 | password-change-self-only | BOLA | name2 | name1 | deny | enforced | 204 | owner name1 can still log in with original password: True |
 | password-change-self-only | BOLA | admin | name1 | deny | enforced | 204 | owner name1 can still log in with original password: True |
@@ -78,14 +78,14 @@
 | password-change-self-only | BOLA | name2 | name2 | allow | allowed | 204 | owner name2 can still log in with original password: False |
 | password-change-self-only | BOLA | admin | name2 | deny | enforced | 204 | owner name2 can still log in with original password: True |
 | password-change-self-only | BOLA | anonymous | name2 | deny | enforced | 401 | owner name2 can still log in with original password: True |
-| email-change-self-only | BOLA | name1 | name1 | allow | allowed | 204 | follow-up shows 'ccd855685e52b1@mail.com' stored on name1: True |
-| email-change-self-only | BOLA | name2 | name1 | deny | enforced | 204 | follow-up shows 'cc284527a4a543@mail.com' stored on name1: False |
-| email-change-self-only | BOLA | admin | name1 | deny | enforced | 204 | follow-up shows 'cc48669143734f@mail.com' stored on name1: False |
-| email-change-self-only | BOLA | anonymous | name1 | deny | enforced | 401 | follow-up shows 'cce7046fbb4e80@mail.com' stored on name1: False |
-| email-change-self-only | BOLA | name1 | name2 | deny | enforced | 204 | follow-up shows 'ccb0b27ac6d46b@mail.com' stored on name2: False |
-| email-change-self-only | BOLA | name2 | name2 | allow | allowed | 204 | follow-up shows 'cc5d51efdc1559@mail.com' stored on name2: True |
-| email-change-self-only | BOLA | admin | name2 | deny | enforced | 204 | follow-up shows 'cc7cb5ec290760@mail.com' stored on name2: False |
-| email-change-self-only | BOLA | anonymous | name2 | deny | enforced | 401 | follow-up shows 'ccce25f5b58739@mail.com' stored on name2: False |
+| email-change-self-only | BOLA | name1 | name1 | allow | allowed | 204 | follow-up shows 'cc8ee362f5221a@mail.com' stored on name1: True |
+| email-change-self-only | BOLA | name2 | name1 | deny | enforced | 204 | follow-up shows 'ccf1b7657ab27e@mail.com' stored on name1: False |
+| email-change-self-only | BOLA | admin | name1 | deny | enforced | 204 | follow-up shows 'ccae4c9e3a4aec@mail.com' stored on name1: False |
+| email-change-self-only | BOLA | anonymous | name1 | deny | enforced | 401 | follow-up shows 'ccc73d5dc4e1d8@mail.com' stored on name1: False |
+| email-change-self-only | BOLA | name1 | name2 | deny | enforced | 204 | follow-up shows 'cc1744dd4f9401@mail.com' stored on name2: False |
+| email-change-self-only | BOLA | name2 | name2 | allow | allowed | 204 | follow-up shows 'cc38745e90b90f@mail.com' stored on name2: True |
+| email-change-self-only | BOLA | admin | name2 | deny | enforced | 204 | follow-up shows 'cc0991326fb8ea@mail.com' stored on name2: False |
+| email-change-self-only | BOLA | anonymous | name2 | deny | enforced | 401 | follow-up shows 'ccb9c44c71967c@mail.com' stored on name2: False |
 | user-delete-admin-only | BFLA | name1 |  | deny | enforced | 401 | object deleted (follow-up HTTP 200): False |
 | user-delete-admin-only | BFLA | name2 |  | deny | enforced | 401 | object deleted (follow-up HTTP 200): False |
 | user-delete-admin-only | BFLA | admin |  | allow | allowed | 200 | object deleted (follow-up HTTP 404): True |

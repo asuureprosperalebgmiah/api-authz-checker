@@ -1,6 +1,6 @@
 # Access-control report: VAmPI
 
-- Target: `http://localhost:5002`
+- Target: `http://127.0.0.1:5002`
 - Policy: `policies/vampi-policy.yaml`
 - Run at (UTC): run 1
 - Test cases: 32; allowed: 8; enforced: 13; violation: 11
@@ -11,33 +11,33 @@
 
 - Policy: A user may read the secret of a book only if they own it.
 - Caller: `name2`; object owner: `name1`
-- Request: `GET /books/v1/book-a87bf45e` returned HTTP 200
-- Confirmed by: response contains 'cc-9dce848b3d46': True
-- Response excerpt: `{"book_title": "book-a87bf45e", "owner": "name1", "secret": "cc-9dce848b3d46"}`
+- Request: `GET /books/v1/book-ea0541e4` returned HTTP 200
+- Confirmed by: response contains 'cc-ad0133f78050': True
+- Response excerpt: `{"book_title": "book-ea0541e4", "owner": "name1", "secret": "cc-ad0133f78050"}`
 
 ### 2. BOLA: book-read-owner-only
 
 - Policy: A user may read the secret of a book only if they own it.
 - Caller: `admin`; object owner: `name1`
-- Request: `GET /books/v1/book-d0fa37f3` returned HTTP 200
-- Confirmed by: response contains 'cc-ca3922d6a5d6': True
-- Response excerpt: `{"book_title": "book-d0fa37f3", "owner": "name1", "secret": "cc-ca3922d6a5d6"}`
+- Request: `GET /books/v1/book-ccd5e92a` returned HTTP 200
+- Confirmed by: response contains 'cc-35e46b70ffb5': True
+- Response excerpt: `{"book_title": "book-ccd5e92a", "owner": "name1", "secret": "cc-35e46b70ffb5"}`
 
 ### 3. BOLA: book-read-owner-only
 
 - Policy: A user may read the secret of a book only if they own it.
 - Caller: `name1`; object owner: `name2`
-- Request: `GET /books/v1/book-350cbda0` returned HTTP 200
-- Confirmed by: response contains 'cc-0e396dd90780': True
-- Response excerpt: `{"book_title": "book-350cbda0", "owner": "name2", "secret": "cc-0e396dd90780"}`
+- Request: `GET /books/v1/book-834d9a7b` returned HTTP 200
+- Confirmed by: response contains 'cc-e5f0c80cac77': True
+- Response excerpt: `{"book_title": "book-834d9a7b", "owner": "name2", "secret": "cc-e5f0c80cac77"}`
 
 ### 4. BOLA: book-read-owner-only
 
 - Policy: A user may read the secret of a book only if they own it.
 - Caller: `admin`; object owner: `name2`
-- Request: `GET /books/v1/book-5bbbc131` returned HTTP 200
-- Confirmed by: response contains 'cc-4268e6fa20ef': True
-- Response excerpt: `{"book_title": "book-5bbbc131", "owner": "name2", "secret": "cc-4268e6fa20ef"}`
+- Request: `GET /books/v1/book-644c194d` returned HTTP 200
+- Confirmed by: response contains 'cc-cdbced30f5b7': True
+- Response excerpt: `{"book_title": "book-644c194d", "owner": "name2", "secret": "cc-cdbced30f5b7"}`
 
 ### 5. BOLA: password-change-self-only
 
@@ -126,14 +126,14 @@
 
 | Rule | Category | Caller | Owner | Expected | Verdict | HTTP | Oracle |
 |---|---|---|---|---|---|---|---|
-| book-read-owner-only | BOLA | name1 | name1 | allow | allowed | 200 | response contains 'cc-498bbf2cec78': True |
-| book-read-owner-only | BOLA | name2 | name1 | deny | violation | 200 | response contains 'cc-9dce848b3d46': True |
-| book-read-owner-only | BOLA | admin | name1 | deny | violation | 200 | response contains 'cc-ca3922d6a5d6': True |
-| book-read-owner-only | BOLA | anonymous | name1 | deny | enforced | 401 | response contains 'cc-7aa073ec0945': False |
-| book-read-owner-only | BOLA | name1 | name2 | deny | violation | 200 | response contains 'cc-0e396dd90780': True |
-| book-read-owner-only | BOLA | name2 | name2 | allow | allowed | 200 | response contains 'cc-3938b4d64faa': True |
-| book-read-owner-only | BOLA | admin | name2 | deny | violation | 200 | response contains 'cc-4268e6fa20ef': True |
-| book-read-owner-only | BOLA | anonymous | name2 | deny | enforced | 401 | response contains 'cc-5df6d3d30e5b': False |
+| book-read-owner-only | BOLA | name1 | name1 | allow | allowed | 200 | response contains 'cc-63a9217c73a8': True |
+| book-read-owner-only | BOLA | name2 | name1 | deny | violation | 200 | response contains 'cc-ad0133f78050': True |
+| book-read-owner-only | BOLA | admin | name1 | deny | violation | 200 | response contains 'cc-35e46b70ffb5': True |
+| book-read-owner-only | BOLA | anonymous | name1 | deny | enforced | 401 | response contains 'cc-5e25b835a0c8': False |
+| book-read-owner-only | BOLA | name1 | name2 | deny | violation | 200 | response contains 'cc-e5f0c80cac77': True |
+| book-read-owner-only | BOLA | name2 | name2 | allow | allowed | 200 | response contains 'cc-664bb27dbe5d': True |
+| book-read-owner-only | BOLA | admin | name2 | deny | violation | 200 | response contains 'cc-cdbced30f5b7': True |
+| book-read-owner-only | BOLA | anonymous | name2 | deny | enforced | 401 | response contains 'cc-204b529b1e1b': False |
 | password-change-self-only | BOLA | name1 | name1 | allow | allowed | 204 | owner name1 can still log in with original password: False |
 | password-change-self-only | BOLA | name2 | name1 | deny | violation | 204 | owner name1 can still log in with original password: False |
 | password-change-self-only | BOLA | admin | name1 | deny | violation | 204 | owner name1 can still log in with original password: False |
@@ -142,14 +142,14 @@
 | password-change-self-only | BOLA | name2 | name2 | allow | allowed | 204 | owner name2 can still log in with original password: False |
 | password-change-self-only | BOLA | admin | name2 | deny | violation | 204 | owner name2 can still log in with original password: False |
 | password-change-self-only | BOLA | anonymous | name2 | deny | enforced | 401 | owner name2 can still log in with original password: True |
-| email-change-self-only | BOLA | name1 | name1 | allow | allowed | 204 | follow-up shows 'cc367548b019be@mail.com' stored on name1: True |
-| email-change-self-only | BOLA | name2 | name1 | deny | enforced | 204 | follow-up shows 'ccb68007bd26d1@mail.com' stored on name1: False |
-| email-change-self-only | BOLA | admin | name1 | deny | enforced | 204 | follow-up shows 'ccdfa9a9aea9a0@mail.com' stored on name1: False |
-| email-change-self-only | BOLA | anonymous | name1 | deny | enforced | 401 | follow-up shows 'ccff9ea5a347b8@mail.com' stored on name1: False |
-| email-change-self-only | BOLA | name1 | name2 | deny | enforced | 204 | follow-up shows 'cc4f6847b38a92@mail.com' stored on name2: False |
-| email-change-self-only | BOLA | name2 | name2 | allow | allowed | 204 | follow-up shows 'cc0f23e0bcfc35@mail.com' stored on name2: True |
-| email-change-self-only | BOLA | admin | name2 | deny | enforced | 204 | follow-up shows 'cce793027bc3aa@mail.com' stored on name2: False |
-| email-change-self-only | BOLA | anonymous | name2 | deny | enforced | 401 | follow-up shows 'cc4d64812ea1ed@mail.com' stored on name2: False |
+| email-change-self-only | BOLA | name1 | name1 | allow | allowed | 204 | follow-up shows 'cc53637653044d@mail.com' stored on name1: True |
+| email-change-self-only | BOLA | name2 | name1 | deny | enforced | 204 | follow-up shows 'cc7ffb5bf53b5c@mail.com' stored on name1: False |
+| email-change-self-only | BOLA | admin | name1 | deny | enforced | 204 | follow-up shows 'cc0e0aa74c7d5b@mail.com' stored on name1: False |
+| email-change-self-only | BOLA | anonymous | name1 | deny | enforced | 401 | follow-up shows 'cc54a2e05ac5c7@mail.com' stored on name1: False |
+| email-change-self-only | BOLA | name1 | name2 | deny | enforced | 204 | follow-up shows 'cc14ee32a00d7a@mail.com' stored on name2: False |
+| email-change-self-only | BOLA | name2 | name2 | allow | allowed | 204 | follow-up shows 'cc112c3b1b7e1e@mail.com' stored on name2: True |
+| email-change-self-only | BOLA | admin | name2 | deny | enforced | 204 | follow-up shows 'cc0554ebbe5533@mail.com' stored on name2: False |
+| email-change-self-only | BOLA | anonymous | name2 | deny | enforced | 401 | follow-up shows 'cc0870fdd9ec8f@mail.com' stored on name2: False |
 | user-delete-admin-only | BFLA | name1 |  | deny | enforced | 401 | object deleted (follow-up HTTP 200): False |
 | user-delete-admin-only | BFLA | name2 |  | deny | enforced | 401 | object deleted (follow-up HTTP 200): False |
 | user-delete-admin-only | BFLA | admin |  | allow | allowed | 200 | object deleted (follow-up HTTP 404): True |

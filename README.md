@@ -11,8 +11,8 @@ The checker tests a REST API against a written access-control policy. It sends e
 ```text
 pip install -r requirements.txt
 docker compose up -d                                   # secured build on 5001, vulnerable on 5002
-python -m checker.live --base-url http://localhost:5002 --target targets/vampi.yaml --policy policies/vampi-policy.yaml --out out/vulnerable
-python -m checker.live --base-url http://localhost:5001 --target targets/vampi.yaml --policy policies/vampi-policy.yaml --out out/secured
+python -m checker.live --base-url http://127.0.0.1:5002 --target targets/vampi.yaml --policy policies/vampi-policy.yaml --out out/vulnerable
+python -m checker.live --base-url http://127.0.0.1:5001 --target targets/vampi.yaml --policy policies/vampi-policy.yaml --out out/secured
 python scripts/score.py evidence/ground_truth.json vulnerable out/vulnerable/report.json
 python scripts/score.py evidence/ground_truth.json secured out/secured/report.json
 ```
@@ -22,7 +22,7 @@ The checker exits with code 1 when it confirms a violation, so it can fail a CI 
 Check that the policy accounts for every documented operation, and run the full evaluation (coverage, 5 runs per build, scoring, status-only baseline, timing):
 
 ```text
-python -m checker.coverage --openapi http://localhost:5002/openapi.json --policy policies/vampi-policy.yaml --out out/coverage
+python -m checker.coverage --openapi http://127.0.0.1:5002/openapi.json --policy policies/vampi-policy.yaml --out out/coverage
 python scripts/evaluate.py evaluation/vampi.yaml --runs 5 --out results
 ```
 
