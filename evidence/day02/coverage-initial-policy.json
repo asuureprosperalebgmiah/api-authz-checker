@@ -1,0 +1,98 @@
+{
+  "openapi": "http://localhost:5002/openapi.json",
+  "policy": "policies/vampi-policy.yaml",
+  "counts": {
+    "tested": 4,
+    "exempt": 0,
+    "uncovered": 10,
+    "documented_operations": 14,
+    "stale": 0
+  },
+  "operations": [
+    {
+      "method": "DELETE",
+      "path": "/users/v1/{}",
+      "status": "tested",
+      "by": "user-delete-admin-only"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "GET",
+      "path": "/books/v1",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "GET",
+      "path": "/books/v1/{}",
+      "status": "tested",
+      "by": "book-read-owner-only"
+    },
+    {
+      "method": "GET",
+      "path": "/createdb",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1/_debug",
+      "status": "tested",
+      "by": "debug-endpoint-admin-only"
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1/{}",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "POST",
+      "path": "/books/v1",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "POST",
+      "path": "/users/v1/login",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "POST",
+      "path": "/users/v1/register",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{}/email",
+      "status": "uncovered",
+      "by": ""
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{}/password",
+      "status": "tested",
+      "by": "password-change-self-only"
+    }
+  ],
+  "stale": []
+}

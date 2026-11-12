@@ -19,11 +19,20 @@ python scripts/score.py evidence/ground_truth.json secured out/secured/report.js
 
 The checker exits with code 1 when it confirms a violation, so it can fail a CI build.
 
+Check that the policy accounts for every documented operation, and run the full evaluation (coverage, 5 runs per build, scoring, status-only baseline, timing):
+
+```text
+python -m checker.coverage --openapi http://localhost:5002/openapi.json --policy policies/vampi-policy.yaml --out out/coverage
+python scripts/evaluate.py evaluation/vampi.yaml --runs 5 --out results
+```
+
 ## Files
 
 | Path | Purpose |
 |---|---|
 | `checker/live.py` | The checker |
+| `checker/coverage.py` | Compares the policy with the API's OpenAPI description |
+| `scripts/evaluate.py`, `evaluation/vampi.yaml` | One-command evaluation; writes `results/evaluation.csv` and `results/summary.json` |
 | `checker/offline.py` | Day 1 offline check of the policy-comparison logic (synthetic inputs) |
 | `targets/vampi.yaml` | How to reset, log in to, and identify users of the target |
 | `policies/vampi-policy.yaml` | The intended access-control policy |

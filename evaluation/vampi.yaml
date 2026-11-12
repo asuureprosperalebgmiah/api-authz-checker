@@ -1,0 +1,7 @@
+# Evaluation set-up for VAmPI: both builds, scored against the source-derived ground truth.
+target: targets/vampi.yaml
+policy: policies/vampi-policy.yaml
+ground_truth: evidence/ground_truth.json
+builds:
+  - {name: vampi-vulnerable, base_url: "http://localhost:5002", truth_key: vulnerable}
+  - {name: vampi-secured, base_url: "http://localhost:5001", truth_key: secured}

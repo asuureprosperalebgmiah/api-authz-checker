@@ -121,6 +121,7 @@ def run_case(target, rule, actor, owner, identities):
         return {"verdict": INCONCLUSIVE, "note": "a seeded identity could not log in"}
 
     marker = "cc-" + secrets.token_hex(6)
+    values = {"marker": marker, "marker_alnum": marker.replace("-", "")}
     obj = None
     oracle = rule["oracle"]
 
@@ -129,7 +130,7 @@ def run_case(target, rule, actor, owner, identities):
         obj = "book-" + secrets.token_hex(4)
         s = rule["setup"]
         r = target.call(s["method"], fill(s["path"], {"object": obj}),
-                        tokens[owner], fill(s.get("body"), {"object": obj, "marker": marker}))
+                        tokens[owner], fill(s.get("body"), {"object": obj, **values}))
         if r.status_code >= 400:
             return {"verdict": INCONCLUSIVE, "note": f"setup failed with HTTP {r.status_code}"}
     elif rule.get("object") == "owner_username":
@@ -138,7 +139,7 @@ def run_case(target, rule, actor, owner, identities):
         obj = rule["object_user"]
 
     path = fill(rule["path"], {"object": obj})
-    body = fill(rule.get("body"), {"marker": marker})
+    body = fill(rule.get("body"), values)
     resp = target.call(rule["method"], path, tokens.get(actor), body)
     row = {"object": obj, "evidence": [evidence(rule["method"], path, actor, resp)]}
 
@@ -158,6 +159,16 @@ def run_case(target, rule, actor, owner, identities):
         succeeded = check.status_code == c["gone_status"]
         row["evidence"].append(evidence(c["method"], check_path, "checker", check))
         row["oracle"] = f"object deleted (follow-up HTTP {check.status_code}): {succeeded}"
+    elif oracle["type"] == "followup_contains":
+        # A follow-up request shows whether the value written by the test request
+        # is now stored on the object.
+        c = oracle["check"]
+        check_path = fill(c["path"], {"object": obj})
+        check = target.call(c["method"], check_path)
+        needle = fill(c.get("marker", "{marker}"), values)
+        succeeded = needle in check.text
+        row["evidence"].append(evidence(c["method"], check_path, "checker", check))
+        row["oracle"] = f"follow-up shows {needle!r} stored on {obj}: {succeeded}"
     else:
         raise ValueError(f"unknown oracle {oracle['type']!r}")
 

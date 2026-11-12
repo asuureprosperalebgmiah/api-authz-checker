@@ -1,0 +1,32 @@
+{
+  "config": "evaluation/vampi.yaml",
+  "runs_per_build": 5,
+  "builds": {
+    "vampi-vulnerable": {
+      "coverage": {
+        "tested": 5,
+        "exempt": 9,
+        "uncovered": 0,
+        "stale": 0
+      },
+      "expected_violations": 11,
+      "runs": 5,
+      "all_runs_identical_scores": true,
+      "seconds_median": 1.42,
+      "seconds_max": 1.59
+    },
+    "vampi-secured": {
+      "coverage": {
+        "tested": 5,
+        "exempt": 9,
+        "uncovered": 0,
+        "stale": 0
+      },
+      "expected_violations": 3,
+      "runs": 5,
+      "all_runs_identical_scores": true,
+      "seconds_median": 1.47,
+      "seconds_max": 1.63
+    }
+  }
+}

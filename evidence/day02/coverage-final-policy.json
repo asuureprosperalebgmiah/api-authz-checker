@@ -1,0 +1,98 @@
+{
+  "openapi": "http://localhost:5002/openapi.json",
+  "policy": "policies/vampi-policy.yaml",
+  "counts": {
+    "tested": 5,
+    "exempt": 9,
+    "uncovered": 0,
+    "documented_operations": 14,
+    "stale": 0
+  },
+  "operations": [
+    {
+      "method": "DELETE",
+      "path": "/users/v1/{}",
+      "status": "tested",
+      "by": "user-delete-admin-only"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": "exempt",
+      "by": "Service banner; returns no user data"
+    },
+    {
+      "method": "GET",
+      "path": "/books/v1",
+      "status": "exempt",
+      "by": "Public list of book titles and owners; secrets are not returned"
+    },
+    {
+      "method": "GET",
+      "path": "/books/v1/{}",
+      "status": "tested",
+      "by": "book-read-owner-only"
+    },
+    {
+      "method": "GET",
+      "path": "/createdb",
+      "status": "exempt",
+      "by": "Lab reset endpoint used by the checker itself"
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "status": "exempt",
+      "by": "Returns only the caller's own record; no object identifier to change"
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1",
+      "status": "exempt",
+      "by": "Public user directory by design (usernames and emails)"
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1/_debug",
+      "status": "tested",
+      "by": "debug-endpoint-admin-only"
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1/{}",
+      "status": "exempt",
+      "by": "Public profile by design (username and email)"
+    },
+    {
+      "method": "POST",
+      "path": "/books/v1",
+      "status": "exempt",
+      "by": "Creates a book for the caller only; no other user's object is involved"
+    },
+    {
+      "method": "POST",
+      "path": "/users/v1/login",
+      "status": "exempt",
+      "by": "Public login by design"
+    },
+    {
+      "method": "POST",
+      "path": "/users/v1/register",
+      "status": "exempt",
+      "by": "Public sign-up by design"
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{}/email",
+      "status": "tested",
+      "by": "email-change-self-only"
+    },
+    {
+      "method": "PUT",
+      "path": "/users/v1/{}/password",
+      "status": "tested",
+      "by": "password-change-self-only"
+    }
+  ],
+  "stale": []
+}

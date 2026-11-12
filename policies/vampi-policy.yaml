@@ -9,6 +9,11 @@
 #   leak               the response body contains a value only the owner should see
 #   login_changed      the owner's original password no longer logs in afterwards
 #   object_gone        a follow-up request shows the object was deleted
+#   followup_contains  a follow-up request shows the value written by the test is stored
+#
+# exempt: operations deliberately not tested, each with the reason. The coverage
+# check (checker/coverage.py) reports any documented operation that is neither
+# tested nor exempt.
 version: 1
 rules:
   - id: book-read-owner-only
@@ -35,6 +40,19 @@ rules:
     object: owner_username      # the object is the owner's account
     oracle: {type: login_changed}
 
+  - id: email-change-self-only
+    category: BOLA
+    description: A user may change only their own email address.
+    method: PUT
+    path: /users/v1/{object}/email
+    body: {email: "{marker_alnum}@mail.com"}
+    access: owner
+    owners: {role: user}
+    object: owner_username
+    oracle:
+      type: followup_contains
+      check: {method: GET, path: "/users/v1/{object}", marker: "{marker_alnum}@mail.com"}
+
   - id: user-delete-admin-only
     category: BFLA
     description: Only administrators may delete user accounts.
@@ -53,3 +71,14 @@ rules:
     path: /users/v1/_debug
     access: role:admin
     oracle: {type: leak, marker: "\"password\""}
+
+exempt:
+  - {method: GET, path: /, reason: "Service banner; returns no user data"}
+  - {method: GET, path: /createdb, reason: "Lab reset endpoint used by the checker itself"}
+  - {method: POST, path: /users/v1/register, reason: "Public sign-up by design"}
+  - {method: POST, path: /users/v1/login, reason: "Public login by design"}
+  - {method: GET, path: /me, reason: "Returns only the caller's own record; no object identifier to change"}
+  - {method: GET, path: /users/v1, reason: "Public user directory by design (usernames and emails)"}
+  - {method: GET, path: "/users/v1/{object}", reason: "Public profile by design (username and email)"}
+  - {method: GET, path: /books/v1, reason: "Public list of book titles and owners; secrets are not returned"}
+  - {method: POST, path: /books/v1, reason: "Creates a book for the caller only; no other user's object is involved"}

@@ -1,0 +1,11 @@
+build,run,cases,expected_violations,tp,fp,fn,inconclusive,baseline_tp,baseline_fp,baseline_fn,seconds
+vampi-vulnerable,1,32,11,11,0,0,0,11,4,0,1.42
+vampi-vulnerable,2,32,11,11,0,0,0,11,4,0,1.59
+vampi-vulnerable,3,32,11,11,0,0,0,11,4,0,1.51
+vampi-vulnerable,4,32,11,11,0,0,0,11,4,0,1.32
+vampi-vulnerable,5,32,11,11,0,0,0,11,4,0,1.38
+vampi-secured,1,32,3,3,0,0,0,3,8,0,1.41
+vampi-secured,2,32,3,3,0,0,0,3,8,0,1.47
+vampi-secured,3,32,3,3,0,0,0,3,8,0,1.44
+vampi-secured,4,32,3,3,0,0,0,3,8,0,1.63
+vampi-secured,5,32,3,3,0,0,0,3,8,0,1.54

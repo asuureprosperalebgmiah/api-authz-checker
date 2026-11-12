@@ -1,0 +1,14 @@
+Day 2, 2026-11-12. Run in Claude's workspace against VAmPI commit f16052d (run from source,
+Python 3.11.18, VAmPI's pinned requirements); vulnerable build on port 5002, secured on 5001.
+
+1. Coverage check (checker/coverage.py) built and run against VAmPI's live OpenAPI description
+   (/openapi.json). First run, with the Day 1 policy: 14 documented operations, 4 tested,
+   10 uncovered (coverage-initial-policy.md). One uncovered operation was access-controlled:
+   PUT /users/v1/{username}/email.
+2. Added rule email-change-self-only with a follow-up oracle (GET /users/v1/{username} shows the
+   written email), and listed the 9 remaining operations under `exempt` with reasons.
+   Second run: 5 tested, 9 exempt, 0 uncovered, 0 stale (coverage-final-policy.md).
+3. Ground truth for the email rule read from source (users.py line 142: the account is taken from
+   the caller's token in both builds). Expected violations unchanged: 11 vulnerable, 3 secured.
+4. Full evaluation: python scripts/evaluate.py evaluation/vampi.yaml --runs 5 --out results
+   Results copied to evidence/day02/workspace-results/ (results/ is left for the Docker rerun on Prosper's machine).
