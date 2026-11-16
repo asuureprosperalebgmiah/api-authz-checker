@@ -36,6 +36,17 @@ python -m checker.live --base-url http://127.0.0.1:8888 --target targets/crapi.y
 python scripts/evaluate.py evaluation/crapi.yaml --runs 5 --out results-crapi
 ```
 
+## Mutation evaluation
+
+Faults are injected into the access-control code of VAmPI's secured build and crAPI's workshop service by fixed operators, and the checker is run against each faulty version (see `evaluation/MUTATION_PROTOCOL.md`). The mutants and their expected outcomes are in `evaluation/mutants-*.json`.
+
+```text
+python scripts/mutate.py vampi <VAmPI source> --out evaluation/mutants-vampi.json
+python scripts/run_mutants.py evaluation/mutants-vampi.json --docker <VAmPI secured container> --container-root /vampi --base-url http://127.0.0.1:5001 --target targets/vampi.yaml --policy policies/vampi-policy.yaml --out mutation-results/vampi
+python scripts/run_mutants.py evaluation/mutants-crapi.json --docker crapi-workshop --container-root /app --base-url http://127.0.0.1:8888 --target targets/crapi.yaml --policy policies/crapi-policy.yaml --out mutation-results/crapi
+python scripts/score_mutants.py evaluation/mutants-vampi.json mutation-results/vampi evaluation/mutants-crapi.json mutation-results/crapi --out mutation-results
+```
+
 ## Files
 
 | Path | Purpose |

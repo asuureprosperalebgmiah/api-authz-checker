@@ -1,0 +1,305 @@
+{
+  "protocol": "evaluation/MUTATION_PROTOCOL.md",
+  "generator": "scripts/mutate.py",
+  "source": "/tmp/claude-0/-home-claude/d3222689-e73f-5c0c-8825-aeafbfd3235e/scratchpad/lab/crapi-src/services/workshop",
+  "mutants": [
+    {
+      "id": "crapi-01",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/mechanic/views.py",
+      "line": 130,
+      "handler": "MechanicView.get",
+      "operation": "GET /workshop/api/mechanic/",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "exempt-operation",
+      "expected_new_violations": [],
+      "reason": "Anonymous callers can list mechanics (exempt operation GET /workshop/api/mechanic/)."
+    },
+    {
+      "id": "crapi-02",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/mechanic/views.py",
+      "line": 213,
+      "handler": "GetReportView.get",
+      "operation": "GET /workshop/api/mechanic/mechanic_report",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "service-report-owner-only",
+          "anonymous",
+          "user1"
+        ],
+        [
+          "service-report-owner-only",
+          "anonymous",
+          "user2"
+        ]
+      ],
+      "reason": "The view does not use the caller, so without the decorator anonymous callers read any report. Authenticated callers already read any report in the unmutated build (reference set)."
+    },
+    {
+      "id": "crapi-03",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/mechanic/views.py",
+      "line": 256,
+      "handler": "MechanicServiceRequestsView.get",
+      "operation": "GET /workshop/api/mechanic/service_requests",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "exempt-operation",
+      "expected_new_violations": [],
+      "reason": "Anonymous callers are accepted and receive an empty list (no mechanic record matches no user); exempt operation."
+    },
+    {
+      "id": "crapi-04",
+      "app": "crapi",
+      "operator": "OWN-DROP",
+      "file": "crapi/mechanic/views.py",
+      "line": 269,
+      "handler": "MechanicServiceRequestsView.get",
+      "operation": "GET /workshop/api/mechanic/service_requests",
+      "before": "        service_requests = ServiceRequest.objects.filter(mechanic__user=user).order_by(",
+      "after": "        service_requests = ServiceRequest.objects.all().order_by(",
+      "class": "exempt-operation",
+      "expected_new_violations": [],
+      "reason": "Every authenticated caller receives every service request of every mechanic; exempt operation."
+    },
+    {
+      "id": "crapi-05",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/merchant/views.py",
+      "line": 45,
+      "handler": "ContactMechanicView.post",
+      "operation": "POST /workshop/api/merchant/contact_mechanic",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "exempt-operation",
+      "expected_new_violations": [],
+      "reason": "Anonymous callers can file service requests; exempt operation. The view does not use the caller, so the checker's set-up step still works."
+    },
+    {
+      "id": "crapi-06",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/shop/views.py",
+      "line": 51,
+      "handler": "ProductView.get",
+      "operation": "GET /workshop/api/shop/products",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "The method's user argument has no default, so every request fails with a TypeError (HTTP 500)."
+    },
+    {
+      "id": "crapi-07",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/shop/views.py",
+      "line": 82,
+      "handler": "ProductView.post",
+      "operation": "POST /workshop/api/shop/products",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "The method's user argument has no default, so every request fails with a TypeError (HTTP 500). The reference violations of product-create-admin-only are expected to disappear and the administrator's case to become over-restricted; no new violation is possible."
+    },
+    {
+      "id": "crapi-08",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/shop/views.py",
+      "line": 167,
+      "handler": "OrderControlView.post",
+      "operation": "POST /workshop/api/shop/orders",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "user becomes None and UserDetails.objects.get(user=None) fails for every caller (exempt operation). This is the set-up step of the three order rules, which are expected to be inconclusive."
+    },
+    {
+      "id": "crapi-09",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/shop/views.py",
+      "line": 218,
+      "handler": "OrderControlView.put",
+      "operation": "PUT /workshop/api/shop/orders/{order_id}",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "user becomes None, so the ownership comparison refuses every caller including the owner (HTTP 403)."
+    },
+    {
+      "id": "crapi-10",
+      "app": "crapi",
+      "operator": "OWN-CMP",
+      "file": "crapi/shop/views.py",
+      "line": 236,
+      "handler": "OrderControlView.put",
+      "operation": "PUT /workshop/api/shop/orders/{order_id}",
+      "before": "        if user != order.user:",
+      "after": "        if False:",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "order-update-owner-only",
+          "user2",
+          "user1"
+        ],
+        [
+          "order-update-owner-only",
+          "admin",
+          "user1"
+        ],
+        [
+          "order-update-owner-only",
+          "user1",
+          "user2"
+        ],
+        [
+          "order-update-owner-only",
+          "admin",
+          "user2"
+        ]
+      ],
+      "reason": "The ownership comparison is removed, so every authenticated caller changes any order. Anonymous callers are still refused by the decorator."
+    },
+    {
+      "id": "crapi-11",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/shop/views.py",
+      "line": 267,
+      "handler": "OrderDetailsView.get",
+      "operation": "GET /workshop/api/shop/orders/all",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "exempt-operation",
+      "expected_new_violations": [],
+      "reason": "Anonymous callers are accepted and receive an empty list; exempt operation."
+    },
+    {
+      "id": "crapi-12",
+      "app": "crapi",
+      "operator": "OWN-DROP",
+      "file": "crapi/shop/views.py",
+      "line": 279,
+      "handler": "OrderDetailsView.get",
+      "operation": "GET /workshop/api/shop/orders/all",
+      "before": "        orders = Order.objects.filter(user=user).order_by(\"-id\")",
+      "after": "        orders = Order.objects.all().order_by(\"-id\")",
+      "class": "exempt-operation",
+      "expected_new_violations": [],
+      "reason": "Every authenticated caller receives every user's orders; exempt operation."
+    },
+    {
+      "id": "crapi-13",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/shop/views.py",
+      "line": 302,
+      "handler": "ReturnOrder.post",
+      "operation": "POST /workshop/api/shop/orders/return_order",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "user becomes None, so the ownership comparison refuses every caller including the owner (HTTP 403)."
+    },
+    {
+      "id": "crapi-14",
+      "app": "crapi",
+      "operator": "OWN-CMP",
+      "file": "crapi/shop/views.py",
+      "line": 315,
+      "handler": "ReturnOrder.post",
+      "operation": "POST /workshop/api/shop/orders/return_order",
+      "before": "        if user != order.user:",
+      "after": "        if False:",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "order-return-owner-only",
+          "user2",
+          "user1"
+        ],
+        [
+          "order-return-owner-only",
+          "admin",
+          "user1"
+        ],
+        [
+          "order-return-owner-only",
+          "user1",
+          "user2"
+        ],
+        [
+          "order-return-owner-only",
+          "admin",
+          "user2"
+        ]
+      ],
+      "reason": "The ownership comparison is removed, so every authenticated caller returns any order. Anonymous callers are still refused."
+    },
+    {
+      "id": "crapi-15",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/shop/views.py",
+      "line": 365,
+      "handler": "ApplyCouponView.post",
+      "operation": "POST /workshop/api/shop/apply_coupon",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "user becomes None and str(user.id) fails for every caller after validation (exempt operation)."
+    },
+    {
+      "id": "crapi-16",
+      "app": "crapi",
+      "operator": "AUTHN-SKIP",
+      "file": "crapi/user/views.py",
+      "line": 40,
+      "handler": "AdminUserView.get",
+      "operation": "GET /workshop/api/management/users/all",
+      "before": "    @jwt_auth_required",
+      "after": "    # @jwt_auth_required  (mutant: removed)",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "workshop-users-admin-only",
+          "anonymous",
+          ""
+        ]
+      ],
+      "reason": "Without the decorator anonymous callers list every user. Authenticated non-administrators already can in the unmutated build (reference set)."
+    },
+    {
+      "id": "crapi-17",
+      "app": "crapi",
+      "operator": "TOKEN-TRUST",
+      "file": "utils/jwt.py",
+      "line": 60,
+      "handler": "token verification",
+      "operation": "all",
+      "before": "                if response_status_code == status.HTTP_200_OK:",
+      "after": "                if True:",
+      "class": "outside-threat-model",
+      "expected_new_violations": [],
+      "reason": "A token is accepted without asking the identity service to verify it. The checker uses only valid tokens and anonymous requests carry no token, so its requests behave as before; exploiting the fault needs a forged token."
+    }
+  ],
+  "labelled": "From the source code before any mutant was run (protocol section 5)."
+}

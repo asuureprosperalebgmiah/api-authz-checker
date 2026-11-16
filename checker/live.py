@@ -19,6 +19,7 @@ this machine (localhost, 127.0.0.1, ::1).
 
 import argparse
 import datetime as dt
+import hashlib
 import ipaddress
 import json
 import quopri
@@ -178,6 +179,11 @@ def evidence(method, path, actor, resp):
         "actor": actor,
         "status": resp.status_code if resp is not None else None,
         "body_excerpt": body[:EXCERPT],
+        # Recorded for the response-comparison variant of the oracle ablation
+        # (evaluation/MUTATION_PROTOCOL.md, section 8); never used for verdicts.
+        "body_length": len(body),
+        "body_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+        "body_head": body[:4096],
     }
 
 

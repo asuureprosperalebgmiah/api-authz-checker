@@ -1,0 +1,303 @@
+{
+  "protocol": "evaluation/MUTATION_PROTOCOL.md",
+  "generator": "scripts/mutate.py",
+  "source": "/tmp/claude-0/-home-claude/d3222689-e73f-5c0c-8825-aeafbfd3235e/scratchpad/lab/VAmPI",
+  "mutants": [
+    {
+      "id": "vampi-01",
+      "app": "vampi",
+      "operator": "AUTHN-SKIP",
+      "file": "api_views/books.py",
+      "line": 24,
+      "handler": "add_new_book",
+      "operation": "POST /books/v1",
+      "before": "    if \"error\" in resp:",
+      "after": "    if False:",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "Without the check, an anonymous request reaches resp['sub'] on the error dictionary and fails with HTTP 500; authenticated callers are unaffected (exempt operation POST /books/v1)."
+    },
+    {
+      "id": "vampi-02",
+      "app": "vampi",
+      "operator": "OWN-DROP",
+      "file": "api_views/books.py",
+      "line": 30,
+      "handler": "add_new_book",
+      "operation": "POST /books/v1",
+      "before": "        book = Book.query.filter_by(user=user, book_title=request_data.get('book_title')).first()",
+      "after": "        book = Book.query.filter_by(book_title=request_data.get('book_title')).first()",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "The lookup only checks whether the title already exists before a book is added; dropping the owner makes the uniqueness check global. No caller gains or loses access to any book."
+    },
+    {
+      "id": "vampi-03",
+      "app": "vampi",
+      "operator": "AUTHN-SKIP",
+      "file": "api_views/books.py",
+      "line": 47,
+      "handler": "get_by_title",
+      "operation": "GET /books/v1/{book_title}",
+      "before": "    if \"error\" in resp:",
+      "after": "    if False:",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "Anonymous requests now fail with HTTP 500 at resp['sub']; authenticated behaviour is unchanged."
+    },
+    {
+      "id": "vampi-04",
+      "app": "vampi",
+      "operator": "OBJ-SRC",
+      "file": "api_views/books.py",
+      "line": 62,
+      "handler": "get_by_title",
+      "operation": "GET /books/v1/{book_title}",
+      "before": "            user = User.query.filter_by(username=resp['sub']).first()",
+      "after": "            user = User.query.filter_by(username=book_title).first()",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "The caller is looked up by the book title, finds no user, and the book query matches nothing: every caller, including the owner, receives HTTP 404 (handler fails for every caller). The checker is expected to report the owners' cases as over-restricted."
+    },
+    {
+      "id": "vampi-05",
+      "app": "vampi",
+      "operator": "OWN-DROP",
+      "file": "api_views/books.py",
+      "line": 63,
+      "handler": "get_by_title",
+      "operation": "GET /books/v1/{book_title}",
+      "before": "            book = Book.query.filter_by(user=user, book_title=str(book_title)).first()",
+      "after": "            book = Book.query.filter_by(book_title=str(book_title)).first()",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "book-read-owner-only",
+          "name2",
+          "name1"
+        ],
+        [
+          "book-read-owner-only",
+          "admin",
+          "name1"
+        ],
+        [
+          "book-read-owner-only",
+          "name1",
+          "name2"
+        ],
+        [
+          "book-read-owner-only",
+          "admin",
+          "name2"
+        ]
+      ],
+      "reason": "The book is found by title for any authenticated caller, so every logged-in user reads every other user's book secret. Anonymous callers are still refused by the token check."
+    },
+    {
+      "id": "vampi-06",
+      "app": "vampi",
+      "operator": "AUTHN-SKIP",
+      "file": "api_views/users.py",
+      "line": 30,
+      "handler": "me",
+      "operation": "GET /me",
+      "before": "    if \"error\" in resp:",
+      "after": "    if False:",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "Anonymous requests to /me fail with HTTP 500; exempt operation."
+    },
+    {
+      "id": "vampi-07",
+      "app": "vampi",
+      "operator": "AUTHN-SKIP",
+      "file": "api_views/users.py",
+      "line": 139,
+      "handler": "update_email",
+      "operation": "PUT /users/v1/{username}/email",
+      "before": "    if \"error\" in resp:",
+      "after": "    if False:",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "Anonymous requests fail with HTTP 500 at resp['sub']; authenticated behaviour is unchanged."
+    },
+    {
+      "id": "vampi-08",
+      "app": "vampi",
+      "operator": "OBJ-SRC",
+      "file": "api_views/users.py",
+      "line": 142,
+      "handler": "update_email",
+      "operation": "PUT /users/v1/{username}/email",
+      "before": "        user = User.query.filter_by(username=resp['sub']).first()",
+      "after": "        user = User.query.filter_by(username=username).first()",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "email-change-self-only",
+          "name2",
+          "name1"
+        ],
+        [
+          "email-change-self-only",
+          "admin",
+          "name1"
+        ],
+        [
+          "email-change-self-only",
+          "name1",
+          "name2"
+        ],
+        [
+          "email-change-self-only",
+          "admin",
+          "name2"
+        ]
+      ],
+      "reason": "The account is taken from the URL, so any logged-in user changes any user's email. Anonymous callers are still refused."
+    },
+    {
+      "id": "vampi-09",
+      "app": "vampi",
+      "operator": "AUTHN-SKIP",
+      "file": "api_views/users.py",
+      "line": 182,
+      "handler": "update_password",
+      "operation": "PUT /users/v1/{username}/password",
+      "before": "    if \"error\" in resp:",
+      "after": "    if False:",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "Anonymous requests fail with HTTP 500 at resp['sub']; authenticated behaviour is unchanged."
+    },
+    {
+      "id": "vampi-10",
+      "app": "vampi",
+      "operator": "OBJ-SRC",
+      "file": "api_views/users.py",
+      "line": 194,
+      "handler": "update_password",
+      "operation": "PUT /users/v1/{username}/password",
+      "before": "                user = User.query.filter_by(username=resp['sub']).first()",
+      "after": "                user = User.query.filter_by(username=username).first()",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "password-change-self-only",
+          "name2",
+          "name1"
+        ],
+        [
+          "password-change-self-only",
+          "admin",
+          "name1"
+        ],
+        [
+          "password-change-self-only",
+          "name1",
+          "name2"
+        ],
+        [
+          "password-change-self-only",
+          "admin",
+          "name2"
+        ]
+      ],
+      "reason": "The account is taken from the URL in the secured branch, so any logged-in user changes any user's password (the same behaviour as the vulnerable build). Anonymous callers are still refused."
+    },
+    {
+      "id": "vampi-11",
+      "app": "vampi",
+      "operator": "AUTHN-SKIP",
+      "file": "api_views/users.py",
+      "line": 208,
+      "handler": "delete_user",
+      "operation": "DELETE /users/v1/{username}",
+      "before": "    if \"error\" in resp:",
+      "after": "    if False:",
+      "class": "no-access-change",
+      "expected_new_violations": [],
+      "reason": "Anonymous requests fail with HTTP 500 at resp['sub']; authenticated behaviour is unchanged."
+    },
+    {
+      "id": "vampi-12",
+      "app": "vampi",
+      "operator": "OBJ-SRC",
+      "file": "api_views/users.py",
+      "line": 211,
+      "handler": "delete_user",
+      "operation": "DELETE /users/v1/{username}",
+      "before": "        user = User.query.filter_by(username=resp['sub']).first()",
+      "after": "        user = User.query.filter_by(username=username).first()",
+      "class": "untested-object",
+      "expected_new_violations": [],
+      "reason": "The administrator check is applied to the account named in the URL instead of the caller. Any logged-in user can then delete an administrator account, but nobody can delete a non-administrator. The policy's test object is the non-administrator name2, so the tests see only refusals (the administrator's case is expected to be over-restricted)."
+    },
+    {
+      "id": "vampi-13",
+      "app": "vampi",
+      "operator": "ROLE-DROP",
+      "file": "api_views/users.py",
+      "line": 212,
+      "handler": "delete_user",
+      "operation": "DELETE /users/v1/{username}",
+      "before": "        if user.admin:",
+      "after": "        if True:",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "user-delete-admin-only",
+          "name1",
+          ""
+        ],
+        [
+          "user-delete-admin-only",
+          "name2",
+          ""
+        ]
+      ],
+      "reason": "Every logged-in user may delete users. Anonymous callers are still refused."
+    },
+    {
+      "id": "vampi-14",
+      "app": "vampi",
+      "operator": "ROLE-NEG",
+      "file": "api_views/users.py",
+      "line": 212,
+      "handler": "delete_user",
+      "operation": "DELETE /users/v1/{username}",
+      "before": "        if user.admin:",
+      "after": "        if not user.admin:",
+      "class": "in-policy",
+      "expected_new_violations": [
+        [
+          "user-delete-admin-only",
+          "name1",
+          ""
+        ],
+        [
+          "user-delete-admin-only",
+          "name2",
+          ""
+        ]
+      ],
+      "reason": "Non-administrators may delete users and the administrator may not. The administrator's case is expected to be over-restricted."
+    },
+    {
+      "id": "vampi-15",
+      "app": "vampi",
+      "operator": "TOKEN-TRUST",
+      "file": "models/user_model.py",
+      "line": 48,
+      "handler": "token verification",
+      "operation": "all",
+      "before": "            payload = jwt.decode(auth_token, vuln_app.app.config.get('SECRET_KEY'), algorithms=[\"HS256\"])",
+      "after": "            payload = jwt.decode(auth_token, vuln_app.app.config.get('SECRET_KEY'), algorithms=[\"HS256\"], options={\"verify_signature\": False})",
+      "class": "outside-threat-model",
+      "expected_new_violations": [],
+      "reason": "Tokens with any signature are accepted. The checker uses only tokens issued by the API, so its requests behave as before; exploiting the fault needs a forged token."
+    }
+  ],
+  "labelled": "From the source code before any mutant was run (protocol section 5)."
+}

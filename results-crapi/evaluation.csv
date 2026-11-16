@@ -1,0 +1,6 @@
+build,run,cases,expected_violations,tp,fp,fn,inconclusive,baseline_tp,baseline_fp,baseline_fn,seconds
+crapi,1,80,22,22,0,0,0,22,3,0,21.85
+crapi,2,80,22,22,0,0,0,22,3,0,19.75
+crapi,3,80,22,22,0,0,0,22,3,0,20.09
+crapi,4,80,22,22,0,0,0,22,3,0,21.08
+crapi,5,80,22,22,0,0,0,22,3,0,18.64

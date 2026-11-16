@@ -1,0 +1,19 @@
+{
+  "config": "evaluation\\crapi.yaml",
+  "runs_per_build": 5,
+  "builds": {
+    "crapi": {
+      "coverage": {
+        "tested": 12,
+        "exempt": 32,
+        "uncovered": 0,
+        "stale": 0
+      },
+      "expected_violations": 22,
+      "runs": 5,
+      "all_runs_identical_scores": true,
+      "seconds_median": 20.09,
+      "seconds_max": 21.85
+    }
+  }
+}
