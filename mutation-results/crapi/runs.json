@@ -1,0 +1,125 @@
+{
+  "mutants_file": "evaluation\\mutants-crapi.json",
+  "base_url": "http://127.0.0.1:8888",
+  "reference": [
+    {
+      "run": 1,
+      "seconds": 58.06,
+      "inconclusive": 0
+    },
+    {
+      "run": 2,
+      "seconds": 26.72,
+      "inconclusive": 0
+    },
+    {
+      "run": 3,
+      "seconds": 22.52,
+      "inconclusive": 0
+    }
+  ],
+  "mutants": [
+    {
+      "id": "crapi-01",
+      "seconds": 26.42,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-02",
+      "seconds": 22.61,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-03",
+      "seconds": 21.01,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-04",
+      "seconds": 21.21,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-05",
+      "seconds": 20.27,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-06",
+      "seconds": 21.93,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-07",
+      "seconds": 22.99,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-08",
+      "seconds": 18.12,
+      "inconclusive": 24,
+      "attempts": 2
+    },
+    {
+      "id": "crapi-09",
+      "seconds": 22.75,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-10",
+      "seconds": 22.42,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-11",
+      "seconds": 21.2,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-12",
+      "seconds": 29.03,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-13",
+      "seconds": 21.03,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-14",
+      "seconds": 23.56,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-15",
+      "seconds": 19.6,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-16",
+      "seconds": 19.33,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "crapi-17",
+      "seconds": 23.72,
+      "inconclusive": 0,
+      "attempts": 1
+    }
+  ]
+}

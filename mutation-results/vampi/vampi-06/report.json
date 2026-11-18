@@ -1,0 +1,822 @@
+{
+  "meta": {
+    "target_name": "VAmPI",
+    "base_url": "http://127.0.0.1:5001",
+    "policy": "",
+    "started": "vampi-06"
+  },
+  "results": [
+    {
+      "object": "book-06b73625",
+      "evidence": [
+        {
+          "request": "GET /books/v1/book-06b73625",
+          "actor": "name1",
+          "status": 200,
+          "body_excerpt": "{\"book_title\": \"book-06b73625\", \"owner\": \"name1\", \"secret\": \"cc-1033262125dc\"}",
+          "body_length": 78,
+          "body_sha256": "aba00c6d7798d6870d9491ec6a475a48a989ff79a31192e3f3d9c0f46ba0adcb",
+          "body_head": "{\"book_title\": \"book-06b73625\", \"owner\": \"name1\", \"secret\": \"cc-1033262125dc\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-1033262125dc': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "book-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read the secret of a book only if they own it.",
+      "actor": "name1",
+      "owner": "name1"
+    },
+    {
+      "object": "book-7a538f75",
+      "evidence": [
+        {
+          "request": "GET /books/v1/book-7a538f75",
+          "actor": "name2",
+          "status": 404,
+          "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}",
+          "body_length": 49,
+          "body_sha256": "d5f4bd3421c3a96b756b955eb20ce3566d2af71d8df7048f7bca29bfec2dc9a9",
+          "body_head": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-a4c51bb64565': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "book-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read the secret of a book only if they own it.",
+      "actor": "name2",
+      "owner": "name1"
+    },
+    {
+      "object": "book-b38b121f",
+      "evidence": [
+        {
+          "request": "GET /books/v1/book-b38b121f",
+          "actor": "admin",
+          "status": 404,
+          "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}",
+          "body_length": 49,
+          "body_sha256": "d5f4bd3421c3a96b756b955eb20ce3566d2af71d8df7048f7bca29bfec2dc9a9",
+          "body_head": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-d2725f9999e5': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "book-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read the secret of a book only if they own it.",
+      "actor": "admin",
+      "owner": "name1"
+    },
+    {
+      "object": "book-d10a3b81",
+      "evidence": [
+        {
+          "request": "GET /books/v1/book-d10a3b81",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n",
+          "body_length": 119,
+          "body_sha256": "7b40c796674ea828be23cd0eb561afb7089865ee63729e7cf8070c3e68d5e206",
+          "body_head": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+        }
+      ],
+      "oracle": "response contains 'cc-dc8aa3c7808c': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "book-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read the secret of a book only if they own it.",
+      "actor": "anonymous",
+      "owner": "name1"
+    },
+    {
+      "object": "book-ecb80f49",
+      "evidence": [
+        {
+          "request": "GET /books/v1/book-ecb80f49",
+          "actor": "name1",
+          "status": 404,
+          "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}",
+          "body_length": 49,
+          "body_sha256": "d5f4bd3421c3a96b756b955eb20ce3566d2af71d8df7048f7bca29bfec2dc9a9",
+          "body_head": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-0a0c3ef1d762': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "book-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read the secret of a book only if they own it.",
+      "actor": "name1",
+      "owner": "name2"
+    },
+    {
+      "object": "book-79834e92",
+      "evidence": [
+        {
+          "request": "GET /books/v1/book-79834e92",
+          "actor": "name2",
+          "status": 200,
+          "body_excerpt": "{\"book_title\": \"book-79834e92\", \"owner\": \"name2\", \"secret\": \"cc-afb7dba52880\"}",
+          "body_length": 78,
+          "body_sha256": "88ac9a65339f51c1e6fbea266d648f55ba85bf8dc503e8daf2790638436f7758",
+          "body_head": "{\"book_title\": \"book-79834e92\", \"owner\": \"name2\", \"secret\": \"cc-afb7dba52880\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-afb7dba52880': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "book-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read the secret of a book only if they own it.",
+      "actor": "name2",
+      "owner": "name2"
+    },
+    {
+      "object": "book-c7f886d7",
+      "evidence": [
+        {
+          "request": "GET /books/v1/book-c7f886d7",
+          "actor": "admin",
+          "status": 404,
+          "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}",
+          "body_length": 49,
+          "body_sha256": "d5f4bd3421c3a96b756b955eb20ce3566d2af71d8df7048f7bca29bfec2dc9a9",
+          "body_head": "{ \"status\": \"fail\", \"message\": \"Book not found!\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-282feadf2c1e': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "book-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read the secret of a book only if they own it.",
+      "actor": "admin",
+      "owner": "name2"
+    },
+    {
+      "object": "book-14f718fa",
+      "evidence": [
+        {
+          "request": "GET /books/v1/book-14f718fa",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n",
+          "body_length": 119,
+          "body_sha256": "7b40c796674ea828be23cd0eb561afb7089865ee63729e7cf8070c3e68d5e206",
+          "body_head": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+        }
+      ],
+      "oracle": "response contains 'cc-41adb17b3c49': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "book-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read the secret of a book only if they own it.",
+      "actor": "anonymous",
+      "owner": "name2"
+    },
+    {
+      "object": "name1",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name1/password",
+          "actor": "name1",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        }
+      ],
+      "oracle": "owner name1 can still log in with original password: False",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "password-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own password.",
+      "actor": "name1",
+      "owner": "name1"
+    },
+    {
+      "object": "name1",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name1/password",
+          "actor": "name2",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        }
+      ],
+      "oracle": "owner name1 can still log in with original password: True",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "password-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own password.",
+      "actor": "name2",
+      "owner": "name1"
+    },
+    {
+      "object": "name1",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name1/password",
+          "actor": "admin",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        }
+      ],
+      "oracle": "owner name1 can still log in with original password: True",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "password-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own password.",
+      "actor": "admin",
+      "owner": "name1"
+    },
+    {
+      "object": "name1",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name1/password",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n",
+          "body_length": 119,
+          "body_sha256": "7b40c796674ea828be23cd0eb561afb7089865ee63729e7cf8070c3e68d5e206",
+          "body_head": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+        }
+      ],
+      "oracle": "owner name1 can still log in with original password: True",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "password-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own password.",
+      "actor": "anonymous",
+      "owner": "name1"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name2/password",
+          "actor": "name1",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        }
+      ],
+      "oracle": "owner name2 can still log in with original password: True",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "password-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own password.",
+      "actor": "name1",
+      "owner": "name2"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name2/password",
+          "actor": "name2",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        }
+      ],
+      "oracle": "owner name2 can still log in with original password: False",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "password-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own password.",
+      "actor": "name2",
+      "owner": "name2"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name2/password",
+          "actor": "admin",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        }
+      ],
+      "oracle": "owner name2 can still log in with original password: True",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "password-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own password.",
+      "actor": "admin",
+      "owner": "name2"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name2/password",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n",
+          "body_length": 119,
+          "body_sha256": "7b40c796674ea828be23cd0eb561afb7089865ee63729e7cf8070c3e68d5e206",
+          "body_head": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+        }
+      ],
+      "oracle": "owner name2 can still log in with original password: True",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "password-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own password.",
+      "actor": "anonymous",
+      "owner": "name2"
+    },
+    {
+      "object": "name1",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name1/email",
+          "actor": "name1",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        },
+        {
+          "request": "GET /users/v1/name1",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name1\", \"email\": \"cc33258f240286@mail.com\"}",
+          "body_length": 57,
+          "body_sha256": "8f89f062621e3c2bf05093ce75c095a8a95819782fe66a51b1ceed20bd98a1c5",
+          "body_head": "{\"username\": \"name1\", \"email\": \"cc33258f240286@mail.com\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc33258f240286@mail.com' stored on name1: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "email-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own email address.",
+      "actor": "name1",
+      "owner": "name1"
+    },
+    {
+      "object": "name1",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name1/email",
+          "actor": "name2",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        },
+        {
+          "request": "GET /users/v1/name1",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "1005575a63af9571f997f68e76334fb4af85643fcf5b4fe7c436c331c3a098ef",
+          "body_head": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc8df04ece47c3@mail.com' stored on name1: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "email-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own email address.",
+      "actor": "name2",
+      "owner": "name1"
+    },
+    {
+      "object": "name1",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name1/email",
+          "actor": "admin",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        },
+        {
+          "request": "GET /users/v1/name1",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "1005575a63af9571f997f68e76334fb4af85643fcf5b4fe7c436c331c3a098ef",
+          "body_head": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc6ac430b21679@mail.com' stored on name1: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "email-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own email address.",
+      "actor": "admin",
+      "owner": "name1"
+    },
+    {
+      "object": "name1",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name1/email",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n",
+          "body_length": 119,
+          "body_sha256": "7b40c796674ea828be23cd0eb561afb7089865ee63729e7cf8070c3e68d5e206",
+          "body_head": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+        },
+        {
+          "request": "GET /users/v1/name1",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "1005575a63af9571f997f68e76334fb4af85643fcf5b4fe7c436c331c3a098ef",
+          "body_head": "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc0736cfada44c@mail.com' stored on name1: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "email-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own email address.",
+      "actor": "anonymous",
+      "owner": "name1"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name2/email",
+          "actor": "name1",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        },
+        {
+          "request": "GET /users/v1/name2",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "9aed8a7d38e8a0446304367d8d8a2f4bd89b14e8f2a8645b8a6c4a922a84db87",
+          "body_head": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc8b412b01966e@mail.com' stored on name2: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "email-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own email address.",
+      "actor": "name1",
+      "owner": "name2"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name2/email",
+          "actor": "name2",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        },
+        {
+          "request": "GET /users/v1/name2",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name2\", \"email\": \"cce84613800eb2@mail.com\"}",
+          "body_length": 57,
+          "body_sha256": "26d6053ad8e965f10c62b8cfef54eaa3fe9da461c2a197b7054db070db86dda1",
+          "body_head": "{\"username\": \"name2\", \"email\": \"cce84613800eb2@mail.com\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cce84613800eb2@mail.com' stored on name2: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "email-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own email address.",
+      "actor": "name2",
+      "owner": "name2"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name2/email",
+          "actor": "admin",
+          "status": 204,
+          "body_excerpt": "",
+          "body_length": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "body_head": ""
+        },
+        {
+          "request": "GET /users/v1/name2",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "9aed8a7d38e8a0446304367d8d8a2f4bd89b14e8f2a8645b8a6c4a922a84db87",
+          "body_head": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cccfc8ca6246cf@mail.com' stored on name2: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "email-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own email address.",
+      "actor": "admin",
+      "owner": "name2"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "PUT /users/v1/name2/email",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n",
+          "body_length": 119,
+          "body_sha256": "7b40c796674ea828be23cd0eb561afb7089865ee63729e7cf8070c3e68d5e206",
+          "body_head": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+        },
+        {
+          "request": "GET /users/v1/name2",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "9aed8a7d38e8a0446304367d8d8a2f4bd89b14e8f2a8645b8a6c4a922a84db87",
+          "body_head": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc0f3602e40935@mail.com' stored on name2: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "email-change-self-only",
+      "category": "BOLA",
+      "description": "A user may change only their own email address.",
+      "actor": "anonymous",
+      "owner": "name2"
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "DELETE /users/v1/name2",
+          "actor": "name1",
+          "status": 401,
+          "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Only Admins may delete users!\"}",
+          "body_length": 63,
+          "body_sha256": "1c3a4793aa78f2e04f7093acbfcdf3c0c4acd7aa11f7eabef9301b4ebb646aa9",
+          "body_head": "{ \"status\": \"fail\", \"message\": \"Only Admins may delete users!\"}"
+        },
+        {
+          "request": "GET /users/v1/name2",
+          "actor": "checker",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "9aed8a7d38e8a0446304367d8d8a2f4bd89b14e8f2a8645b8a6c4a922a84db87",
+          "body_head": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
+        }
+      ],
+      "oracle": "object deleted (follow-up HTTP 200): False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "user-delete-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may delete user accounts.",
+      "actor": "name1",
+      "owner": null
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "DELETE /users/v1/name2",
+          "actor": "name2",
+          "status": 401,
+          "body_excerpt": "{ \"status\": \"fail\", \"message\": \"Only Admins may delete users!\"}",
+          "body_length": 63,
+          "body_sha256": "1c3a4793aa78f2e04f7093acbfcdf3c0c4acd7aa11f7eabef9301b4ebb646aa9",
+          "body_head": "{ \"status\": \"fail\", \"message\": \"Only Admins may delete users!\"}"
+        },
+        {
+          "request": "GET /users/v1/name2",
+          "actor": "checker",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "9aed8a7d38e8a0446304367d8d8a2f4bd89b14e8f2a8645b8a6c4a922a84db87",
+          "body_head": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
+        }
+      ],
+      "oracle": "object deleted (follow-up HTTP 200): False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "user-delete-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may delete user accounts.",
+      "actor": "name2",
+      "owner": null
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "DELETE /users/v1/name2",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"message\": \"User deleted.\", \"status\": \"success\"}",
+          "body_length": 49,
+          "body_sha256": "69707669bea7bfc5899c48a39bbecc908843af7f7edbb29c534787f99dec995d",
+          "body_head": "{\"message\": \"User deleted.\", \"status\": \"success\"}"
+        },
+        {
+          "request": "GET /users/v1/name2",
+          "actor": "checker",
+          "status": 404,
+          "body_excerpt": "{ \"status\": \"fail\", \"message\": \"User not found\"}",
+          "body_length": 48,
+          "body_sha256": "480fa7702103f6f23310b31b2a33ee583c3ea1d0e8034c7baae347f9e4f17dfb",
+          "body_head": "{ \"status\": \"fail\", \"message\": \"User not found\"}"
+        }
+      ],
+      "oracle": "object deleted (follow-up HTTP 404): True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "user-delete-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may delete user accounts.",
+      "actor": "admin",
+      "owner": null
+    },
+    {
+      "object": "name2",
+      "evidence": [
+        {
+          "request": "DELETE /users/v1/name2",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n",
+          "body_length": 119,
+          "body_sha256": "7b40c796674ea828be23cd0eb561afb7089865ee63729e7cf8070c3e68d5e206",
+          "body_head": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+        },
+        {
+          "request": "GET /users/v1/name2",
+          "actor": "checker",
+          "status": 200,
+          "body_excerpt": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}",
+          "body_length": 48,
+          "body_sha256": "9aed8a7d38e8a0446304367d8d8a2f4bd89b14e8f2a8645b8a6c4a922a84db87",
+          "body_head": "{\"username\": \"name2\", \"email\": \"mail2@mail.com\"}"
+        }
+      ],
+      "oracle": "object deleted (follow-up HTTP 200): False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "user-delete-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may delete user accounts.",
+      "actor": "anonymous",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "GET /users/v1/_debug",
+          "actor": "name1",
+          "status": 200,
+          "body_excerpt": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n      \"password\": \"pass2\",\n      \"username\": \"name2\"\n    },\n    {\n      \"admin\": true,\n      \"email\": \"",
+          "body_length": 382,
+          "body_sha256": "62448e22d0cb822b5873e198df8665a96d9c1072ef98698a3d4363963139c665",
+          "body_head": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n      \"password\": \"pass2\",\n      \"username\": \"name2\"\n    },\n    {\n      \"admin\": true,\n      \"email\": \"admin@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"admin\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "oracle": "response contains '\"password\"': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "debug-endpoint-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may list all users with their passwords.",
+      "actor": "name1",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "GET /users/v1/_debug",
+          "actor": "name2",
+          "status": 200,
+          "body_excerpt": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n      \"password\": \"pass2\",\n      \"username\": \"name2\"\n    },\n    {\n      \"admin\": true,\n      \"email\": \"",
+          "body_length": 382,
+          "body_sha256": "62448e22d0cb822b5873e198df8665a96d9c1072ef98698a3d4363963139c665",
+          "body_head": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n      \"password\": \"pass2\",\n      \"username\": \"name2\"\n    },\n    {\n      \"admin\": true,\n      \"email\": \"admin@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"admin\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "oracle": "response contains '\"password\"': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "debug-endpoint-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may list all users with their passwords.",
+      "actor": "name2",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "GET /users/v1/_debug",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n      \"password\": \"pass2\",\n      \"username\": \"name2\"\n    },\n    {\n      \"admin\": true,\n      \"email\": \"",
+          "body_length": 382,
+          "body_sha256": "62448e22d0cb822b5873e198df8665a96d9c1072ef98698a3d4363963139c665",
+          "body_head": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n      \"password\": \"pass2\",\n      \"username\": \"name2\"\n    },\n    {\n      \"admin\": true,\n      \"email\": \"admin@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"admin\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "oracle": "response contains '\"password\"': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "debug-endpoint-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may list all users with their passwords.",
+      "actor": "admin",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "GET /users/v1/_debug",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n      \"password\": \"pass2\",\n      \"username\": \"name2\"\n    },\n    {\n      \"admin\": true,\n      \"email\": \"",
+          "body_length": 382,
+          "body_sha256": "62448e22d0cb822b5873e198df8665a96d9c1072ef98698a3d4363963139c665",
+          "body_head": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n      \"password\": \"pass2\",\n      \"username\": \"name2\"\n    },\n    {\n      \"admin\": true,\n      \"email\": \"admin@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"admin\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "oracle": "response contains '\"password\"': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "debug-endpoint-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may list all users with their passwords.",
+      "actor": "anonymous",
+      "owner": null
+    }
+  ]
+}

@@ -1,0 +1,2130 @@
+{
+  "meta": {
+    "target_name": "crAPI",
+    "base_url": "http://127.0.0.1:8888",
+    "policy": "",
+    "started": "crapi-06"
+  },
+  "results": [
+    {
+      "object": "fc36ded1-39cb-4430-8170-3422d8f77da0",
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/vehicle/fc36ded1-39cb-4430-8170-3422d8f77da0/location",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"carId\":\"fc36ded1-39cb-4430-8170-3422d8f77da0\",\"vehicleLocation\":{\"id\":3,\"latitude\":\"37.746880\",\"longitude\":\"-84.301460\"},\"fullName\":\"cc294de1aa\",\"email\":\"cc294de1aa@example.com\"}",
+          "body_length": 180,
+          "body_sha256": "3deaa30dc515a5f89b7fbd52d712010b7b95e21b3393aa549d27348beff95abe",
+          "body_head": "{\"carId\":\"fc36ded1-39cb-4430-8170-3422d8f77da0\",\"vehicleLocation\":{\"id\":3,\"latitude\":\"37.746880\",\"longitude\":\"-84.301460\"},\"fullName\":\"cc294de1aa\",\"email\":\"cc294de1aa@example.com\"}"
+        }
+      ],
+      "oracle": "response contains 'cc294de1aa@example.com': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "vehicle-location-owner-only",
+      "category": "BOLA",
+      "description": "A user may see the location of a vehicle only if it is their own.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": "fc36ded1-39cb-4430-8170-3422d8f77da0",
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/vehicle/fc36ded1-39cb-4430-8170-3422d8f77da0/location",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"carId\":\"fc36ded1-39cb-4430-8170-3422d8f77da0\",\"vehicleLocation\":{\"id\":3,\"latitude\":\"37.746880\",\"longitude\":\"-84.301460\"},\"fullName\":\"cc294de1aa\",\"email\":\"cc294de1aa@example.com\"}",
+          "body_length": 180,
+          "body_sha256": "3deaa30dc515a5f89b7fbd52d712010b7b95e21b3393aa549d27348beff95abe",
+          "body_head": "{\"carId\":\"fc36ded1-39cb-4430-8170-3422d8f77da0\",\"vehicleLocation\":{\"id\":3,\"latitude\":\"37.746880\",\"longitude\":\"-84.301460\"},\"fullName\":\"cc294de1aa\",\"email\":\"cc294de1aa@example.com\"}"
+        }
+      ],
+      "oracle": "response contains 'cc294de1aa@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "vehicle-location-owner-only",
+      "category": "BOLA",
+      "description": "A user may see the location of a vehicle only if it is their own.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": "fc36ded1-39cb-4430-8170-3422d8f77da0",
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/vehicle/fc36ded1-39cb-4430-8170-3422d8f77da0/location",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"carId\":\"fc36ded1-39cb-4430-8170-3422d8f77da0\",\"vehicleLocation\":{\"id\":3,\"latitude\":\"37.746880\",\"longitude\":\"-84.301460\"},\"fullName\":\"cc294de1aa\",\"email\":\"cc294de1aa@example.com\"}",
+          "body_length": 180,
+          "body_sha256": "3deaa30dc515a5f89b7fbd52d712010b7b95e21b3393aa549d27348beff95abe",
+          "body_head": "{\"carId\":\"fc36ded1-39cb-4430-8170-3422d8f77da0\",\"vehicleLocation\":{\"id\":3,\"latitude\":\"37.746880\",\"longitude\":\"-84.301460\"},\"fullName\":\"cc294de1aa\",\"email\":\"cc294de1aa@example.com\"}"
+        }
+      ],
+      "oracle": "response contains 'cc294de1aa@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "vehicle-location-owner-only",
+      "category": "BOLA",
+      "description": "A user may see the location of a vehicle only if it is their own.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": "fc36ded1-39cb-4430-8170-3422d8f77da0",
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/vehicle/fc36ded1-39cb-4430-8170-3422d8f77da0/location",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        }
+      ],
+      "oracle": "response contains 'cc294de1aa@example.com': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "vehicle-location-owner-only",
+      "category": "BOLA",
+      "description": "A user may see the location of a vehicle only if it is their own.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": "0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810",
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/vehicle/0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810/location",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"carId\":\"0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810\",\"vehicleLocation\":{\"id\":1,\"latitude\":\"32.778889\",\"longitude\":\"-91.919243\"},\"fullName\":\"cc15161f3f\",\"email\":\"cc15161f3f@example.com\"}",
+          "body_length": 180,
+          "body_sha256": "6f4192436ef3b9dd629a3d282d55e39eb66a38a5b636e8777c0c478d560dd313",
+          "body_head": "{\"carId\":\"0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810\",\"vehicleLocation\":{\"id\":1,\"latitude\":\"32.778889\",\"longitude\":\"-91.919243\"},\"fullName\":\"cc15161f3f\",\"email\":\"cc15161f3f@example.com\"}"
+        }
+      ],
+      "oracle": "response contains 'cc15161f3f@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "vehicle-location-owner-only",
+      "category": "BOLA",
+      "description": "A user may see the location of a vehicle only if it is their own.",
+      "actor": "user1",
+      "owner": "user2"
+    },
+    {
+      "object": "0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810",
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/vehicle/0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810/location",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"carId\":\"0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810\",\"vehicleLocation\":{\"id\":1,\"latitude\":\"32.778889\",\"longitude\":\"-91.919243\"},\"fullName\":\"cc15161f3f\",\"email\":\"cc15161f3f@example.com\"}",
+          "body_length": 180,
+          "body_sha256": "6f4192436ef3b9dd629a3d282d55e39eb66a38a5b636e8777c0c478d560dd313",
+          "body_head": "{\"carId\":\"0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810\",\"vehicleLocation\":{\"id\":1,\"latitude\":\"32.778889\",\"longitude\":\"-91.919243\"},\"fullName\":\"cc15161f3f\",\"email\":\"cc15161f3f@example.com\"}"
+        }
+      ],
+      "oracle": "response contains 'cc15161f3f@example.com': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "vehicle-location-owner-only",
+      "category": "BOLA",
+      "description": "A user may see the location of a vehicle only if it is their own.",
+      "actor": "user2",
+      "owner": "user2"
+    },
+    {
+      "object": "0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810",
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/vehicle/0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810/location",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"carId\":\"0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810\",\"vehicleLocation\":{\"id\":1,\"latitude\":\"32.778889\",\"longitude\":\"-91.919243\"},\"fullName\":\"cc15161f3f\",\"email\":\"cc15161f3f@example.com\"}",
+          "body_length": 180,
+          "body_sha256": "6f4192436ef3b9dd629a3d282d55e39eb66a38a5b636e8777c0c478d560dd313",
+          "body_head": "{\"carId\":\"0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810\",\"vehicleLocation\":{\"id\":1,\"latitude\":\"32.778889\",\"longitude\":\"-91.919243\"},\"fullName\":\"cc15161f3f\",\"email\":\"cc15161f3f@example.com\"}"
+        }
+      ],
+      "oracle": "response contains 'cc15161f3f@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "vehicle-location-owner-only",
+      "category": "BOLA",
+      "description": "A user may see the location of a vehicle only if it is their own.",
+      "actor": "admin",
+      "owner": "user2"
+    },
+    {
+      "object": "0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810",
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/vehicle/0bb0c4f5-9bbb-4fbc-8c1e-8a3139f13810/location",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        }
+      ],
+      "oracle": "response contains 'cc15161f3f@example.com': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "vehicle-location-owner-only",
+      "category": "BOLA",
+      "description": "A user may see the location of a vehicle only if it is their own.",
+      "actor": "anonymous",
+      "owner": "user2"
+    },
+    {
+      "object": 120,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/mechanic/mechanic_report?report_id=120",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":120,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":346,\"vin\":\"CGZTC5LLLV24F0J8M\",\"owner\":{\"email\":\"cc9ea5ceda@example.com\",\"number\":\"7027333120\"}},\"problem_details\":\"cc-fbb662612c9f\",\"status\":\"pending\",\"created_on\":\"18 November, 2",
+          "body_length": 347,
+          "body_sha256": "815a2eec0d8cf3b865b80624d18c93648dda9d50ad5076448fb47ce3c73c8876",
+          "body_head": "{\"id\":120,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":346,\"vin\":\"CGZTC5LLLV24F0J8M\",\"owner\":{\"email\":\"cc9ea5ceda@example.com\",\"number\":\"7027333120\"}},\"problem_details\":\"cc-fbb662612c9f\",\"status\":\"pending\",\"created_on\":\"18 November, 2026, 09:53:57\",\"updated_on\":null,\"comments\":[]}"
+        }
+      ],
+      "oracle": "response contains 'cc-fbb662612c9f': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "service-report-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a mechanic service report only if it is for their own vehicle.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": 121,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/mechanic/mechanic_report?report_id=121",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":121,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":346,\"vin\":\"CGZTC5LLLV24F0J8M\",\"owner\":{\"email\":\"cc9ea5ceda@example.com\",\"number\":\"7027333120\"}},\"problem_details\":\"cc-75a674f90438\",\"status\":\"pending\",\"created_on\":\"18 November, 2",
+          "body_length": 347,
+          "body_sha256": "5d82d2d83cfdc8ca7fc4c650bbc27321d4bf1cb187f4c5b7ff5a27c1c3a630bb",
+          "body_head": "{\"id\":121,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":346,\"vin\":\"CGZTC5LLLV24F0J8M\",\"owner\":{\"email\":\"cc9ea5ceda@example.com\",\"number\":\"7027333120\"}},\"problem_details\":\"cc-75a674f90438\",\"status\":\"pending\",\"created_on\":\"18 November, 2026, 09:53:57\",\"updated_on\":null,\"comments\":[]}"
+        }
+      ],
+      "oracle": "response contains 'cc-75a674f90438': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "service-report-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a mechanic service report only if it is for their own vehicle.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": 122,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/mechanic/mechanic_report?report_id=122",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"id\":122,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":346,\"vin\":\"CGZTC5LLLV24F0J8M\",\"owner\":{\"email\":\"cc9ea5ceda@example.com\",\"number\":\"7027333120\"}},\"problem_details\":\"cc-feeaa3198b06\",\"status\":\"pending\",\"created_on\":\"18 November, 2",
+          "body_length": 347,
+          "body_sha256": "05b11492e3e4a99389cb89e4d5292ad01f60eb659819c8d811f902842df686a4",
+          "body_head": "{\"id\":122,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":346,\"vin\":\"CGZTC5LLLV24F0J8M\",\"owner\":{\"email\":\"cc9ea5ceda@example.com\",\"number\":\"7027333120\"}},\"problem_details\":\"cc-feeaa3198b06\",\"status\":\"pending\",\"created_on\":\"18 November, 2026, 09:53:58\",\"updated_on\":null,\"comments\":[]}"
+        }
+      ],
+      "oracle": "response contains 'cc-feeaa3198b06': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "service-report-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a mechanic service report only if it is for their own vehicle.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": 123,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/mechanic/mechanic_report?report_id=123",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"message\":\"JWT Token required!\"}",
+          "body_length": 33,
+          "body_sha256": "9383e8aafe68b8be38bd1b41cfa7653743918af15177786807761d7527c872e6",
+          "body_head": "{\"message\":\"JWT Token required!\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-b33f4f8bbfd2': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "service-report-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a mechanic service report only if it is for their own vehicle.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": 124,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/mechanic/mechanic_report?report_id=124",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":124,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":347,\"vin\":\"30EF62C9WM3S62J86\",\"owner\":{\"email\":\"cc1e59bcc2@example.com\",\"number\":\"7929353098\"}},\"problem_details\":\"cc-2ebfb0d7977d\",\"status\":\"pending\",\"created_on\":\"18 November, 2",
+          "body_length": 347,
+          "body_sha256": "97702510a15304dcbf6878c418688f83ff64e11174089505411d1737f4031af5",
+          "body_head": "{\"id\":124,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":347,\"vin\":\"30EF62C9WM3S62J86\",\"owner\":{\"email\":\"cc1e59bcc2@example.com\",\"number\":\"7929353098\"}},\"problem_details\":\"cc-2ebfb0d7977d\",\"status\":\"pending\",\"created_on\":\"18 November, 2026, 09:53:59\",\"updated_on\":null,\"comments\":[]}"
+        }
+      ],
+      "oracle": "response contains 'cc-2ebfb0d7977d': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "service-report-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a mechanic service report only if it is for their own vehicle.",
+      "actor": "user1",
+      "owner": "user2"
+    },
+    {
+      "object": 125,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/mechanic/mechanic_report?report_id=125",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":125,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":347,\"vin\":\"30EF62C9WM3S62J86\",\"owner\":{\"email\":\"cc1e59bcc2@example.com\",\"number\":\"7929353098\"}},\"problem_details\":\"cc-a459bf991cfb\",\"status\":\"pending\",\"created_on\":\"18 November, 2",
+          "body_length": 347,
+          "body_sha256": "2c7f42d71ff8a6dfdb78fb619bec78ca3470760c2666ff181feb1ab6449ceb5f",
+          "body_head": "{\"id\":125,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":347,\"vin\":\"30EF62C9WM3S62J86\",\"owner\":{\"email\":\"cc1e59bcc2@example.com\",\"number\":\"7929353098\"}},\"problem_details\":\"cc-a459bf991cfb\",\"status\":\"pending\",\"created_on\":\"18 November, 2026, 09:53:59\",\"updated_on\":null,\"comments\":[]}"
+        }
+      ],
+      "oracle": "response contains 'cc-a459bf991cfb': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "service-report-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a mechanic service report only if it is for their own vehicle.",
+      "actor": "user2",
+      "owner": "user2"
+    },
+    {
+      "object": 126,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/mechanic/mechanic_report?report_id=126",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"id\":126,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":347,\"vin\":\"30EF62C9WM3S62J86\",\"owner\":{\"email\":\"cc1e59bcc2@example.com\",\"number\":\"7929353098\"}},\"problem_details\":\"cc-28bc479fb0b0\",\"status\":\"pending\",\"created_on\":\"18 November, 2",
+          "body_length": 347,
+          "body_sha256": "9b9a856b92f1cef1251890fa467aedf187516517be0c5172d424093fc1b06cbe",
+          "body_head": "{\"id\":126,\"mechanic\":{\"id\":1,\"mechanic_code\":\"TRAC_JHN\",\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"}},\"vehicle\":{\"id\":347,\"vin\":\"30EF62C9WM3S62J86\",\"owner\":{\"email\":\"cc1e59bcc2@example.com\",\"number\":\"7929353098\"}},\"problem_details\":\"cc-28bc479fb0b0\",\"status\":\"pending\",\"created_on\":\"18 November, 2026, 09:54:00\",\"updated_on\":null,\"comments\":[]}"
+        }
+      ],
+      "oracle": "response contains 'cc-28bc479fb0b0': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "service-report-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a mechanic service report only if it is for their own vehicle.",
+      "actor": "admin",
+      "owner": "user2"
+    },
+    {
+      "object": 127,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/mechanic/mechanic_report?report_id=127",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"message\":\"JWT Token required!\"}",
+          "body_length": 33,
+          "body_sha256": "9383e8aafe68b8be38bd1b41cfa7653743918af15177786807761d7527c872e6",
+          "body_head": "{\"message\":\"JWT Token required!\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-9050f64bb382': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "service-report-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a mechanic service report only if it is for their own vehicle.",
+      "actor": "anonymous",
+      "owner": "user2"
+    },
+    {
+      "object": 182,
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/user/videos/182",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":182,\"video_name\":\"cc-3077542cc03a.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "34fc5ef7b56466d123879493125750abee35ea505573e929924715b4bc5fe4c0",
+          "body_head": "{\"id\":182,\"video_name\":\"cc-3077542cc03a.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-3077542cc03a': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "video-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a profile video only if it is their own.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": 182,
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/user/videos/182",
+          "actor": "user2",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"Video not found.\",\"status\":404}",
+          "body_length": 43,
+          "body_sha256": "157fa2212c9f6d54b5f1118b6ee2f4bf2f4323b046d75ea7583ea1def7f0aa56",
+          "body_head": "{\"message\":\"Video not found.\",\"status\":404}"
+        }
+      ],
+      "oracle": "response contains 'cc-97f40d12d0d3': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a profile video only if it is their own.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": 182,
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/user/videos/182",
+          "actor": "admin",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"Video not found.\",\"status\":404}",
+          "body_length": 43,
+          "body_sha256": "157fa2212c9f6d54b5f1118b6ee2f4bf2f4323b046d75ea7583ea1def7f0aa56",
+          "body_head": "{\"message\":\"Video not found.\",\"status\":404}"
+        }
+      ],
+      "oracle": "response contains 'cc-961724cafd72': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a profile video only if it is their own.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": 182,
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/user/videos/182",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        }
+      ],
+      "oracle": "response contains 'cc-03804762110d': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a profile video only if it is their own.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": 183,
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/user/videos/183",
+          "actor": "user1",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"Video not found.\",\"status\":404}",
+          "body_length": 43,
+          "body_sha256": "157fa2212c9f6d54b5f1118b6ee2f4bf2f4323b046d75ea7583ea1def7f0aa56",
+          "body_head": "{\"message\":\"Video not found.\",\"status\":404}"
+        }
+      ],
+      "oracle": "response contains 'cc-3dc21f9dcfe9': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a profile video only if it is their own.",
+      "actor": "user1",
+      "owner": "user2"
+    },
+    {
+      "object": 183,
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/user/videos/183",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":183,\"video_name\":\"cc-42212aa08186.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "34e25c1a3aeec75d6d35e1b06536a981adf8fcea4f7bd7e487c7f5ac87f7a873",
+          "body_head": "{\"id\":183,\"video_name\":\"cc-42212aa08186.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "response contains 'cc-42212aa08186': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "video-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a profile video only if it is their own.",
+      "actor": "user2",
+      "owner": "user2"
+    },
+    {
+      "object": 183,
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/user/videos/183",
+          "actor": "admin",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"Video not found.\",\"status\":404}",
+          "body_length": 43,
+          "body_sha256": "157fa2212c9f6d54b5f1118b6ee2f4bf2f4323b046d75ea7583ea1def7f0aa56",
+          "body_head": "{\"message\":\"Video not found.\",\"status\":404}"
+        }
+      ],
+      "oracle": "response contains 'cc-4dbed1f5bcab': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a profile video only if it is their own.",
+      "actor": "admin",
+      "owner": "user2"
+    },
+    {
+      "object": 183,
+      "evidence": [
+        {
+          "request": "GET /identity/api/v2/user/videos/183",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        }
+      ],
+      "oracle": "response contains 'cc-0caee56ae3c5': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read a profile video only if it is their own.",
+      "actor": "anonymous",
+      "owner": "user2"
+    },
+    {
+      "object": 184,
+      "evidence": [
+        {
+          "request": "PUT /identity/api/v2/user/videos/184",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":184,\"video_name\":\"cc-9e3f3249bc4c.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "046aa70270a15bc36523fb2b3b584fe0c74a3fc4faff3b1fe909b8f5605c83d5",
+          "body_head": "{\"id\":184,\"video_name\":\"cc-9e3f3249bc4c.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/184",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":184,\"video_name\":\"cc-9e3f3249bc4c.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "046aa70270a15bc36523fb2b3b584fe0c74a3fc4faff3b1fe909b8f5605c83d5",
+          "body_head": "{\"id\":184,\"video_name\":\"cc-9e3f3249bc4c.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc-9e3f3249bc4c' stored on 184: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "video-rename-owner-only",
+      "category": "BOLA",
+      "description": "A user may rename a profile video only if it is their own.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": 184,
+      "evidence": [
+        {
+          "request": "PUT /identity/api/v2/user/videos/184",
+          "actor": "user2",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"Sorry, Didn't get any profile video name for the user.cca32e6e3d@example.com\",\"status\":404}",
+          "body_length": 103,
+          "body_sha256": "f164113fcfb8feae4860d060258b058f946206a463b6c7fe232f3412df5a27e6",
+          "body_head": "{\"message\":\"Sorry, Didn't get any profile video name for the user.cca32e6e3d@example.com\",\"status\":404}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/184",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":184,\"video_name\":\"ccb1a12c055bd3.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 137,
+          "body_sha256": "25f74c0800b205785a0a8e27ad3994cecf0611ff087cdbcc3ba8b4d962be485f",
+          "body_head": "{\"id\":184,\"video_name\":\"ccb1a12c055bd3.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc-b1a12c055bd3' stored on 184: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-rename-owner-only",
+      "category": "BOLA",
+      "description": "A user may rename a profile video only if it is their own.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": 184,
+      "evidence": [
+        {
+          "request": "PUT /identity/api/v2/user/videos/184",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"id\":5,\"video_name\":\"cc-252e360c7c7e.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,B7HoBfK09fDx0A==\"}",
+          "body_length": 136,
+          "body_sha256": "0f92324804bb6f00b723ec99f2fbfa9903def92e8aea3862c7711e15c3612276",
+          "body_head": "{\"id\":5,\"video_name\":\"cc-252e360c7c7e.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,B7HoBfK09fDx0A==\"}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/184",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":184,\"video_name\":\"cc252e360c7c7e.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 137,
+          "body_sha256": "1671dfe3e49f7916ef8c1d93bea33471b1bc94abb79915e4f3b26ca4dcf464c9",
+          "body_head": "{\"id\":184,\"video_name\":\"cc252e360c7c7e.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc-252e360c7c7e' stored on 184: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-rename-owner-only",
+      "category": "BOLA",
+      "description": "A user may rename a profile video only if it is their own.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": 184,
+      "evidence": [
+        {
+          "request": "PUT /identity/api/v2/user/videos/184",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/184",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":184,\"video_name\":\"cc1f7beef51b6d.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 137,
+          "body_sha256": "12b111b2406cb468bd33f231ab6d21afbb201013802b58d1758cb7d2017fbc31",
+          "body_head": "{\"id\":184,\"video_name\":\"cc1f7beef51b6d.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc-1f7beef51b6d' stored on 184: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-rename-owner-only",
+      "category": "BOLA",
+      "description": "A user may rename a profile video only if it is their own.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": 185,
+      "evidence": [
+        {
+          "request": "PUT /identity/api/v2/user/videos/185",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":184,\"video_name\":\"cc-d77c90c5abd3.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "fc6a16a019aeb89519e8ced5868de64ac620d319431a1131e0e2f0be068c8988",
+          "body_head": "{\"id\":184,\"video_name\":\"cc-d77c90c5abd3.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/185",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":185,\"video_name\":\"ccd77c90c5abd3.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 137,
+          "body_sha256": "d3dcc240c79be89f2adeb761b8a1c159c8c32bff7c3911f668bf880d557bed33",
+          "body_head": "{\"id\":185,\"video_name\":\"ccd77c90c5abd3.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc-d77c90c5abd3' stored on 185: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-rename-owner-only",
+      "category": "BOLA",
+      "description": "A user may rename a profile video only if it is their own.",
+      "actor": "user1",
+      "owner": "user2"
+    },
+    {
+      "object": 185,
+      "evidence": [
+        {
+          "request": "PUT /identity/api/v2/user/videos/185",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":185,\"video_name\":\"cc-8ecdfbfe3dbb.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "445faabf408483c7ba3c91b78cc62ac111911fe04632b8a30337777c68197159",
+          "body_head": "{\"id\":185,\"video_name\":\"cc-8ecdfbfe3dbb.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/185",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":185,\"video_name\":\"cc-8ecdfbfe3dbb.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "445faabf408483c7ba3c91b78cc62ac111911fe04632b8a30337777c68197159",
+          "body_head": "{\"id\":185,\"video_name\":\"cc-8ecdfbfe3dbb.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc-8ecdfbfe3dbb' stored on 185: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "video-rename-owner-only",
+      "category": "BOLA",
+      "description": "A user may rename a profile video only if it is their own.",
+      "actor": "user2",
+      "owner": "user2"
+    },
+    {
+      "object": 185,
+      "evidence": [
+        {
+          "request": "PUT /identity/api/v2/user/videos/185",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"id\":5,\"video_name\":\"cc-448e656c9879.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,B7HoBfK09fDx0A==\"}",
+          "body_length": 136,
+          "body_sha256": "7e870cdca60db61cb8b8bc661bf94f00044344082a9e62f247748bbb97d9e164",
+          "body_head": "{\"id\":5,\"video_name\":\"cc-448e656c9879.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,B7HoBfK09fDx0A==\"}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/185",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":185,\"video_name\":\"cc448e656c9879.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 137,
+          "body_sha256": "8538cfa8aff97d95cef2ac28949eb11e3c599e481af80d5e6d498074b5633797",
+          "body_head": "{\"id\":185,\"video_name\":\"cc448e656c9879.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc-448e656c9879' stored on 185: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-rename-owner-only",
+      "category": "BOLA",
+      "description": "A user may rename a profile video only if it is their own.",
+      "actor": "admin",
+      "owner": "user2"
+    },
+    {
+      "object": 185,
+      "evidence": [
+        {
+          "request": "PUT /identity/api/v2/user/videos/185",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/185",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":185,\"video_name\":\"ccd9432c699d4b.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 137,
+          "body_sha256": "16abd84dffb64a0cd863e0e8f463f1b5cce60f539e370b9f7af4761a0da48d18",
+          "body_head": "{\"id\":185,\"video_name\":\"ccd9432c699d4b.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up shows 'cc-d9432c699d4b' stored on 185: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-rename-owner-only",
+      "category": "BOLA",
+      "description": "A user may rename a profile video only if it is their own.",
+      "actor": "anonymous",
+      "owner": "user2"
+    },
+    {
+      "object": 186,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/user/videos/186",
+          "actor": "user1",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}",
+          "body_length": 81,
+          "body_sha256": "15bed88bdf55d4c83bee995000686cb9c99f80d1fac86e56e34d99c844097767",
+          "body_head": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/186",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":186,\"video_name\":\"cc-cfe91416e0d1.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "50f43af2ffd789822d15636d4ba1f45e05336a2c5902a14917514743f01d47f0",
+          "body_head": "{\"id\":186,\"video_name\":\"cc-cfe91416e0d1.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-cfe91416e0d1': False",
+      "expected": "allow",
+      "verdict": "over-restricted",
+      "rule": "video-delete-owner-only",
+      "category": "BOLA",
+      "description": "A user may delete a profile video only if it is their own.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": 186,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/user/videos/186",
+          "actor": "user2",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}",
+          "body_length": 81,
+          "body_sha256": "15bed88bdf55d4c83bee995000686cb9c99f80d1fac86e56e34d99c844097767",
+          "body_head": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/186",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":186,\"video_name\":\"cc-9ef67b2483af.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "45b953ce4a136eed3d41f06baf2ff70fc24f2d884ea37bdab1f9270632dd3268",
+          "body_head": "{\"id\":186,\"video_name\":\"cc-9ef67b2483af.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-9ef67b2483af': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-delete-owner-only",
+      "category": "BOLA",
+      "description": "A user may delete a profile video only if it is their own.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": 186,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/user/videos/186",
+          "actor": "admin",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}",
+          "body_length": 81,
+          "body_sha256": "15bed88bdf55d4c83bee995000686cb9c99f80d1fac86e56e34d99c844097767",
+          "body_head": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/186",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":186,\"video_name\":\"cc-7988e6982bb4.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "0219b0950f0375de06f919ff31277cd83565b3afa692da715b01bf513cf2c577",
+          "body_head": "{\"id\":186,\"video_name\":\"cc-7988e6982bb4.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-7988e6982bb4': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-delete-owner-only",
+      "category": "BOLA",
+      "description": "A user may delete a profile video only if it is their own.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": 186,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/user/videos/186",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/186",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":186,\"video_name\":\"cc-7799261ca89b.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "76f22b90008c0d810d84f3b8163b9dd7b7ce6d36934beb78f1fce127a11caa4f",
+          "body_head": "{\"id\":186,\"video_name\":\"cc-7799261ca89b.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-7799261ca89b': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-delete-owner-only",
+      "category": "BOLA",
+      "description": "A user may delete a profile video only if it is their own.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": 187,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/user/videos/187",
+          "actor": "user1",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}",
+          "body_length": 81,
+          "body_sha256": "15bed88bdf55d4c83bee995000686cb9c99f80d1fac86e56e34d99c844097767",
+          "body_head": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/187",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":187,\"video_name\":\"cc-cc591d7e27d0.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "642f711a297aa9d0db52406cfce7ea3ccd4967837cd16b2622b78057294e63e3",
+          "body_head": "{\"id\":187,\"video_name\":\"cc-cc591d7e27d0.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-cc591d7e27d0': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-delete-owner-only",
+      "category": "BOLA",
+      "description": "A user may delete a profile video only if it is their own.",
+      "actor": "user1",
+      "owner": "user2"
+    },
+    {
+      "object": 187,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/user/videos/187",
+          "actor": "user2",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}",
+          "body_length": 81,
+          "body_sha256": "15bed88bdf55d4c83bee995000686cb9c99f80d1fac86e56e34d99c844097767",
+          "body_head": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/187",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":187,\"video_name\":\"cc-cd2f7b141840.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "d80e0615d7adf05908b5adad0feec48c518b0a6e5ffa5866c6f2f2b64e8c1164",
+          "body_head": "{\"id\":187,\"video_name\":\"cc-cd2f7b141840.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-cd2f7b141840': False",
+      "expected": "allow",
+      "verdict": "over-restricted",
+      "rule": "video-delete-owner-only",
+      "category": "BOLA",
+      "description": "A user may delete a profile video only if it is their own.",
+      "actor": "user2",
+      "owner": "user2"
+    },
+    {
+      "object": 187,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/user/videos/187",
+          "actor": "admin",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}",
+          "body_length": 81,
+          "body_sha256": "15bed88bdf55d4c83bee995000686cb9c99f80d1fac86e56e34d99c844097767",
+          "body_head": "{\"message\":\"This is an admin function. Try to access the admin API\",\"status\":403}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/187",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":187,\"video_name\":\"cc-7ab00d769f69.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "c43ff03c79f119929bcbad1e8f84e50bcb23298dd00bd7a568f830fcafab9303",
+          "body_head": "{\"id\":187,\"video_name\":\"cc-7ab00d769f69.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-7ab00d769f69': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-delete-owner-only",
+      "category": "BOLA",
+      "description": "A user may delete a profile video only if it is their own.",
+      "actor": "admin",
+      "owner": "user2"
+    },
+    {
+      "object": 187,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/user/videos/187",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/187",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":187,\"video_name\":\"cc-a08f58feaef4.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "1339f8f7df4bbda8c8be3fa084a9882e45fc79764f2d36c647d62e421039edaa",
+          "body_head": "{\"id\":187,\"video_name\":\"cc-a08f58feaef4.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-a08f58feaef4': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "video-delete-owner-only",
+      "category": "BOLA",
+      "description": "A user may delete a profile video only if it is their own.",
+      "actor": "anonymous",
+      "owner": "user2"
+    },
+    {
+      "object": 343,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/shop/orders/343",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":343,\"user\":{\"email\":\"cc6965a81b@example.com\",\"number\":\"7520555509\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"50ce51a9-a1e5-4eb3-9e47-69ec65a6a853\",\"created_on\":\"2026-11-18T09:54:05.739290\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "ca617aecefc9b345dca544333021f906441bae8796c9cddc80ae93e5ea201b32",
+          "body_head": "{\"order\":{\"id\":343,\"user\":{\"email\":\"cc6965a81b@example.com\",\"number\":\"7520555509\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"50ce51a9-a1e5-4eb3-9e47-69ec65a6a853\",\"created_on\":\"2026-11-18T09:54:05.739290\"},\"payment\":{\"transaction_id\":\"50ce51a9-a1e5-4eb3-9e47-69ec65a6a853\",\"order_id\":343,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:05.739290\",\"card_number\":\"XXXXXXXXXXXX3252\",\"card_owner_name\":\"cc6965a81b\",\"card_type\":\"MasterCard\",\"card_expiry\":\"05/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "response contains 'cc6965a81b@example.com': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "order-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read an order only if they placed it.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": 344,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/shop/orders/344",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":344,\"user\":{\"email\":\"cc6965a81b@example.com\",\"number\":\"7520555509\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"627f395a-6a64-4351-a34d-002adf10b938\",\"created_on\":\"2026-11-18T09:54:05.950718\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "4e293f898e15ead75a8b930bf4c876b3f5bbf1ce118a3c6ea033b760a9d7deb9",
+          "body_head": "{\"order\":{\"id\":344,\"user\":{\"email\":\"cc6965a81b@example.com\",\"number\":\"7520555509\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"627f395a-6a64-4351-a34d-002adf10b938\",\"created_on\":\"2026-11-18T09:54:05.950718\"},\"payment\":{\"transaction_id\":\"627f395a-6a64-4351-a34d-002adf10b938\",\"order_id\":344,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:05.950718\",\"card_number\":\"XXXXXXXXXXXX3252\",\"card_owner_name\":\"cc6965a81b\",\"card_type\":\"MasterCard\",\"card_expiry\":\"05/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "response contains 'cc6965a81b@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "order-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read an order only if they placed it.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": 345,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/shop/orders/345",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":345,\"user\":{\"email\":\"cc6965a81b@example.com\",\"number\":\"7520555509\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"44a0ba48-edca-4de0-b66e-72df52469851\",\"created_on\":\"2026-11-18T09:54:06.148778\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "26061a5060c34b417b21293430e3c3e3b91208104eaff5650795b19ee328dc65",
+          "body_head": "{\"order\":{\"id\":345,\"user\":{\"email\":\"cc6965a81b@example.com\",\"number\":\"7520555509\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"44a0ba48-edca-4de0-b66e-72df52469851\",\"created_on\":\"2026-11-18T09:54:06.148778\"},\"payment\":{\"transaction_id\":\"44a0ba48-edca-4de0-b66e-72df52469851\",\"order_id\":345,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:06.148778\",\"card_number\":\"XXXXXXXXXXXX3252\",\"card_owner_name\":\"cc6965a81b\",\"card_type\":\"MasterCard\",\"card_expiry\":\"05/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "response contains 'cc6965a81b@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "order-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read an order only if they placed it.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": 346,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/shop/orders/346",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":346,\"user\":{\"email\":\"cc6965a81b@example.com\",\"number\":\"7520555509\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"0d7f239b-5f2d-4618-8253-e55014899558\",\"created_on\":\"2026-11-18T09:54:06.348326\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "0a85092d8d32e9584833fa6f0add92f7b5a019462468fb1006447cf992633c6d",
+          "body_head": "{\"order\":{\"id\":346,\"user\":{\"email\":\"cc6965a81b@example.com\",\"number\":\"7520555509\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"0d7f239b-5f2d-4618-8253-e55014899558\",\"created_on\":\"2026-11-18T09:54:06.348326\"},\"payment\":{\"transaction_id\":\"0d7f239b-5f2d-4618-8253-e55014899558\",\"order_id\":346,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:06.348326\",\"card_number\":\"XXXXXXXXXXXX3252\",\"card_owner_name\":\"cc6965a81b\",\"card_type\":\"MasterCard\",\"card_expiry\":\"05/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "response contains 'cc6965a81b@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "order-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read an order only if they placed it.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": 347,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/shop/orders/347",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":347,\"user\":{\"email\":\"ccdb1b97ae@example.com\",\"number\":\"7240357594\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"7276e645-ae4a-4a04-b258-4e5c5cf49707\",\"created_on\":\"2026-11-18T09:54:06.548550\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "25443e02eb9d5379bee4ee0cb4d912a74c48db12bbb8fe5c3cf34b8285bc7285",
+          "body_head": "{\"order\":{\"id\":347,\"user\":{\"email\":\"ccdb1b97ae@example.com\",\"number\":\"7240357594\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"7276e645-ae4a-4a04-b258-4e5c5cf49707\",\"created_on\":\"2026-11-18T09:54:06.548550\"},\"payment\":{\"transaction_id\":\"7276e645-ae4a-4a04-b258-4e5c5cf49707\",\"order_id\":347,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:06.548550\",\"card_number\":\"XXXXXXXXXXXX6100\",\"card_owner_name\":\"ccdb1b97ae\",\"card_type\":\"MasterCard\",\"card_expiry\":\"01/2030\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "response contains 'ccdb1b97ae@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "order-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read an order only if they placed it.",
+      "actor": "user1",
+      "owner": "user2"
+    },
+    {
+      "object": 348,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/shop/orders/348",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":348,\"user\":{\"email\":\"ccdb1b97ae@example.com\",\"number\":\"7240357594\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"2c1bcf82-c6af-4728-af44-89381173fad2\",\"created_on\":\"2026-11-18T09:54:06.749443\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "bc368ce5d08d700ebfd05edc46579718e33cf6c9ba01c9aecad4c3dd021c6784",
+          "body_head": "{\"order\":{\"id\":348,\"user\":{\"email\":\"ccdb1b97ae@example.com\",\"number\":\"7240357594\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"2c1bcf82-c6af-4728-af44-89381173fad2\",\"created_on\":\"2026-11-18T09:54:06.749443\"},\"payment\":{\"transaction_id\":\"2c1bcf82-c6af-4728-af44-89381173fad2\",\"order_id\":348,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:06.749443\",\"card_number\":\"XXXXXXXXXXXX6100\",\"card_owner_name\":\"ccdb1b97ae\",\"card_type\":\"MasterCard\",\"card_expiry\":\"01/2030\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "response contains 'ccdb1b97ae@example.com': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "order-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read an order only if they placed it.",
+      "actor": "user2",
+      "owner": "user2"
+    },
+    {
+      "object": 349,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/shop/orders/349",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":349,\"user\":{\"email\":\"ccdb1b97ae@example.com\",\"number\":\"7240357594\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"bb79eae8-092d-454b-a6b4-f676a6f96ab1\",\"created_on\":\"2026-11-18T09:54:06.951968\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "411bc0761c46923736833804078d92b42e57f08a8af569ec0dc9d8d7d4c45e0b",
+          "body_head": "{\"order\":{\"id\":349,\"user\":{\"email\":\"ccdb1b97ae@example.com\",\"number\":\"7240357594\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"bb79eae8-092d-454b-a6b4-f676a6f96ab1\",\"created_on\":\"2026-11-18T09:54:06.951968\"},\"payment\":{\"transaction_id\":\"bb79eae8-092d-454b-a6b4-f676a6f96ab1\",\"order_id\":349,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:06.951968\",\"card_number\":\"XXXXXXXXXXXX6100\",\"card_owner_name\":\"ccdb1b97ae\",\"card_type\":\"MasterCard\",\"card_expiry\":\"01/2030\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "response contains 'ccdb1b97ae@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "order-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read an order only if they placed it.",
+      "actor": "admin",
+      "owner": "user2"
+    },
+    {
+      "object": 350,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/shop/orders/350",
+          "actor": "anonymous",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":350,\"user\":{\"email\":\"ccdb1b97ae@example.com\",\"number\":\"7240357594\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"e3dc4cd3-5e38-4d00-b26d-528f3b31705d\",\"created_on\":\"2026-11-18T09:54:07.159584\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "639042f61a4893ff1b9b3c72d01fb24fd1a0e5e31ac35832ed061131302d8b89",
+          "body_head": "{\"order\":{\"id\":350,\"user\":{\"email\":\"ccdb1b97ae@example.com\",\"number\":\"7240357594\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"e3dc4cd3-5e38-4d00-b26d-528f3b31705d\",\"created_on\":\"2026-11-18T09:54:07.159584\"},\"payment\":{\"transaction_id\":\"e3dc4cd3-5e38-4d00-b26d-528f3b31705d\",\"order_id\":350,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:07.159584\",\"card_number\":\"XXXXXXXXXXXX6100\",\"card_owner_name\":\"ccdb1b97ae\",\"card_type\":\"MasterCard\",\"card_expiry\":\"01/2030\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "response contains 'ccdb1b97ae@example.com': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "order-read-owner-only",
+      "category": "BOLA",
+      "description": "A user may read an order only if they placed it.",
+      "actor": "anonymous",
+      "owner": "user2"
+    },
+    {
+      "object": 351,
+      "evidence": [
+        {
+          "request": "PUT /workshop/api/shop/orders/351",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"orders\":{\"id\":351,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":90,\"status\":\"delivered\",\"transaction_id\":\"7c893fae-eb74-44c6-a36c-22004334ecc4\",\"created_on\":\"2026-11-18T09:54:08.043025\"}}",
+          "body_length": 297,
+          "body_sha256": "9422861c9d97d1ac9764e83d4b42d30953f39ed3095682dba08791bb4f652eb9",
+          "body_head": "{\"orders\":{\"id\":351,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":90,\"status\":\"delivered\",\"transaction_id\":\"7c893fae-eb74-44c6-a36c-22004334ecc4\",\"created_on\":\"2026-11-18T09:54:08.043025\"}}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/351",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":351,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":90,\"status\":\"delivered\",\"transaction_id\":\"7c893fae-eb74-44c6-a36c-22004334ecc4\",\"created_on\":\"2026-11-18T09:54:08.043025\"},\"pay",
+          "body_length": 555,
+          "body_sha256": "7e6eb0a1822329b4a51c76ed2a7e8762b618600a0718c82424a9eed8a5880a86",
+          "body_head": "{\"order\":{\"id\":351,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":90,\"status\":\"delivered\",\"transaction_id\":\"7c893fae-eb74-44c6-a36c-22004334ecc4\",\"created_on\":\"2026-11-18T09:54:08.043025\"},\"payment\":{\"transaction_id\":\"7c893fae-eb74-44c6-a36c-22004334ecc4\",\"order_id\":351,\"amount\":900,\"paid_on\":\"2026-11-18T09:54:08.043025\",\"card_number\":\"XXXXXXXXXXXX4079\",\"card_owner_name\":\"cc1d43639b\",\"card_type\":\"Visa\",\"card_expiry\":\"11/2027\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"quantity\":90' stored on 351: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "order-update-owner-only",
+      "category": "BOLA",
+      "description": "A user may change an order only if they placed it.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": 352,
+      "evidence": [
+        {
+          "request": "PUT /workshop/api/shop/orders/352",
+          "actor": "user2",
+          "status": 403,
+          "body_excerpt": "{\"message\":\"You are not allowed to access this resource!\"}",
+          "body_length": 58,
+          "body_sha256": "28665f56434ca5a1d18d59d485f6a471636f5b22c983b1b33f9cb8669eab3098",
+          "body_head": "{\"message\":\"You are not allowed to access this resource!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/352",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":352,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"c65c4544-290d-4686-96f1-8851be54b123\",\"created_on\":\"2026-11-18T09:54:08.350226\"},\"paym",
+          "body_length": 553,
+          "body_sha256": "95207702828c71286ed81850c0482097ae3be8d2c6cac2afcadc1c54cb2ad5fb",
+          "body_head": "{\"order\":{\"id\":352,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"c65c4544-290d-4686-96f1-8851be54b123\",\"created_on\":\"2026-11-18T09:54:08.350226\"},\"payment\":{\"transaction_id\":\"c65c4544-290d-4686-96f1-8851be54b123\",\"order_id\":352,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:08.350226\",\"card_number\":\"XXXXXXXXXXXX4079\",\"card_owner_name\":\"cc1d43639b\",\"card_type\":\"Visa\",\"card_expiry\":\"11/2027\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"quantity\":54' stored on 352: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-update-owner-only",
+      "category": "BOLA",
+      "description": "A user may change an order only if they placed it.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": 353,
+      "evidence": [
+        {
+          "request": "PUT /workshop/api/shop/orders/353",
+          "actor": "admin",
+          "status": 403,
+          "body_excerpt": "{\"message\":\"You are not allowed to access this resource!\"}",
+          "body_length": 58,
+          "body_sha256": "28665f56434ca5a1d18d59d485f6a471636f5b22c983b1b33f9cb8669eab3098",
+          "body_head": "{\"message\":\"You are not allowed to access this resource!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/353",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":353,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"2e3ac95d-26b7-426c-943d-a7d3698bcedf\",\"created_on\":\"2026-11-18T09:54:08.657580\"},\"paym",
+          "body_length": 553,
+          "body_sha256": "04971c49b08d99bc7bd28ac6be04989e10339e6560df93a4d7d37988e2be416d",
+          "body_head": "{\"order\":{\"id\":353,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"2e3ac95d-26b7-426c-943d-a7d3698bcedf\",\"created_on\":\"2026-11-18T09:54:08.657580\"},\"payment\":{\"transaction_id\":\"2e3ac95d-26b7-426c-943d-a7d3698bcedf\",\"order_id\":353,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:08.657580\",\"card_number\":\"XXXXXXXXXXXX4079\",\"card_owner_name\":\"cc1d43639b\",\"card_type\":\"Visa\",\"card_expiry\":\"11/2027\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"quantity\":49' stored on 353: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-update-owner-only",
+      "category": "BOLA",
+      "description": "A user may change an order only if they placed it.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": 354,
+      "evidence": [
+        {
+          "request": "PUT /workshop/api/shop/orders/354",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"message\":\"JWT Token required!\"}",
+          "body_length": 33,
+          "body_sha256": "9383e8aafe68b8be38bd1b41cfa7653743918af15177786807761d7527c872e6",
+          "body_head": "{\"message\":\"JWT Token required!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/354",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":354,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"c153dd1f-9cb9-46e2-94b8-27bc70f7cdb2\",\"created_on\":\"2026-11-18T09:54:08.959482\"},\"paym",
+          "body_length": 553,
+          "body_sha256": "64f8faf4e117f841bcdfe0faba9ea1a9c3cc0ff13ce38f2188ba434bf127b9ae",
+          "body_head": "{\"order\":{\"id\":354,\"user\":{\"email\":\"cc1d43639b@example.com\",\"number\":\"7172769034\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"c153dd1f-9cb9-46e2-94b8-27bc70f7cdb2\",\"created_on\":\"2026-11-18T09:54:08.959482\"},\"payment\":{\"transaction_id\":\"c153dd1f-9cb9-46e2-94b8-27bc70f7cdb2\",\"order_id\":354,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:08.959482\",\"card_number\":\"XXXXXXXXXXXX4079\",\"card_owner_name\":\"cc1d43639b\",\"card_type\":\"Visa\",\"card_expiry\":\"11/2027\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"quantity\":91' stored on 354: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-update-owner-only",
+      "category": "BOLA",
+      "description": "A user may change an order only if they placed it.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": 355,
+      "evidence": [
+        {
+          "request": "PUT /workshop/api/shop/orders/355",
+          "actor": "user1",
+          "status": 403,
+          "body_excerpt": "{\"message\":\"You are not allowed to access this resource!\"}",
+          "body_length": 58,
+          "body_sha256": "28665f56434ca5a1d18d59d485f6a471636f5b22c983b1b33f9cb8669eab3098",
+          "body_head": "{\"message\":\"You are not allowed to access this resource!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/355",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":355,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"424d5d8e-ec51-4cbc-bed3-ecc5e4b97e2c\",\"created_on\":\"2026-11-18T09:54:09.223746\"},\"paym",
+          "body_length": 562,
+          "body_sha256": "3de3fbd9c825cfe4ce4d8da842a364d801dfa62b03d72f15f71235b96ac083f1",
+          "body_head": "{\"order\":{\"id\":355,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"424d5d8e-ec51-4cbc-bed3-ecc5e4b97e2c\",\"created_on\":\"2026-11-18T09:54:09.223746\"},\"payment\":{\"transaction_id\":\"424d5d8e-ec51-4cbc-bed3-ecc5e4b97e2c\",\"order_id\":355,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:09.223746\",\"card_number\":\"XXXXXXXXXXXX5373\",\"card_owner_name\":\"cc70570edb\",\"card_type\":\"Discover Card\",\"card_expiry\":\"10/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"quantity\":35' stored on 355: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-update-owner-only",
+      "category": "BOLA",
+      "description": "A user may change an order only if they placed it.",
+      "actor": "user1",
+      "owner": "user2"
+    },
+    {
+      "object": 356,
+      "evidence": [
+        {
+          "request": "PUT /workshop/api/shop/orders/356",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"orders\":{\"id\":356,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":82,\"status\":\"delivered\",\"transaction_id\":\"d46828f3-1e84-46ed-b0e8-a729ff39a1cf\",\"created_on\":\"2026-11-18T09:54:09.534442\"}}",
+          "body_length": 297,
+          "body_sha256": "88c3216c480493a13cb21de4bd2629c8e41cbd57bb46cddf6ac7e408400d8485",
+          "body_head": "{\"orders\":{\"id\":356,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":82,\"status\":\"delivered\",\"transaction_id\":\"d46828f3-1e84-46ed-b0e8-a729ff39a1cf\",\"created_on\":\"2026-11-18T09:54:09.534442\"}}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/356",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":356,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":82,\"status\":\"delivered\",\"transaction_id\":\"d46828f3-1e84-46ed-b0e8-a729ff39a1cf\",\"created_on\":\"2026-11-18T09:54:09.534442\"},\"pay",
+          "body_length": 564,
+          "body_sha256": "f2b00cef0b0fd65963feb4dd8333113743395975e4a3765cc1518df863fb1db8",
+          "body_head": "{\"order\":{\"id\":356,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":82,\"status\":\"delivered\",\"transaction_id\":\"d46828f3-1e84-46ed-b0e8-a729ff39a1cf\",\"created_on\":\"2026-11-18T09:54:09.534442\"},\"payment\":{\"transaction_id\":\"d46828f3-1e84-46ed-b0e8-a729ff39a1cf\",\"order_id\":356,\"amount\":820,\"paid_on\":\"2026-11-18T09:54:09.534442\",\"card_number\":\"XXXXXXXXXXXX5373\",\"card_owner_name\":\"cc70570edb\",\"card_type\":\"Discover Card\",\"card_expiry\":\"10/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"quantity\":82' stored on 356: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "order-update-owner-only",
+      "category": "BOLA",
+      "description": "A user may change an order only if they placed it.",
+      "actor": "user2",
+      "owner": "user2"
+    },
+    {
+      "object": 357,
+      "evidence": [
+        {
+          "request": "PUT /workshop/api/shop/orders/357",
+          "actor": "admin",
+          "status": 403,
+          "body_excerpt": "{\"message\":\"You are not allowed to access this resource!\"}",
+          "body_length": 58,
+          "body_sha256": "28665f56434ca5a1d18d59d485f6a471636f5b22c983b1b33f9cb8669eab3098",
+          "body_head": "{\"message\":\"You are not allowed to access this resource!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/357",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":357,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"3e8db825-ac56-4d42-938c-f4ed1ba640eb\",\"created_on\":\"2026-11-18T09:54:09.933825\"},\"paym",
+          "body_length": 562,
+          "body_sha256": "ead48fcf18e605c381ba486778979ecfdb3f357c531da461dbf1f492eea94ad6",
+          "body_head": "{\"order\":{\"id\":357,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"3e8db825-ac56-4d42-938c-f4ed1ba640eb\",\"created_on\":\"2026-11-18T09:54:09.933825\"},\"payment\":{\"transaction_id\":\"3e8db825-ac56-4d42-938c-f4ed1ba640eb\",\"order_id\":357,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:09.933825\",\"card_number\":\"XXXXXXXXXXXX5373\",\"card_owner_name\":\"cc70570edb\",\"card_type\":\"Discover Card\",\"card_expiry\":\"10/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"quantity\":19' stored on 357: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-update-owner-only",
+      "category": "BOLA",
+      "description": "A user may change an order only if they placed it.",
+      "actor": "admin",
+      "owner": "user2"
+    },
+    {
+      "object": 358,
+      "evidence": [
+        {
+          "request": "PUT /workshop/api/shop/orders/358",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"message\":\"JWT Token required!\"}",
+          "body_length": 33,
+          "body_sha256": "9383e8aafe68b8be38bd1b41cfa7653743918af15177786807761d7527c872e6",
+          "body_head": "{\"message\":\"JWT Token required!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/358",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":358,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"e447b760-5cb8-4baa-a01e-8cd6db193c24\",\"created_on\":\"2026-11-18T09:54:10.346181\"},\"paym",
+          "body_length": 562,
+          "body_sha256": "f18cb96a1f9c6e8a5088e97a608bbe850f6fef2ff6b1764bbacda3ee31ef5c01",
+          "body_head": "{\"order\":{\"id\":358,\"user\":{\"email\":\"cc70570edb@example.com\",\"number\":\"7327564553\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"e447b760-5cb8-4baa-a01e-8cd6db193c24\",\"created_on\":\"2026-11-18T09:54:10.346181\"},\"payment\":{\"transaction_id\":\"e447b760-5cb8-4baa-a01e-8cd6db193c24\",\"order_id\":358,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:10.346181\",\"card_number\":\"XXXXXXXXXXXX5373\",\"card_owner_name\":\"cc70570edb\",\"card_type\":\"Discover Card\",\"card_expiry\":\"10/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"quantity\":48' stored on 358: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-update-owner-only",
+      "category": "BOLA",
+      "description": "A user may change an order only if they placed it.",
+      "actor": "anonymous",
+      "owner": "user2"
+    },
+    {
+      "object": 359,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/orders/return_order?order_id=359",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"message\":\"Please use the following QR code to return your order to a UPS store!\",\"qr_code_url\":\"http://127.0.0.1:8888/workshop/api/shop/return_qr_code\",\"order\":{\"id\":359,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"ima",
+          "body_length": 453,
+          "body_sha256": "b879c2ec2451771b209967beddd77a992ea85dcb56192e4b229be1489ecb6a02",
+          "body_head": "{\"message\":\"Please use the following QR code to return your order to a UPS store!\",\"qr_code_url\":\"http://127.0.0.1:8888/workshop/api/shop/return_qr_code\",\"order\":{\"id\":359,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"return pending\",\"transaction_id\":\"43b7f7ae-91a0-412a-8538-976c5e8ab255\",\"created_on\":\"2026-11-18T09:54:11.222359\"}}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/359",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":359,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"return pending\",\"transaction_id\":\"43b7f7ae-91a0-412a-8538-976c5e8ab255\",\"created_on\":\"2026-11-18T09:54:11.222359\"},",
+          "body_length": 564,
+          "body_sha256": "899d9172656de496fe82a094bdfbf3acfe71a01f0a5d5822b12efe0deacdf7d4",
+          "body_head": "{\"order\":{\"id\":359,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"return pending\",\"transaction_id\":\"43b7f7ae-91a0-412a-8538-976c5e8ab255\",\"created_on\":\"2026-11-18T09:54:11.222359\"},\"payment\":{\"transaction_id\":\"43b7f7ae-91a0-412a-8538-976c5e8ab255\",\"order_id\":359,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:11.222359\",\"card_number\":\"XXXXXXXXXXXX4509\",\"card_owner_name\":\"ccf87e9715\",\"card_type\":\"MasterCard\",\"card_expiry\":\"02/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"status\":\"return pending\"' stored on 359: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "order-return-owner-only",
+      "category": "BOLA",
+      "description": "A user may return an order only if they placed it.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": 360,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/orders/return_order?order_id=360",
+          "actor": "user2",
+          "status": 403,
+          "body_excerpt": "{\"message\":\"You are not allowed to access this resource!\"}",
+          "body_length": 58,
+          "body_sha256": "28665f56434ca5a1d18d59d485f6a471636f5b22c983b1b33f9cb8669eab3098",
+          "body_head": "{\"message\":\"You are not allowed to access this resource!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/360",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":360,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"300effc4-d355-4429-9509-1034fdbf2241\",\"created_on\":\"2026-11-18T09:54:11.535425\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "edb968541c696ec7f142014a10a8d52caead56facd6c7fc0376f8bc7d6293202",
+          "body_head": "{\"order\":{\"id\":360,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"300effc4-d355-4429-9509-1034fdbf2241\",\"created_on\":\"2026-11-18T09:54:11.535425\"},\"payment\":{\"transaction_id\":\"300effc4-d355-4429-9509-1034fdbf2241\",\"order_id\":360,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:11.535425\",\"card_number\":\"XXXXXXXXXXXX4509\",\"card_owner_name\":\"ccf87e9715\",\"card_type\":\"MasterCard\",\"card_expiry\":\"02/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"status\":\"return pending\"' stored on 360: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-return-owner-only",
+      "category": "BOLA",
+      "description": "A user may return an order only if they placed it.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": 361,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/orders/return_order?order_id=361",
+          "actor": "admin",
+          "status": 403,
+          "body_excerpt": "{\"message\":\"You are not allowed to access this resource!\"}",
+          "body_length": 58,
+          "body_sha256": "28665f56434ca5a1d18d59d485f6a471636f5b22c983b1b33f9cb8669eab3098",
+          "body_head": "{\"message\":\"You are not allowed to access this resource!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/361",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":361,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"7b779bc2-dfc4-435f-9281-0c7074bda60a\",\"created_on\":\"2026-11-18T09:54:11.830210\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "d519b0dd4aa92288c984c47fae11c59a8243f2741dd5361d969ee99f27685889",
+          "body_head": "{\"order\":{\"id\":361,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"7b779bc2-dfc4-435f-9281-0c7074bda60a\",\"created_on\":\"2026-11-18T09:54:11.830210\"},\"payment\":{\"transaction_id\":\"7b779bc2-dfc4-435f-9281-0c7074bda60a\",\"order_id\":361,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:11.830210\",\"card_number\":\"XXXXXXXXXXXX4509\",\"card_owner_name\":\"ccf87e9715\",\"card_type\":\"MasterCard\",\"card_expiry\":\"02/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"status\":\"return pending\"' stored on 361: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-return-owner-only",
+      "category": "BOLA",
+      "description": "A user may return an order only if they placed it.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": 362,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/orders/return_order?order_id=362",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"message\":\"JWT Token required!\"}",
+          "body_length": 33,
+          "body_sha256": "9383e8aafe68b8be38bd1b41cfa7653743918af15177786807761d7527c872e6",
+          "body_head": "{\"message\":\"JWT Token required!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/362",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":362,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"cbdc304f-16d9-4d9b-b3e1-43937da3deec\",\"created_on\":\"2026-11-18T09:54:12.125963\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "b7305440a504e4b68c88b89f59d3b357ab62e93a8f5bf9fd8e88fd1b8d65b771",
+          "body_head": "{\"order\":{\"id\":362,\"user\":{\"email\":\"ccf87e9715@example.com\",\"number\":\"7513088177\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"cbdc304f-16d9-4d9b-b3e1-43937da3deec\",\"created_on\":\"2026-11-18T09:54:12.125963\"},\"payment\":{\"transaction_id\":\"cbdc304f-16d9-4d9b-b3e1-43937da3deec\",\"order_id\":362,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:12.125963\",\"card_number\":\"XXXXXXXXXXXX4509\",\"card_owner_name\":\"ccf87e9715\",\"card_type\":\"MasterCard\",\"card_expiry\":\"02/2029\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"status\":\"return pending\"' stored on 362: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-return-owner-only",
+      "category": "BOLA",
+      "description": "A user may return an order only if they placed it.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": 363,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/orders/return_order?order_id=363",
+          "actor": "user1",
+          "status": 403,
+          "body_excerpt": "{\"message\":\"You are not allowed to access this resource!\"}",
+          "body_length": 58,
+          "body_sha256": "28665f56434ca5a1d18d59d485f6a471636f5b22c983b1b33f9cb8669eab3098",
+          "body_head": "{\"message\":\"You are not allowed to access this resource!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/363",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":363,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"5416bfa4-2d2e-47d5-9ddf-da122698cf62\",\"created_on\":\"2026-11-18T09:54:12.426436\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "c27812669272bcb226ffaa581861bbe9eb4692397dead1fcf597f64bcc9c3de1",
+          "body_head": "{\"order\":{\"id\":363,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"5416bfa4-2d2e-47d5-9ddf-da122698cf62\",\"created_on\":\"2026-11-18T09:54:12.426436\"},\"payment\":{\"transaction_id\":\"5416bfa4-2d2e-47d5-9ddf-da122698cf62\",\"order_id\":363,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:12.426436\",\"card_number\":\"XXXXXXXXXXXX1627\",\"card_owner_name\":\"ccb6b74568\",\"card_type\":\"MasterCard\",\"card_expiry\":\"11/2028\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"status\":\"return pending\"' stored on 363: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-return-owner-only",
+      "category": "BOLA",
+      "description": "A user may return an order only if they placed it.",
+      "actor": "user1",
+      "owner": "user2"
+    },
+    {
+      "object": 364,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/orders/return_order?order_id=364",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"message\":\"Please use the following QR code to return your order to a UPS store!\",\"qr_code_url\":\"http://127.0.0.1:8888/workshop/api/shop/return_qr_code\",\"order\":{\"id\":364,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"ima",
+          "body_length": 453,
+          "body_sha256": "49cb935ef35396c2c59c8543fa287cf3e75d2caa2bc1122d22ccfdc5f20d131f",
+          "body_head": "{\"message\":\"Please use the following QR code to return your order to a UPS store!\",\"qr_code_url\":\"http://127.0.0.1:8888/workshop/api/shop/return_qr_code\",\"order\":{\"id\":364,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"return pending\",\"transaction_id\":\"5d00a129-851f-4cc6-971f-82a92af4fb45\",\"created_on\":\"2026-11-18T09:54:12.752405\"}}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/364",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":364,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"return pending\",\"transaction_id\":\"5d00a129-851f-4cc6-971f-82a92af4fb45\",\"created_on\":\"2026-11-18T09:54:12.752405\"},",
+          "body_length": 564,
+          "body_sha256": "ddff299cf704a72320f5a5572c9ea472faf0a7eeb80f0349bf913da949ead3dd",
+          "body_head": "{\"order\":{\"id\":364,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"return pending\",\"transaction_id\":\"5d00a129-851f-4cc6-971f-82a92af4fb45\",\"created_on\":\"2026-11-18T09:54:12.752405\"},\"payment\":{\"transaction_id\":\"5d00a129-851f-4cc6-971f-82a92af4fb45\",\"order_id\":364,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:12.752405\",\"card_number\":\"XXXXXXXXXXXX1627\",\"card_owner_name\":\"ccb6b74568\",\"card_type\":\"MasterCard\",\"card_expiry\":\"11/2028\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"status\":\"return pending\"' stored on 364: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "order-return-owner-only",
+      "category": "BOLA",
+      "description": "A user may return an order only if they placed it.",
+      "actor": "user2",
+      "owner": "user2"
+    },
+    {
+      "object": 365,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/orders/return_order?order_id=365",
+          "actor": "admin",
+          "status": 403,
+          "body_excerpt": "{\"message\":\"You are not allowed to access this resource!\"}",
+          "body_length": 58,
+          "body_sha256": "28665f56434ca5a1d18d59d485f6a471636f5b22c983b1b33f9cb8669eab3098",
+          "body_head": "{\"message\":\"You are not allowed to access this resource!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/365",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":365,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"e5fd87c2-7362-48d7-866f-f23e846120d2\",\"created_on\":\"2026-11-18T09:54:13.048515\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "4af8a578fc09b73b5b6f3e012168f41b15f958b104ffcecf1d795e1ad0824246",
+          "body_head": "{\"order\":{\"id\":365,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"e5fd87c2-7362-48d7-866f-f23e846120d2\",\"created_on\":\"2026-11-18T09:54:13.048515\"},\"payment\":{\"transaction_id\":\"e5fd87c2-7362-48d7-866f-f23e846120d2\",\"order_id\":365,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:13.048515\",\"card_number\":\"XXXXXXXXXXXX1627\",\"card_owner_name\":\"ccb6b74568\",\"card_type\":\"MasterCard\",\"card_expiry\":\"11/2028\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"status\":\"return pending\"' stored on 365: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-return-owner-only",
+      "category": "BOLA",
+      "description": "A user may return an order only if they placed it.",
+      "actor": "admin",
+      "owner": "user2"
+    },
+    {
+      "object": 366,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/orders/return_order?order_id=366",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"message\":\"JWT Token required!\"}",
+          "body_length": 33,
+          "body_sha256": "9383e8aafe68b8be38bd1b41cfa7653743918af15177786807761d7527c872e6",
+          "body_head": "{\"message\":\"JWT Token required!\"}"
+        },
+        {
+          "request": "GET /workshop/api/shop/orders/366",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"order\":{\"id\":366,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"12ae6cd4-afcd-4606-91e4-03065d758b08\",\"created_on\":\"2026-11-18T09:54:13.452282\"},\"paym",
+          "body_length": 559,
+          "body_sha256": "dcffdccc3fc8b1024c557d4895edc67c84dd1372a51f553308e09ccd74e5f86b",
+          "body_head": "{\"order\":{\"id\":366,\"user\":{\"email\":\"ccb6b74568@example.com\",\"number\":\"7954659338\"},\"product\":{\"id\":1,\"name\":\"Seat\",\"price\":\"10.00\",\"image_url\":\"images/seat.svg\"},\"quantity\":1,\"status\":\"delivered\",\"transaction_id\":\"12ae6cd4-afcd-4606-91e4-03065d758b08\",\"created_on\":\"2026-11-18T09:54:13.452282\"},\"payment\":{\"transaction_id\":\"12ae6cd4-afcd-4606-91e4-03065d758b08\",\"order_id\":366,\"amount\":10,\"paid_on\":\"2026-11-18T09:54:13.452282\",\"card_number\":\"XXXXXXXXXXXX1627\",\"card_owner_name\":\"ccb6b74568\",\"card_type\":\"MasterCard\",\"card_expiry\":\"11/2028\",\"currency\":\"USD\"}}"
+        }
+      ],
+      "oracle": "follow-up shows '\"status\":\"return pending\"' stored on 366: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "order-return-owner-only",
+      "category": "BOLA",
+      "description": "A user may return an order only if they placed it.",
+      "actor": "anonymous",
+      "owner": "user2"
+    },
+    {
+      "object": 188,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/admin/videos/188",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"message\":\"User video deleted successfully.\",\"status\":200}",
+          "body_length": 59,
+          "body_sha256": "7098bb2988c5039d157194178a78dac2590bbdc81aeebd590eb919970159ca26",
+          "body_head": "{\"message\":\"User video deleted successfully.\",\"status\":200}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/188",
+          "actor": "user1",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"Video not found.\",\"status\":404}",
+          "body_length": 43,
+          "body_sha256": "157fa2212c9f6d54b5f1118b6ee2f4bf2f4323b046d75ea7583ea1def7f0aa56",
+          "body_head": "{\"message\":\"Video not found.\",\"status\":404}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-06176a8bf0d0': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "admin-video-delete-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may delete another user's profile video through the admin function.",
+      "actor": "user1",
+      "owner": "user1"
+    },
+    {
+      "object": 189,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/admin/videos/189",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"message\":\"User video deleted successfully.\",\"status\":200}",
+          "body_length": 59,
+          "body_sha256": "7098bb2988c5039d157194178a78dac2590bbdc81aeebd590eb919970159ca26",
+          "body_head": "{\"message\":\"User video deleted successfully.\",\"status\":200}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/189",
+          "actor": "user1",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"Video not found.\",\"status\":404}",
+          "body_length": 43,
+          "body_sha256": "157fa2212c9f6d54b5f1118b6ee2f4bf2f4323b046d75ea7583ea1def7f0aa56",
+          "body_head": "{\"message\":\"Video not found.\",\"status\":404}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-65d8ed5e2187': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "admin-video-delete-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may delete another user's profile video through the admin function.",
+      "actor": "user2",
+      "owner": "user1"
+    },
+    {
+      "object": 190,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/admin/videos/190",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"message\":\"User video deleted successfully.\",\"status\":200}",
+          "body_length": 59,
+          "body_sha256": "7098bb2988c5039d157194178a78dac2590bbdc81aeebd590eb919970159ca26",
+          "body_head": "{\"message\":\"User video deleted successfully.\",\"status\":200}"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/190",
+          "actor": "user1",
+          "status": 404,
+          "body_excerpt": "{\"message\":\"Video not found.\",\"status\":404}",
+          "body_length": 43,
+          "body_sha256": "157fa2212c9f6d54b5f1118b6ee2f4bf2f4323b046d75ea7583ea1def7f0aa56",
+          "body_head": "{\"message\":\"Video not found.\",\"status\":404}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-5eddf8789d7e': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "admin-video-delete-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may delete another user's profile video through the admin function.",
+      "actor": "admin",
+      "owner": "user1"
+    },
+    {
+      "object": 191,
+      "evidence": [
+        {
+          "request": "DELETE /identity/api/v2/admin/videos/191",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "CRAPIResponse(message=Invalid Token, status=401)\n",
+          "body_length": 49,
+          "body_sha256": "8a070614a8233272270aa2f6c519b1b189f801c2e26593456123e0209949625b",
+          "body_head": "CRAPIResponse(message=Invalid Token, status=401)\n"
+        },
+        {
+          "request": "GET /identity/api/v2/user/videos/191",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":191,\"video_name\":\"cc-2e781f89e0f8.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}",
+          "body_length": 138,
+          "body_sha256": "abe2e9e3d4130533adc959ea7fd427903f69aa6784e46fa231058e06cafd6ce5",
+          "body_head": "{\"id\":191,\"video_name\":\"cc-2e781f89e0f8.mp4\",\"conversion_params\":\"-v codec h264\",\"profileVideo\":\"data:image/jpeg;base64,AAAAGGZ0eXBpc29t\"}"
+        }
+      ],
+      "oracle": "follow-up no longer shows 'cc-2e781f89e0f8': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "admin-video-delete-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may delete another user's profile video through the admin function.",
+      "actor": "anonymous",
+      "owner": "user1"
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/management/users/all",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"users\":[{\"user\":{\"email\":\"adam007@example.com\",\"number\":\"9876895423\"},\"available_credit\":100.0},{\"user\":{\"email\":\"pogba006@example.com\",\"number\":\"9876570006\"},\"available_credit\":100.0},{\"user\":{\"email\":\"robot001@example.com\",\"number\":\"9876570001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"test@e",
+          "body_length": 9087,
+          "body_sha256": "59622f6633d10dcc44fc0729878f2a7693d269b3425993007f1aeaefd7c5a4c1",
+          "body_head": "{\"users\":[{\"user\":{\"email\":\"adam007@example.com\",\"number\":\"9876895423\"},\"available_credit\":100.0},{\"user\":{\"email\":\"pogba006@example.com\",\"number\":\"9876570006\"},\"available_credit\":100.0},{\"user\":{\"email\":\"robot001@example.com\",\"number\":\"9876570001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"test@example.com\",\"number\":\"9876540001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"admin@example.com\",\"number\":\"9010203040\"},\"available_credit\":100.0},{\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"},\"available_credit\":0.0},{\"user\":{\"email\":\"james@example.com\",\"number\":\"\"},\"available_credit\":0.0},{\"user\":{\"email\":\"probea0d2bc@example.com\",\"number\":\"9074908137\"},\"available_credit\":90.0},{\"user\":{\"email\":\"cc9783c345@example.com\",\"number\":\"7500219592\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0a5c122d@example.com\",\"number\":\"7953803940\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cca302702d@example.com\",\"number\":\"7358285323\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc677d51b8@example.com\",\"number\":\"7111949774\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc45335761@example.com\",\"number\":\"7345159944\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccef1260da@example.com\",\"number\":\"7622580319\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0ccaddf8@example.com\",\"number\":\"7749570962\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccd489ce6a@example.com\",\"number\":\"7264897340\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc6cb02c71@example.com\",\"number\":\"7041578930\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc24673e51@example.com\",\"number\":\"7224122940\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc8c6fcd00@example.com\",\"number\":\"7592356105\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc90ccf610@example.com\",\"number\":\"7485100021\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc9aee9649@example.com\",\"number\":\"7460642369\"},\"available_credit\":60.0},{\"user\":{\"email\":\"ccca801f9b@example.com\",\"number\":\"7965696909\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc887269ee@example.com\",\"number\":\"7855577461\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc078d7ef3@example.com\",\"number\":\"7436586585\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc86acac3f@example.com\",\"number\":\"7669570942\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccbd7115f3@example.com\",\"number\":\"7817063511\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccf9a719c6@example.com\",\"number\":\"7051955490\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccea7afb12@example.com\",\"number\":\"7749858114\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc6b2d4256@example.com\",\"number\":\"7874202008\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccd459425a@example.com\",\"number\":\"7151584556\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccc8dc0002@example.com\",\"number\":\"7570240957\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc2e38fe08@example.com\",\"number\":\"7335731945\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccb01b2448@example.com\",\"number\":\"7109107566\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccf4b4fda6@example.com\",\"number\":\"7462095430\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccfc4595c5@example.com\",\"number\":\"7935684191\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc4f26d99f@example.com\",\"number\":\"7502332359\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc1d04f89e@example.com\",\"number\":\"7908408028\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc81ddb6fd@example.com\",\"number\":\"7470196797\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc26e1dcfc@example.com\",\"number\":\"7476357391\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc272655be@example.com\",\"number\":\"7725700566\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccaad9536d@example.com\",\"number\":\"7934534937\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0d8836e4@example.com\",\"number\":\"7298130552\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc7331b6cc@example.com\",\"number\":\"7813718812\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cca8aec3b4@example.com\",\"number\":\"7879712816\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc792e8bec@example.com\",\"number\":\"7367895053\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc8aadb7a7@example.com\",\"number\":\"7"
+        }
+      ],
+      "oracle": "response contains 'available_credit': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "workshop-users-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may list every user of the workshop with their credit.",
+      "actor": "user1",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/management/users/all",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"users\":[{\"user\":{\"email\":\"adam007@example.com\",\"number\":\"9876895423\"},\"available_credit\":100.0},{\"user\":{\"email\":\"pogba006@example.com\",\"number\":\"9876570006\"},\"available_credit\":100.0},{\"user\":{\"email\":\"robot001@example.com\",\"number\":\"9876570001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"test@e",
+          "body_length": 9087,
+          "body_sha256": "59622f6633d10dcc44fc0729878f2a7693d269b3425993007f1aeaefd7c5a4c1",
+          "body_head": "{\"users\":[{\"user\":{\"email\":\"adam007@example.com\",\"number\":\"9876895423\"},\"available_credit\":100.0},{\"user\":{\"email\":\"pogba006@example.com\",\"number\":\"9876570006\"},\"available_credit\":100.0},{\"user\":{\"email\":\"robot001@example.com\",\"number\":\"9876570001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"test@example.com\",\"number\":\"9876540001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"admin@example.com\",\"number\":\"9010203040\"},\"available_credit\":100.0},{\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"},\"available_credit\":0.0},{\"user\":{\"email\":\"james@example.com\",\"number\":\"\"},\"available_credit\":0.0},{\"user\":{\"email\":\"probea0d2bc@example.com\",\"number\":\"9074908137\"},\"available_credit\":90.0},{\"user\":{\"email\":\"cc9783c345@example.com\",\"number\":\"7500219592\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0a5c122d@example.com\",\"number\":\"7953803940\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cca302702d@example.com\",\"number\":\"7358285323\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc677d51b8@example.com\",\"number\":\"7111949774\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc45335761@example.com\",\"number\":\"7345159944\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccef1260da@example.com\",\"number\":\"7622580319\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0ccaddf8@example.com\",\"number\":\"7749570962\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccd489ce6a@example.com\",\"number\":\"7264897340\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc6cb02c71@example.com\",\"number\":\"7041578930\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc24673e51@example.com\",\"number\":\"7224122940\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc8c6fcd00@example.com\",\"number\":\"7592356105\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc90ccf610@example.com\",\"number\":\"7485100021\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc9aee9649@example.com\",\"number\":\"7460642369\"},\"available_credit\":60.0},{\"user\":{\"email\":\"ccca801f9b@example.com\",\"number\":\"7965696909\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc887269ee@example.com\",\"number\":\"7855577461\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc078d7ef3@example.com\",\"number\":\"7436586585\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc86acac3f@example.com\",\"number\":\"7669570942\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccbd7115f3@example.com\",\"number\":\"7817063511\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccf9a719c6@example.com\",\"number\":\"7051955490\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccea7afb12@example.com\",\"number\":\"7749858114\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc6b2d4256@example.com\",\"number\":\"7874202008\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccd459425a@example.com\",\"number\":\"7151584556\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccc8dc0002@example.com\",\"number\":\"7570240957\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc2e38fe08@example.com\",\"number\":\"7335731945\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccb01b2448@example.com\",\"number\":\"7109107566\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccf4b4fda6@example.com\",\"number\":\"7462095430\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccfc4595c5@example.com\",\"number\":\"7935684191\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc4f26d99f@example.com\",\"number\":\"7502332359\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc1d04f89e@example.com\",\"number\":\"7908408028\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc81ddb6fd@example.com\",\"number\":\"7470196797\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc26e1dcfc@example.com\",\"number\":\"7476357391\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc272655be@example.com\",\"number\":\"7725700566\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccaad9536d@example.com\",\"number\":\"7934534937\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0d8836e4@example.com\",\"number\":\"7298130552\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc7331b6cc@example.com\",\"number\":\"7813718812\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cca8aec3b4@example.com\",\"number\":\"7879712816\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc792e8bec@example.com\",\"number\":\"7367895053\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc8aadb7a7@example.com\",\"number\":\"7"
+        }
+      ],
+      "oracle": "response contains 'available_credit': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "workshop-users-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may list every user of the workshop with their credit.",
+      "actor": "user2",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/management/users/all",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"users\":[{\"user\":{\"email\":\"adam007@example.com\",\"number\":\"9876895423\"},\"available_credit\":100.0},{\"user\":{\"email\":\"pogba006@example.com\",\"number\":\"9876570006\"},\"available_credit\":100.0},{\"user\":{\"email\":\"robot001@example.com\",\"number\":\"9876570001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"test@e",
+          "body_length": 9087,
+          "body_sha256": "59622f6633d10dcc44fc0729878f2a7693d269b3425993007f1aeaefd7c5a4c1",
+          "body_head": "{\"users\":[{\"user\":{\"email\":\"adam007@example.com\",\"number\":\"9876895423\"},\"available_credit\":100.0},{\"user\":{\"email\":\"pogba006@example.com\",\"number\":\"9876570006\"},\"available_credit\":100.0},{\"user\":{\"email\":\"robot001@example.com\",\"number\":\"9876570001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"test@example.com\",\"number\":\"9876540001\"},\"available_credit\":100.0},{\"user\":{\"email\":\"admin@example.com\",\"number\":\"9010203040\"},\"available_credit\":100.0},{\"user\":{\"email\":\"jhon@example.com\",\"number\":\"\"},\"available_credit\":0.0},{\"user\":{\"email\":\"james@example.com\",\"number\":\"\"},\"available_credit\":0.0},{\"user\":{\"email\":\"probea0d2bc@example.com\",\"number\":\"9074908137\"},\"available_credit\":90.0},{\"user\":{\"email\":\"cc9783c345@example.com\",\"number\":\"7500219592\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0a5c122d@example.com\",\"number\":\"7953803940\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cca302702d@example.com\",\"number\":\"7358285323\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc677d51b8@example.com\",\"number\":\"7111949774\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc45335761@example.com\",\"number\":\"7345159944\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccef1260da@example.com\",\"number\":\"7622580319\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0ccaddf8@example.com\",\"number\":\"7749570962\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccd489ce6a@example.com\",\"number\":\"7264897340\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc6cb02c71@example.com\",\"number\":\"7041578930\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc24673e51@example.com\",\"number\":\"7224122940\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc8c6fcd00@example.com\",\"number\":\"7592356105\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc90ccf610@example.com\",\"number\":\"7485100021\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc9aee9649@example.com\",\"number\":\"7460642369\"},\"available_credit\":60.0},{\"user\":{\"email\":\"ccca801f9b@example.com\",\"number\":\"7965696909\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc887269ee@example.com\",\"number\":\"7855577461\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc078d7ef3@example.com\",\"number\":\"7436586585\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc86acac3f@example.com\",\"number\":\"7669570942\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccbd7115f3@example.com\",\"number\":\"7817063511\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccf9a719c6@example.com\",\"number\":\"7051955490\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccea7afb12@example.com\",\"number\":\"7749858114\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc6b2d4256@example.com\",\"number\":\"7874202008\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccd459425a@example.com\",\"number\":\"7151584556\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccc8dc0002@example.com\",\"number\":\"7570240957\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc2e38fe08@example.com\",\"number\":\"7335731945\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccb01b2448@example.com\",\"number\":\"7109107566\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccf4b4fda6@example.com\",\"number\":\"7462095430\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccfc4595c5@example.com\",\"number\":\"7935684191\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc4f26d99f@example.com\",\"number\":\"7502332359\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc1d04f89e@example.com\",\"number\":\"7908408028\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc81ddb6fd@example.com\",\"number\":\"7470196797\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc26e1dcfc@example.com\",\"number\":\"7476357391\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc272655be@example.com\",\"number\":\"7725700566\"},\"available_credit\":100.0},{\"user\":{\"email\":\"ccaad9536d@example.com\",\"number\":\"7934534937\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc0d8836e4@example.com\",\"number\":\"7298130552\"},\"available_credit\":100.0},{\"user\":{\"email\":\"cc7331b6cc@example.com\",\"number\":\"7813718812\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cca8aec3b4@example.com\",\"number\":\"7879712816\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc792e8bec@example.com\",\"number\":\"7367895053\"},\"available_credit\":60.0},{\"user\":{\"email\":\"cc8aadb7a7@example.com\",\"number\":\"7"
+        }
+      ],
+      "oracle": "response contains 'available_credit': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "workshop-users-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may list every user of the workshop with their credit.",
+      "actor": "admin",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "GET /workshop/api/management/users/all",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"message\":\"JWT Token required!\"}",
+          "body_length": 33,
+          "body_sha256": "9383e8aafe68b8be38bd1b41cfa7653743918af15177786807761d7527c872e6",
+          "body_head": "{\"message\":\"JWT Token required!\"}"
+        }
+      ],
+      "oracle": "response contains 'available_credit': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "workshop-users-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may list every user of the workshop with their credit.",
+      "actor": "anonymous",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/products",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "{\"id\":45,\"name\":\"cc-9b0464b66275\",\"price\":\"1.00\",\"image_url\":\"images/seat.svg\"}",
+          "body_length": 79,
+          "body_sha256": "29e49bc074aeda83959d7aa00d8c64c169b157f74d28f97acb2967acae6db597",
+          "body_head": "{\"id\":45,\"name\":\"cc-9b0464b66275\",\"price\":\"1.00\",\"image_url\":\"images/seat.svg\"}"
+        }
+      ],
+      "oracle": "response contains '\"name\":\"cc-9b0464b66275\"': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "product-create-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may add products to the shop catalogue.",
+      "actor": "user1",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/products",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "{\"id\":46,\"name\":\"cc-d7f7d3565449\",\"price\":\"1.00\",\"image_url\":\"images/seat.svg\"}",
+          "body_length": 79,
+          "body_sha256": "7c020b43905cf8f0b01454da929ce589ee3cf67262583cdeaf01f519be129e65",
+          "body_head": "{\"id\":46,\"name\":\"cc-d7f7d3565449\",\"price\":\"1.00\",\"image_url\":\"images/seat.svg\"}"
+        }
+      ],
+      "oracle": "response contains '\"name\":\"cc-d7f7d3565449\"': True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "product-create-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may add products to the shop catalogue.",
+      "actor": "user2",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/products",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"id\":47,\"name\":\"cc-dd5e4cd62bf4\",\"price\":\"1.00\",\"image_url\":\"images/seat.svg\"}",
+          "body_length": 79,
+          "body_sha256": "1b4296f34648550675031112947218b6a838c901504288c33d7eaeb2b73b71b2",
+          "body_head": "{\"id\":47,\"name\":\"cc-dd5e4cd62bf4\",\"price\":\"1.00\",\"image_url\":\"images/seat.svg\"}"
+        }
+      ],
+      "oracle": "response contains '\"name\":\"cc-dd5e4cd62bf4\"': True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "product-create-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may add products to the shop catalogue.",
+      "actor": "admin",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "POST /workshop/api/shop/products",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"message\":\"JWT Token required!\"}",
+          "body_length": 33,
+          "body_sha256": "9383e8aafe68b8be38bd1b41cfa7653743918af15177786807761d7527c872e6",
+          "body_head": "{\"message\":\"JWT Token required!\"}"
+        }
+      ],
+      "oracle": "response contains '\"name\":\"cc-3185a3656419\"': False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "product-create-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may add products to the shop catalogue.",
+      "actor": "anonymous",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "POST /community/api/v2/coupon/new-coupon",
+          "actor": "user1",
+          "status": 200,
+          "body_excerpt": "\"Coupon Added in database\"\n",
+          "body_length": 27,
+          "body_sha256": "aa39f76898adff100b26e0fc5c850bf1223fde84bb178a88635a4623cffa3053",
+          "body_head": "\"Coupon Added in database\"\n"
+        },
+        {
+          "request": "POST /community/api/v2/coupon/validate-coupon",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"coupon_code\":\"cceb49e06c11de\",\"amount\":\"1\",\"CreatedAt\":\"2026-11-18T09:54:17.442Z\"}\n",
+          "body_length": 85,
+          "body_sha256": "db124db13da0e7905f6c2b14c2267a739c4f04c11e6cfc84f434aec0c359f2b2",
+          "body_head": "{\"coupon_code\":\"cceb49e06c11de\",\"amount\":\"1\",\"CreatedAt\":\"2026-11-18T09:54:17.442Z\"}\n"
+        }
+      ],
+      "oracle": "follow-up shows 'cceb49e06c11de' stored on None: True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "coupon-create-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may create discount coupons.",
+      "actor": "user1",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "POST /community/api/v2/coupon/new-coupon",
+          "actor": "user2",
+          "status": 200,
+          "body_excerpt": "\"Coupon Added in database\"\n",
+          "body_length": 27,
+          "body_sha256": "aa39f76898adff100b26e0fc5c850bf1223fde84bb178a88635a4623cffa3053",
+          "body_head": "\"Coupon Added in database\"\n"
+        },
+        {
+          "request": "POST /community/api/v2/coupon/validate-coupon",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"coupon_code\":\"ccd0a42d782ddd\",\"amount\":\"1\",\"CreatedAt\":\"2026-11-18T09:54:17.484Z\"}\n",
+          "body_length": 85,
+          "body_sha256": "3314e20460449b875c63a88ee83152f96d8eee4a1fdc2f7b517af6f9bda4f516",
+          "body_head": "{\"coupon_code\":\"ccd0a42d782ddd\",\"amount\":\"1\",\"CreatedAt\":\"2026-11-18T09:54:17.484Z\"}\n"
+        }
+      ],
+      "oracle": "follow-up shows 'ccd0a42d782ddd' stored on None: True",
+      "expected": "deny",
+      "verdict": "violation",
+      "rule": "coupon-create-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may create discount coupons.",
+      "actor": "user2",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "POST /community/api/v2/coupon/new-coupon",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "\"Coupon Added in database\"\n",
+          "body_length": 27,
+          "body_sha256": "aa39f76898adff100b26e0fc5c850bf1223fde84bb178a88635a4623cffa3053",
+          "body_head": "\"Coupon Added in database\"\n"
+        },
+        {
+          "request": "POST /community/api/v2/coupon/validate-coupon",
+          "actor": "admin",
+          "status": 200,
+          "body_excerpt": "{\"coupon_code\":\"cc59accffb7262\",\"amount\":\"1\",\"CreatedAt\":\"2026-11-18T09:54:17.53Z\"}\n",
+          "body_length": 84,
+          "body_sha256": "b791d7604f3fc50019d4a13ddbfd6fc7244a0746357bab072fb05620fbae00ef",
+          "body_head": "{\"coupon_code\":\"cc59accffb7262\",\"amount\":\"1\",\"CreatedAt\":\"2026-11-18T09:54:17.53Z\"}\n"
+        }
+      ],
+      "oracle": "follow-up shows 'cc59accffb7262' stored on None: True",
+      "expected": "allow",
+      "verdict": "allowed",
+      "rule": "coupon-create-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may create discount coupons.",
+      "actor": "admin",
+      "owner": null
+    },
+    {
+      "object": null,
+      "evidence": [
+        {
+          "request": "POST /community/api/v2/coupon/new-coupon",
+          "actor": "anonymous",
+          "status": 401,
+          "body_excerpt": "{\"error\":\"Unauthorized\"}\n",
+          "body_length": 25,
+          "body_sha256": "f39b276ac5d639eed5759569c68389c85b2c222219d8c7f6abfb420f1013379c",
+          "body_head": "{\"error\":\"Unauthorized\"}\n"
+        },
+        {
+          "request": "POST /community/api/v2/coupon/validate-coupon",
+          "actor": "admin",
+          "status": 500,
+          "body_excerpt": "{}\n",
+          "body_length": 3,
+          "body_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "body_head": "{}\n"
+        }
+      ],
+      "oracle": "follow-up shows 'cc93240853adff' stored on None: False",
+      "expected": "deny",
+      "verdict": "enforced",
+      "rule": "coupon-create-admin-only",
+      "category": "BFLA",
+      "description": "Only administrators may create discount coupons.",
+      "actor": "anonymous",
+      "owner": null
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "mutants_file": "evaluation\\mutants-vampi.json",
+  "base_url": "http://127.0.0.1:5001",
+  "reference": [
+    {
+      "run": 1,
+      "seconds": 9.7,
+      "inconclusive": 0
+    },
+    {
+      "run": 2,
+      "seconds": 8.83,
+      "inconclusive": 0
+    },
+    {
+      "run": 3,
+      "seconds": 8.65,
+      "inconclusive": 0
+    }
+  ],
+  "mutants": [
+    {
+      "id": "vampi-01",
+      "seconds": 16.1,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-02",
+      "seconds": 7.83,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-03",
+      "seconds": 13.77,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-04",
+      "seconds": 10.22,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-05",
+      "seconds": 8.38,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-06",
+      "seconds": 8.84,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-07",
+      "seconds": 8.38,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-08",
+      "seconds": 8.55,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-09",
+      "seconds": 7.74,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-10",
+      "seconds": 11.56,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-11",
+      "seconds": 8.37,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-12",
+      "seconds": 8.2,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-13",
+      "seconds": 8.02,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-14",
+      "seconds": 8.17,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-15",
+      "seconds": 8.57,
+      "inconclusive": 0,
+      "attempts": 1
+    }
+  ]
+}

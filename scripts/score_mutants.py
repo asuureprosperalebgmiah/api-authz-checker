@@ -126,6 +126,13 @@ def main():
     for o in ops:
         lines.append(f"| {o} | " + " | ".join(
             "{} / {}".format(*summary[(v, 'in-policy')][o]) for v in VARIANTS) + " |")
+    lines += ["", "New violations that no label predicts (false positives unless a check of the code "
+              "shows the label was wrong), and mutants affected:", ""]
+    for v in VARIANTS:
+        hits = [r for r in rows if r["variant"] == v and r.get("unlabelled")]
+        n = sum(len(r["unlabelled"].split("; ")) for r in hits)
+        lines.append(f"- {v}. {VARIANTS[v]}: {n} cases in {len(hits)} mutants"
+                     + (f" ({', '.join(r['mutant'] for r in hits)})" if hits else ""))
     lines += ["", "Reference sets (union over the reference runs of the unmodified application):", ""]
     lines += [f"- {mf}, variant {v}: {n} runs, {size} violations" for mf, v, n, size in ref_info]
     (a.out / "mutation-summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

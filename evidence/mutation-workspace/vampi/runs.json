@@ -1,0 +1,113 @@
+{
+  "mutants_file": "evaluation/mutants-vampi.json",
+  "base_url": "http://127.0.0.1:5101",
+  "reference": [
+    {
+      "run": 1,
+      "seconds": 1.37,
+      "inconclusive": 0
+    },
+    {
+      "run": 2,
+      "seconds": 1.26,
+      "inconclusive": 0
+    },
+    {
+      "run": 3,
+      "seconds": 1.09,
+      "inconclusive": 0
+    }
+  ],
+  "mutants": [
+    {
+      "id": "vampi-01",
+      "seconds": 1.15,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-02",
+      "seconds": 1.13,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-03",
+      "seconds": 1.18,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-04",
+      "seconds": 1.18,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-05",
+      "seconds": 1.25,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-06",
+      "seconds": 1.29,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-07",
+      "seconds": 1.16,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-08",
+      "seconds": 1.14,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-09",
+      "seconds": 1.35,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-10",
+      "seconds": 1.14,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-11",
+      "seconds": 1.12,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-12",
+      "seconds": 1.15,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-13",
+      "seconds": 1.19,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-14",
+      "seconds": 1.19,
+      "inconclusive": 0,
+      "attempts": 1
+    },
+    {
+      "id": "vampi-15",
+      "seconds": 1.13,
+      "inconclusive": 0,
+      "attempts": 1
+    }
+  ]
+}
