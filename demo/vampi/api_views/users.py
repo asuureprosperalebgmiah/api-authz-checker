@@ -216,7 +216,7 @@ def delete_user(username):
         return Response(error_message_helper(resp), 401, mimetype="application/json")
     else:
         user = User.query.filter_by(username=resp['sub']).first()
-        if user.admin:
+        if not user.admin:
             if bool(User.delete_user(username)):
                 responseObject = {
                     'status': 'success',
