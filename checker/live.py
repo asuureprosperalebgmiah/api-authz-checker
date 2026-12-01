@@ -403,7 +403,7 @@ def write_reports(results, meta, out_dir):
             f"- Caller: `{f['actor']}`" + (f"; object owner: `{f['owner']}`" if f["owner"] else ""),
             f"- Request: `{test_ev['request']}` returned HTTP {test_ev['status']}",
             f"- Confirmed by: {f['oracle']}",
-            f"- Response excerpt: `{test_ev['body_excerpt'][:160]}`",
+            "- Response excerpt: " + (f"`{test_ev['body_excerpt'][:160]}`" if test_ev["body_excerpt"].strip() else "(empty body)"),
             "",
         ]
     lines += ["## All test cases", "",
