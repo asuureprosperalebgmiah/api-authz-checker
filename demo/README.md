@@ -27,6 +27,9 @@ Each one fails the build; none is meant to be merged.
 | `refactor/user-delete-check` | administrator check in user deletion removed (`vampi-13`, ROLE-DROP) | 2 |
 | `fix/user-delete-permission` | administrator check in user deletion inverted (`vampi-14`, ROLE-NEG) | 2, and the administrator's own call over-restricted |
 
-In the three OBJ-SRC and OWN-DROP cases the API answers with the same success
-status as before the change, so a gate that judged by the status code would pass
-them; the checker's oracles see the leaked secret or the changed account instead.
+In the two OBJ-SRC cases the API answers with the same success status as before
+the change, so a gate that judged by the status code would pass them; the
+checker's follow-up requests see the other user's changed account instead. In the
+OWN-DROP case the response contains the other user's secret.
+
+For a live walkthrough in GitHub Codespaces, see `demo/LIVE-DEMO.md`.

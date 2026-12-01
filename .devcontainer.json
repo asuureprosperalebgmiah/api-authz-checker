@@ -1,0 +1,12 @@
+// Development container for GitHub Codespaces.
+// Opening the repository in a codespace gives Python 3.11 with the checker's
+// and the demonstration API's dependencies already installed. See demo/LIVE-DEMO.md.
+{
+  "name": "api-authz-checker",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install --user -r requirements.txt -r demo/vampi/requirements.txt && chmod +x demo/demo.sh",
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": { "label": "VAmPI (demo API)", "onAutoForward": "silent" }
+  }
+}
