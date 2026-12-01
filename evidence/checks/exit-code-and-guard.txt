@@ -1,0 +1,16 @@
+Checks for requirements FR8 (exit code) and NFR1 (safety guard), 18 November 2026,
+Claude's workspace, VAmPI commit f16052d run from source (vulnerable=1, port 5102),
+checker as committed at f93178e.
+
+1. Exit code on a run that confirms violations
+$ python -m checker.live --base-url http://127.0.0.1:5102 --target targets/vampi.yaml \
+      --policy policies/vampi-policy.yaml --out out/vuln
+{"base_url": "http://127.0.0.1:5102", "allowed": 8, "violation": 11, "enforced": 13}
+exit code: 1
+
+2. Non-local target refused without --allow-remote (203.0.113.10 is a documentation-only address)
+$ python -m checker.live --base-url http://203.0.113.10:5002 --target targets/vampi.yaml \
+      --policy policies/vampi-policy.yaml --out out/guard
+live.py: error: refusing to test '203.0.113.10': not a local address. Use --allow-remote only
+for systems you are authorised to test.
+exit code: 2 (no request was sent)
