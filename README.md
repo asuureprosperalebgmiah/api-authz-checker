@@ -36,6 +36,19 @@ python -m checker.live --base-url http://127.0.0.1:8888 --target targets/crapi.y
 python scripts/evaluate.py evaluation/crapi.yaml --runs 5 --out results-crapi
 ```
 
+## Continuous integration
+
+`.github/workflows/access-control.yml` runs on every push to `main` and every pull
+request. It starts the demonstration service in `demo/vampi/` from the commit being
+built, runs the coverage check and then the checker, and fails the build if the
+checker confirms a violation (exit code 1). The Markdown report is shown on the
+run's summary page and the JSON and Markdown reports are kept as a build artifact.
+`demo/README.md` lists the commits that produce the failing and passing builds.
+
+To use the gate on another API, replace the "Start the API under test" step with
+the commands that start your service locally, and point `--target` and `--policy`
+at your own profile and policy.
+
 ## Mutation evaluation
 
 Faults are injected into the access-control code of VAmPI's secured build and crAPI's workshop service by fixed operators, and the checker is run against each faulty version (see `evaluation/MUTATION_PROTOCOL.md`). The mutants and their expected outcomes are in `evaluation/mutants-*.json`.

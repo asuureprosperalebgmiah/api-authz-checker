@@ -1,0 +1,69 @@
+# Access-control gate for the demonstration service in demo/vampi.
+#
+# On every push to main and every pull request, the workflow starts the API
+# from this commit's source, checks that the policy accounts for every
+# documented operation, and runs the checker against the policy. The checker
+# exits with code 1 when an oracle confirms a violation, which fails the build.
+name: Access-control check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  authz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the checker and the API under test
+        run: pip install -r requirements.txt -r demo/vampi/requirements.txt
+
+      - name: Start the API under test (VAmPI, secured mode)
+        working-directory: demo/vampi
+        env:
+          vulnerable: "0"
+        run: |
+          nohup python app.py > "$RUNNER_TEMP/api.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:5000/ > /dev/null && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/api.log"
+          exit 1
+
+      - name: Coverage check (every documented operation is tested or exempt)
+        run: >
+          python -m checker.coverage
+          --openapi http://127.0.0.1:5000/openapi.json
+          --policy policies/vampi-policy.yaml
+          --out ci/coverage
+
+      - name: Access-control check
+        run: >
+          python -m checker.live
+          --base-url http://127.0.0.1:5000
+          --target targets/vampi.yaml
+          --policy policies/vampi-policy.yaml
+          --out ci/report
+
+      - name: Publish the report on the run page
+        if: always()
+        run: |
+          [ -f ci/coverage/coverage.md ] && cat ci/coverage/coverage.md >> "$GITHUB_STEP_SUMMARY"
+          [ -f ci/report/report.md ] && cat ci/report/report.md >> "$GITHUB_STEP_SUMMARY"
+          true
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: access-control-reports
+          path: ci/
