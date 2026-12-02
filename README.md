@@ -6,6 +6,8 @@ The checker tests a REST API against a written access-control policy. It sends e
 
 **Authorised use only.** The checker refuses any target that is not on this machine unless `--allow-remote` is given. Use that flag only for systems you are authorised to test.
 
+> **Terminology.** Files written during the evaluation say "pre-registered". In the report this is called *pre-committed*: the file was committed to version control before the first run it governs, as the commit times show. The files are left as written because they are part of the dated record.
+
 ## Run against the VAmPI lab
 
 ```text
