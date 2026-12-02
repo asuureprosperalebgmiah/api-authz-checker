@@ -1,0 +1,22 @@
+# Target profile for the MoMo Wallet Demo (demo/momo), a synthetic mobile money
+# API written for this project. Run it locally only. The accounts below are the
+# ones the demo creates when /reset is called (demo/momo/app.py, SEED).
+name: MoMo Wallet Demo
+
+reset:
+  method: GET
+  path: /reset
+
+login:
+  method: POST
+  path: /login
+  body: {phone: "{phone}", pin: "{pin}"}
+  token_field: token
+  header: Authorization
+  scheme: Bearer
+
+identities:
+  ama:   {phone: "0241110001", pin: "1111", role: customer}
+  kofi:  {phone: "0241110002", pin: "2222", role: customer}
+  yaw:   {phone: "0241110003", pin: "3333", role: agent}
+  admin: {phone: "0241110000", pin: "0000", role: admin}

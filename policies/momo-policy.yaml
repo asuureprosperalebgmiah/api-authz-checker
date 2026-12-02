@@ -1,0 +1,143 @@
+# Intended access-control policy for the MoMo Wallet Demo (demo/momo), written
+# as the wallet operator would state it. Ten rules, one for each check that the
+# flawed build (flawed=1) removes. The scenario is an attacker who holds one
+# ordinary customer account: every rule is tried as each other identity and
+# as an anonymous caller.
+#
+# access: owner (only the wallet's owner) or role:<name> (only that role).
+# oracle: how a violation is confirmed; a status code alone is never enough.
+version: 1
+rules:
+  - id: transaction-read-owner-only
+    category: BOLA
+    description: A customer may read a transaction only if it is on their own wallet.
+    method: GET
+    path: /transactions/{object}
+    access: owner
+    owners: {role: customer}
+    setup:
+      method: POST
+      path: /transfers
+      body: {to: "0300000001", amount: 1, reference: "{marker}"}
+      capture: {object: {json: transaction.id}}
+    oracle: {type: leak}
+
+  - id: statement-read-owner-only
+    category: BOLA
+    description: A customer may read only their own wallet statement.
+    method: GET
+    path: /wallets/{object}/statement
+    access: owner
+    owners: {role: customer}
+    setup:
+      method: POST
+      path: /transfers
+      body: {to: "0300000001", amount: 1, reference: "{marker}"}
+      capture: {object: {json: transaction.from}}   # the owner's phone number
+    oracle: {type: leak}
+
+  - id: kyc-read-owner-only
+    category: BOLA
+    description: A customer may read only their own KYC record (ID card number, address, email).
+    method: GET
+    path: /customers/{object}/kyc
+    access: owner
+    owners: {role: customer}
+    setup:
+      method: PUT
+      path: /customers/{owner_phone}
+      body: {address: "{marker}"}
+      capture: {object: {json: phone}}               # the owner's phone number
+    oracle: {type: leak}
+
+  - id: transfer-from-own-wallet-only
+    category: BOLA
+    description: A customer may send money only from their own wallet.
+    method: POST
+    path: /transfers
+    body: {from: "{object}", to: "0300000001", amount: 1, reference: "{marker}"}
+    access: owner
+    owners: {role: customer}
+    object: "{owner_phone}"
+    oracle:
+      type: followup_contains
+      check: {method: GET, path: "/wallets/{object}/statement", as: owner}
+
+  - id: pin-change-self-only
+    category: BOLA
+    description: A customer may change only their own PIN.
+    method: PUT
+    path: /wallets/{object}/pin
+    body: {pin: "{marker_alnum}"}
+    access: owner
+    owners: {role: customer}
+    object: "{owner_phone}"
+    oracle: {type: login_changed}
+
+  - id: details-update-self-only
+    category: BOLA
+    description: A customer may update only their own address and email.
+    method: PUT
+    path: /customers/{object}
+    body: {email: "{marker_alnum}@mail.com"}
+    access: owner
+    owners: {role: customer}
+    object: "{owner_phone}"
+    oracle:
+      type: followup_contains
+      check: {method: GET, path: "/customers/{object}/kyc", as: owner, marker: "{marker_alnum}@mail.com"}
+
+  - id: beneficiary-delete-owner-only
+    category: BOLA
+    description: A customer may remove only their own saved beneficiaries.
+    method: DELETE
+    path: /beneficiaries/{object}
+    access: owner
+    owners: {role: customer}
+    setup:
+      method: POST
+      path: /beneficiaries
+      body: {name: "{marker}", phone: "0300000001"}
+      capture: {object: {json: beneficiary.id}}
+    oracle:
+      type: followup_lacks
+      check: {method: GET, path: /beneficiaries, as: owner}
+
+  - id: cashin-agent-only
+    category: BFLA
+    description: Only agents may cash money into a customer's wallet.
+    method: POST
+    path: /agent/cashin
+    body: {phone: "{owner_phone}", amount: 50, reference: "{marker}"}
+    access: role:agent
+    object_owner: ama
+    oracle:
+      type: followup_contains
+      check: {method: GET, path: "/wallets/{owner_phone}/statement", as: owner}
+
+  - id: register-agent-only
+    category: BFLA
+    description: Only agents may register a new wallet.
+    method: POST
+    path: /agent/register
+    body: {phone: "{marker_alnum}", name: "{marker}", pin: "9999"}
+    access: role:agent
+    oracle:
+      type: followup_contains
+      check: {method: GET, path: /admin/wallets, as: admin}
+
+  - id: float-report-admin-only
+    category: BFLA
+    description: Only administrators may read the float report.
+    method: GET
+    path: /admin/float
+    access: role:admin
+    oracle: {type: leak, marker: "\"total_float\""}
+
+exempt:
+  - {method: GET, path: /, reason: "Service banner; returns no customer data"}
+  - {method: GET, path: /reset, reason: "Demo reset endpoint used by the checker itself"}
+  - {method: POST, path: /login, reason: "Public login by design"}
+  - {method: GET, path: /beneficiaries, reason: "Returns only the caller's own beneficiaries; no object identifier to change"}
+  - {method: POST, path: /beneficiaries, reason: "Saves a beneficiary for the caller only; no other customer's object is involved"}
+  - {method: GET, path: /admin/wallets, reason: "Administrator listing; used as the follow-up check of register-agent-only and not one of the ten demonstrated flaws"}

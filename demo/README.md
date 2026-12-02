@@ -32,4 +32,8 @@ the change, so a gate that judged by the status code would pass them; the
 checker's follow-up requests see the other user's changed account instead. In the
 OWN-DROP case the response contains the other user's secret.
 
+`demo/momo/` is a second, synthetic API for a Ghanaian scenario: a mobile money
+wallet with ten planted access-control flaws (see `demo/momo/README.md`). The
+workflow's `momo` job checks it on every build.
+
 For a live walkthrough in GitHub Codespaces, see `demo/LIVE-DEMO.md`.
