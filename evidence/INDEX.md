@@ -2,6 +2,8 @@
 
 > **Terminology.** Files written during the evaluation say "pre-registered". In the report this is called *pre-committed*: the file was committed to version control before the first run it governs, as the commit times show. The files are left as written because they are part of the dated record.
 
+> **crAPI version.** All crAPI runs used OWASP crAPI release `v1.1.6`, commit `700f03d`. Some files say "1.1.5" (`specs/crapi-1.1.5-openapi.json` and the header comments of `policies/crapi-policy.yaml` and `evaluation/crapi.yaml`) because the `VERSION` file in that commit still reads 1.1.5. The spec file is byte-for-byte identical to `openapi-spec/crapi-openapi-spec.json` at `700f03d` (SHA-256 `9dc66ecfb21556b454d9b71be32753abb43d13f6fd2e39a414d583ffdd66bceb`). It was committed under this name with the crAPI policy in `8cb05d8`, before the first run, and is left unchanged. `evidence/ENVIRONMENT.md` records the same.
+
 | Check | Evidence | Result |
 |---|---|---|
 | a. Vulnerable build: BOLA on `/books/v1/{book}` detected in 5 of 5 runs | [Run log](day01/live-runs.txt), [scores](day01/score-runs.txt), [sample report](day01/live-vulnerable-report.md) | Pass in Claude's workspace (5 runs) and with Docker on Prosper's machine ([run log](day01/docker-run.txt)) |
