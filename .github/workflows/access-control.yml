@@ -67,3 +67,68 @@ jobs:
         with:
           name: access-control-reports
           path: ci/
+
+  # The MoMo Wallet Demo (demo/momo) is a synthetic mobile money API with ten
+  # planted access-control flaws. Its secure build must pass; its flawed build
+  # must fail with every flaw confirmed, which shows the gate catching them.
+  momo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the checker and the wallet API
+        run: pip install -r requirements.txt -r demo/momo/requirements.txt
+
+      - name: Start the wallet API, secure build (port 5001) and flawed build (port 5002)
+        working-directory: demo/momo
+        run: |
+          flawed=0 PORT=5001 nohup python app.py > "$RUNNER_TEMP/secure.log" 2>&1 &
+          flawed=1 PORT=5002 nohup python app.py > "$RUNNER_TEMP/flawed.log" 2>&1 &
+          for port in 5001 5002; do
+            for i in $(seq 1 30); do
+              curl -sf "http://127.0.0.1:$port/" > /dev/null && break
+              sleep 1
+            done
+          done
+
+      - name: Coverage check
+        run: >
+          python -m checker.coverage
+          --openapi http://127.0.0.1:5001/openapi.json
+          --policy policies/momo-policy.yaml
+          --out ci/momo-coverage
+
+      - name: Secure build passes (exit code 0)
+        run: >
+          python -m checker.live
+          --base-url http://127.0.0.1:5001
+          --target targets/momo.yaml
+          --policy policies/momo-policy.yaml
+          --out ci/momo-secure
+
+      - name: Flawed build is caught (exit code 1)
+        run: |
+          set +e
+          python -m checker.live --base-url http://127.0.0.1:5002 \
+            --target targets/momo.yaml --policy policies/momo-policy.yaml --out ci/momo-flawed
+          rc=$?
+          test "$rc" -eq 1 || { echo "expected exit code 1 (violations), got $rc"; exit 1; }
+
+      - name: Publish the reports on the run page
+        if: always()
+        run: |
+          [ -f ci/momo-coverage/coverage.md ] && cat ci/momo-coverage/coverage.md >> "$GITHUB_STEP_SUMMARY"
+          [ -f ci/momo-flawed/report.md ] && cat ci/momo-flawed/report.md >> "$GITHUB_STEP_SUMMARY"
+          true
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: momo-reports
+          path: ci/
