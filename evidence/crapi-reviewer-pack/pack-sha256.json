@@ -1,0 +1,9 @@
+{
+  "README.txt": "eb1103e47bf4e8ce7ca6df1e4ff60d41a0f962910ba7097823f00f4821215508",
+  "case-verdicts.csv": "96f67b2d8cc1276afdd0dc7d208356048eff52a1bbc1887f24a9baf5afbc8643",
+  "coverage-counts.json": "a24eac482e9cab87df9f759bee8237168ad2425d63da3b0690b6282b04d66adc",
+  "expected-violations.json": "eb0f6e66570bb028175aac92168111f7ea4b72b04b39c615f24541fd925b74b3",
+  "original-provenance.json": "815347c0d28bac456cb13b89750db433795f7550847bc90db0b0a29020f96de0",
+  "published-counts.json": "c25c5250845f066382e80aa6e808396e43c18b7c1df781e9a8fed5e212a34618",
+  "verify_offline.py": "5aff154e031bb1a21348eb0c8b2d85e86b0120683c00e8169bf3ed0d9fa54908"
+}

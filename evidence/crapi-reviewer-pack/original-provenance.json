@@ -1,0 +1,47 @@
+{
+  "results-crapi/crapi-run1/report.json": {
+    "archived_sha256": "fbae36cc1b3edff5fe6f58b85171ebbba0030388d564133ffc4fdf4c71e94166",
+    "local_sha256": "fbae36cc1b3edff5fe6f58b85171ebbba0030388d564133ffc4fdf4c71e94166",
+    "match": "exact"
+  },
+  "results-crapi/crapi-run2/report.json": {
+    "archived_sha256": "f9702683792387aca748091095ee5cceb4e4dfad0ca1aa249d3e93daca2cc930",
+    "local_sha256": "f9702683792387aca748091095ee5cceb4e4dfad0ca1aa249d3e93daca2cc930",
+    "match": "exact"
+  },
+  "results-crapi/crapi-run3/report.json": {
+    "archived_sha256": "66493fec92a5ca6b8747a92d58cc063516143fe81ce3cdea6797f6f78c2529ec",
+    "local_sha256": "66493fec92a5ca6b8747a92d58cc063516143fe81ce3cdea6797f6f78c2529ec",
+    "match": "exact"
+  },
+  "results-crapi/crapi-run4/report.json": {
+    "archived_sha256": "1668273bef811f2bc6522bf708cafaf14697f0628af14e7ba88ec75cab51615e",
+    "local_sha256": "1668273bef811f2bc6522bf708cafaf14697f0628af14e7ba88ec75cab51615e",
+    "match": "exact"
+  },
+  "results-crapi/crapi-run5/report.json": {
+    "archived_sha256": "1170cec695a5fd0b7a2f945635f8effc36f80fa18f177923884152fc3b91e527",
+    "local_sha256": "1170cec695a5fd0b7a2f945635f8effc36f80fa18f177923884152fc3b91e527",
+    "match": "exact"
+  },
+  "evidence/ground_truth_crapi.json": {
+    "archived_sha256": "a457013ff0bbca1597377793284d384b4d2d02ec30c50bd02dd22415122c0196",
+    "local_sha256": "a457013ff0bbca1597377793284d384b4d2d02ec30c50bd02dd22415122c0196",
+    "match": "exact"
+  },
+  "evidence/day03/coverage-crapi-policy.json": {
+    "archived_sha256": "d82a41e3eb1797b564df66de16955dd0ebcafd6bcc37b8c7f04ec13a2be2a3a2",
+    "local_sha256": "d82a41e3eb1797b564df66de16955dd0ebcafd6bcc37b8c7f04ec13a2be2a3a2",
+    "match": "exact"
+  },
+  "policies/crapi-policy.yaml": {
+    "archived_sha256": "bd94c175ed22a2b2c2a3181ec3ec9fd80bb94f53b8cf41da3d4171d7b6f649b4",
+    "local_sha256": "bd94c175ed22a2b2c2a3181ec3ec9fd80bb94f53b8cf41da3d4171d7b6f649b4",
+    "match": "exact"
+  },
+  "specs/crapi-1.1.5-openapi.json": {
+    "archived_sha256": "9dc66ecfb21556b454d9b71be32753abb43d13f6fd2e39a414d583ffdd66bceb",
+    "local_sha256": "9dc66ecfb21556b454d9b71be32753abb43d13f6fd2e39a414d583ffdd66bceb",
+    "match": "exact"
+  }
+}

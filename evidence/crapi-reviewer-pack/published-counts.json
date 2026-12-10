@@ -1,0 +1,67 @@
+[
+  {
+    "run": 1,
+    "cases": 80,
+    "expected_violations": 22,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "inconclusive": 0,
+    "allowed": 18,
+    "enforced": 38,
+    "over_restricted": 2,
+    "violation": 22
+  },
+  {
+    "run": 2,
+    "cases": 80,
+    "expected_violations": 22,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "inconclusive": 0,
+    "allowed": 18,
+    "enforced": 38,
+    "over_restricted": 2,
+    "violation": 22
+  },
+  {
+    "run": 3,
+    "cases": 80,
+    "expected_violations": 22,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "inconclusive": 0,
+    "allowed": 18,
+    "enforced": 38,
+    "over_restricted": 2,
+    "violation": 22
+  },
+  {
+    "run": 4,
+    "cases": 80,
+    "expected_violations": 22,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "inconclusive": 0,
+    "allowed": 18,
+    "enforced": 38,
+    "over_restricted": 2,
+    "violation": 22
+  },
+  {
+    "run": 5,
+    "cases": 80,
+    "expected_violations": 22,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "inconclusive": 0,
+    "allowed": 18,
+    "enforced": 38,
+    "over_restricted": 2,
+    "violation": 22
+  }
+]
