@@ -1,0 +1,210 @@
+# Viva demonstration: every check in one run.
+#
+# Runs when this workflow reaches main (the merge of its pull request) and on demand from
+# the Actions tab ("Run workflow"). It does not run on pull requests, so nothing starts
+# until the merge. Each job posts its reports on the run's summary page and keeps them as
+# an artefact.
+#
+#   1. VAmPI: the coverage check, the correct build passing, then two faults from the
+#      mutation analysis caught (vampi-08, BOLA; vampi-13, BFLA).
+#   2. MoMo Wallet Demo: the secure build passing, the flawed build caught. A synthetic
+#      illustration, not part of the evaluation.
+#   3. crAPI: the recorded results from the evaluation, shown as committed. crAPI is not
+#      started here; its eight containers need more memory than a standard runner.
+#
+# A step fails if the checker returns an unexpected exit code or reports any case as
+# inconclusive, because exit code 0 alone does not rule out inconclusive cases.
+name: Viva demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  vampi:
+    name: "1. VAmPI: correct build passes, two planted faults caught"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the checker and the API under test
+        run: pip install -r requirements.txt -r demo/vampi/requirements.txt
+
+      - name: Prepare helper commands
+        run: |
+          cat > "$RUNNER_TEMP/demo.sh" <<'EOF'
+          start_api() {   # start_api <source dir> <log name>
+            stop_api
+            (cd "$1" && vulnerable=0 nohup python app.py > "$RUNNER_TEMP/$2.log" 2>&1 &)
+            for i in $(seq 1 30); do curl -sf http://127.0.0.1:5000/ > /dev/null && return 0; sleep 1; done
+            cat "$RUNNER_TEMP/$2.log"; return 1
+          }
+          stop_api() {
+            pkill -f "python app.py" || true
+            for i in $(seq 1 15); do curl -sf http://127.0.0.1:5000/ > /dev/null || return 0; sleep 1; done
+          }
+          check() {       # check <out dir> <expected exit code>
+            set +e
+            python -m checker.live --base-url http://127.0.0.1:5000 --target targets/vampi.yaml \
+              --policy policies/vampi-policy.yaml --out "$1"
+            rc=$?
+            set -e
+            n=$(python -c "import json,sys; print(sum(r['verdict']=='inconclusive' for r in json.load(open(sys.argv[1]))['results']))" "$1/report.json")
+            echo "exit code $rc (expected $2); inconclusive cases: $n"
+            test "$n" -eq 0 || { echo "inconclusive cases found"; return 1; }
+            test "$rc" -eq "$2" || { echo "unexpected exit code"; return 1; }
+          }
+          EOF
+
+      - name: Coverage check (every documented operation is tested or exempt)
+        run: |
+          . "$RUNNER_TEMP/demo.sh"
+          start_api demo/vampi coverage
+          python -m checker.coverage --openapi http://127.0.0.1:5000/openapi.json \
+            --policy policies/vampi-policy.yaml --out demo-out/vampi-coverage
+          stop_api
+
+      - name: Correct build passes (exit code 0)
+        run: |
+          . "$RUNNER_TEMP/demo.sh"
+          start_api demo/vampi correct
+          check demo-out/vampi-correct 0
+          stop_api
+
+      - name: "Fault vampi-08 caught: email update takes the account from the URL (BOLA)"
+        run: |
+          . "$RUNNER_TEMP/demo.sh"
+          cp -r demo/vampi "$RUNNER_TEMP/vampi-08"
+          python scripts/apply_demo_fault.py evaluation/mutants-vampi.json vampi-08 "$RUNNER_TEMP/vampi-08"
+          start_api "$RUNNER_TEMP/vampi-08" vampi-08
+          check demo-out/vampi-08 1
+          stop_api
+
+      - name: "Fault vampi-13 caught: administrator check on user deletion removed (BFLA)"
+        run: |
+          . "$RUNNER_TEMP/demo.sh"
+          cp -r demo/vampi "$RUNNER_TEMP/vampi-13"
+          python scripts/apply_demo_fault.py evaluation/mutants-vampi.json vampi-13 "$RUNNER_TEMP/vampi-13"
+          start_api "$RUNNER_TEMP/vampi-13" vampi-13
+          check demo-out/vampi-13 1
+          stop_api
+
+      - name: Publish the reports on the run page
+        if: always()
+        run: |
+          s="$GITHUB_STEP_SUMMARY"
+          section() { [ -f "$2" ] && { printf '\n# %s\n\n' "$1" >> "$s"; cat "$2" >> "$s"; }; true; }
+          section "VAmPI: coverage check" demo-out/vampi-coverage/coverage.md
+          section "VAmPI: correct build" demo-out/vampi-correct/report.md
+          section "VAmPI: fault vampi-08 (email update takes the account from the URL)" demo-out/vampi-08/report.md
+          section "VAmPI: fault vampi-13 (administrator check on user deletion removed)" demo-out/vampi-13/report.md
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vampi-demo-reports
+          path: demo-out/
+
+  momo:
+    name: "2. MoMo Wallet Demo (illustration): secure build passes, flawed build caught"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the checker and the wallet API
+        run: pip install -r requirements.txt -r demo/momo/requirements.txt
+
+      - name: Start the secure build (port 5001) and the flawed build (port 5002)
+        working-directory: demo/momo
+        run: |
+          flawed=0 PORT=5001 nohup python app.py > "$RUNNER_TEMP/secure.log" 2>&1 &
+          flawed=1 PORT=5002 nohup python app.py > "$RUNNER_TEMP/flawed.log" 2>&1 &
+          for port in 5001 5002; do
+            for i in $(seq 1 30); do
+              curl -sf "http://127.0.0.1:$port/" > /dev/null && break
+              sleep 1
+            done
+          done
+
+      - name: Coverage check
+        run: >
+          python -m checker.coverage
+          --openapi http://127.0.0.1:5001/openapi.json
+          --policy policies/momo-policy.yaml
+          --out demo-out/momo-coverage
+
+      - name: Secure build passes (exit code 0)
+        run: >
+          python -m checker.live
+          --base-url http://127.0.0.1:5001
+          --target targets/momo.yaml
+          --policy policies/momo-policy.yaml
+          --out demo-out/momo-secure
+
+      - name: Flawed build is caught (exit code 1)
+        run: |
+          set +e
+          python -m checker.live --base-url http://127.0.0.1:5002 \
+            --target targets/momo.yaml --policy policies/momo-policy.yaml --out demo-out/momo-flawed
+          rc=$?
+          test "$rc" -eq 1 || { echo "expected exit code 1 (violations), got $rc"; exit 1; }
+
+      - name: Publish the reports on the run page
+        if: always()
+        run: |
+          s="$GITHUB_STEP_SUMMARY"
+          section() { [ -f "$2" ] && { printf '\n# %s\n\n' "$1" >> "$s"; cat "$2" >> "$s"; }; true; }
+          section "MoMo: coverage check" demo-out/momo-coverage/coverage.md
+          section "MoMo: secure build" demo-out/momo-secure/report.md
+          section "MoMo: flawed build" demo-out/momo-flawed/report.md
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: momo-demo-reports
+          path: demo-out/
+
+  crapi:
+    name: "3. crAPI: recorded evaluation results (not run here)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish the recorded crAPI results on the run page
+        run: |
+          s="$GITHUB_STEP_SUMMARY"
+          {
+            echo "# crAPI: recorded evaluation results"
+            echo
+            echo "These files were produced by the checker and the evaluation script during the"
+            echo "evaluation and are committed in the repository. crAPI is not started in this"
+            echo "workflow: its eight containers need more memory than a standard runner."
+            echo
+            echo "## Five runs (results-crapi/summary.json)"
+            echo
+            echo '```json'
+            cat results-crapi/summary.json
+            echo '```'
+            echo
+            echo "# crAPI: coverage check (evidence/day03/coverage-crapi-policy.md)"
+            echo
+            cat evidence/day03/coverage-crapi-policy.md
+            echo
+            echo "# crAPI: run 1 of 5 (results-crapi/crapi-run1/report.md)"
+            echo
+            cat results-crapi/crapi-run1/report.md
+          } >> "$s"
