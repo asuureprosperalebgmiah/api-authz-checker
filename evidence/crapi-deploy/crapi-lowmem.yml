@@ -1,0 +1,11 @@
+# Low-memory override for the capstone evaluation (12 GB laptop).
+# The chatbot and chromadb services are not used by the access-control checker
+# and have no memory limits, so they are not started. crapi-web's nginx needs a
+# resolvable host for its /chatbot/ route at start-up, so that route is pointed
+# at crapi-identity; /chatbot/ is outside the evaluation.
+# Start with:
+#   docker compose -f docker-compose.yml -f crapi-lowmem.yml --compatibility up -d crapi-web mailhog api.mypremiumdealership.com
+services:
+  crapi-web:
+    environment:
+      - CHATBOT_SERVICE=crapi-identity:8080
